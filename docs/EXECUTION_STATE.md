@@ -2,7 +2,7 @@
 
 - **Execution Status:** `IN_PROGRESS`
 - **Active Phase:** Phase 1 — Core Engineering (Months 1–3)
-- **Governing Specification:** `docs/ki_jobsprache_gr_pflichtenheft_de_ch.md`
+- **Governing Specification:** `docs/ki_jobsprache_gr_de.md`
 - **Last Updated:** 2026-12-09
 
 ## Completed Work
