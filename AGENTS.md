@@ -14,7 +14,7 @@ Apply requirements in this exact hierarchy:
 1. **Technical Security, Privacy & Credentials Boundary.** Never expose API keys, secrets, passwords or connection strings; never bypass authentication; never transmit biometric webcam video to any server (`revDSG` Zero-Biometrics invariant).
 2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; note the superseded rule in `CHANGELOG.md` and update the affected document in the same delivery.
 3. **This `AGENTS.md`.** Governs assistant conduct, hard gates, session protocol, versioning and delivery.
-4. **Canonical Specification (`docs/ki_jobsprache_gr_pflichtenheft_de_ch.md`).** Governs architecture, latency budgets, dialect scope (*Churerdeutsch* primary), RAG domain weights and infrastructure.
+4. **Canonical Specification (`docs/ki_jobsprache_gr_de.md`).** Governs architecture, latency budgets, dialect scope (*Churerdeutsch* primary), RAG domain weights and infrastructure.
 5. **Implementation, Automated Tests & Runtime Evidence.** Governs claims about what is actually built and verified.
 6. **Historical Records & Previous Assistant Messages.** Context only; never treat an unverified claim from an earlier message as ground truth.
 
@@ -24,7 +24,7 @@ Do not duplicate status across files or invent competing authorities:
 | Subject | Canonical File | Scope & Boundary |
 |---|---|---|
 | Assistant governance, hard gates, CI/Navigator protocol | `AGENTS.md` | Binding operational rules. |
-| Normative architecture, requirements, budget & 12-month roadmap | `docs/ki_jobsprache_gr_pflichtenheft_de_ch.md` | Master specification (DE-CH); mirrored in `docs/ki_jobsprache_gr_tz_ru.md`. |
+| Normative architecture, requirements, budget & 12-month roadmap | `docs/ki_jobsprache_gr_de.md` | Master specification (DE-CH); mirrored in `docs/ki_jobsprache_ru.md`. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
 | Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
 | Database schema & vector memory | `database/init.sql` | PostgreSQL 16 + `pgvector` schema; migrations must be idempotent. |
@@ -90,8 +90,8 @@ jobsprache/
 - **UTF-8 Everywhere:** Preserve German/Swiss umlauts (`ä, ö, ü`), dialect spellings (*Bündnerdeutsch*) and Romansh/technical terms verbatim. Never strip diacritics or transliterate display data to ASCII.
 - **Repository Language:**
   - Code, comments, commit messages, CI workflows and `AGENTS.md`: **English**.
-  - `README.md` and `docs/ki_jobsprache_gr_pflichtenheft_de_ch.md`: **Swiss Standard German (`de-CH`)** using `ss` instead of `ß` and Swiss number formatting (`5'000 CHF`).
-  - `docs/ki_jobsprache_gr_tz_ru.md`: **Russian** (kept synchronized with the `de-CH` specification).
+  - `README.md` and `docs/ki_jobsprache_gr_de.md`: **Swiss Standard German (`de-CH`)** using `ss` instead of `ß` and Swiss number formatting (`5'000 CHF`).
+  - `docs/ki_jobsprache_gr_ru.md`: **Russian** (kept synchronized with the `de-CH` specification).
   - Assistant replies to the Owner: **Match the Owner's language** (Russian or German).
 
 ---
@@ -121,7 +121,7 @@ jobsprache/
 
 When the Owner authorizes a multi-step build or update, execute continuously across all unblocked tasks without unnecessary pauses:
 
-1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_pflichtenheft_de_ch.md`.
+1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_de.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., `database/init.sql` + `backend/` schemas + `frontend/` WebRTC hooks + `.github/workflows/ci.yml`) and advance them coherently.
 3. **Implementation & Offline Verification:**
    - All automated tests (`pytest` for Python, `tsc --noEmit` / `vitest` for Next.js) must run **100% offline** using deterministic mocks/fixtures—no live external API calls or billing charges in CI.
