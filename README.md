@@ -130,8 +130,8 @@ Das Projekt ist vollständig auf die Anforderungen des **Schweizer Datenschutzge
 
 ## 📄 Dokumentation & Kontakt
 
-* **Detailliertes Pflichtenheft (DE-CH):** [`docs/ki_jobsprache_gr_pflichtenheft_de_ch.md`](docs/ki_jobsprache_gr_pflichtenheft_de_ch.md)
-* **Technisches Konzept (RU):** [`docs/ki_jobsprache_gr_tz_ru.md`](docs/ki_jobsprache_gr_tz_ru.md)
+* **Detailliertes Pflichtenheft (DE-CH):** [`docs/ki_jobsprache_gr_de.md`](docs/ki_jobsprache_gr_de.md)
+* **Technisches Konzept (RU):** [`docs/ki_jobsprache_gr_ru.md`](docs/ki_jobsprache_gr_ru.md)
 * **Projektstandort:** Chur, Kanton Graubünden, Schweiz 🇨🇭
 
 *Beiträge, Feedback aus der Bündner Industrie sowie Kooperationen mit Muttersprachlern sind herzlich willkommen!*
