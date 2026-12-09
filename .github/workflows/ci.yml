@@ -1,0 +1,80 @@
+name: KI-JobSprache GR CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  governance-and-privacy-gates:
+    name: Docs, Structure & Zero-Biometrics Gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required governance files exist
+        run: |
+          for f in README.md AGENTS.md CHANGELOG.md docs/ROADMAP.md docs/EXECUTION_STATE.md; do
+            if [ ! -f "$f" ]; then
+              echo "ERROR: Missing required file $f"
+              exit 1
+            fi
+          done
+          echo "All core governance documents present."
+
+      - name: Zero-Biometrics & Privacy Static Check (revDSG)
+        run: |
+          if [ -d "backend" ]; then
+            if grep -rnE "cv2\.VideoCapture|mediapipe|face_mesh|raw_video_frame" backend/; then
+              echo "SECURITY VIOLATION: Biometric video processing detected in backend! Must remain 100% client-side."
+              exit 1
+            fi
+          fi
+          echo "Zero-Biometrics backend boundary verified."
+
+  backend-offline-tests:
+    name: Backend Python Tests (Offline)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run backend tests if present
+        run: |
+          if [ -f "backend/requirements.txt" ]; then
+            pip install -r backend/requirements.txt pytest
+            pytest -q tests/backend
+          else
+            echo "Backend scaffold not yet initialized (Phase 1 P1-05 pending)."
+          fi
+
+  frontend-offline-checks:
+    name: Frontend TypeScript & Build Check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run frontend checks if present
+        run: |
+          if [ -f "frontend/package.json" ]; then
+            cd frontend && npm ci && npm run build
+          else
+            echo "Frontend scaffold not yet initialized (Phase 1 P1-08 pending)."
+          fi
