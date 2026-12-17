@@ -3,6 +3,7 @@ import pkg from "../package.json";
 import { sameSecret } from "./access";
 import { analyzeRoute } from "./analysis-route";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
+import { liveRoute } from "./live-route";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
@@ -27,6 +28,8 @@ export interface Env {
   MODEL_CASCADE_STRONG?: string;
   GIT_SHA?: string;
   DIAG_KEY?: string;
+  STREAMING_VOICE_ENABLED?: string;
+  LIVE_VOICE_MODEL?: string;
 }
 
 const VERSION: string = pkg.version;
@@ -62,6 +65,7 @@ async function health(env: Env) {
     commit: env.GIT_SHA ?? "unknown",
     mode: isLive(env) ? "live" : "mock",
     checks: { database },
+    features: { streamingVoice: env.STREAMING_VOICE_ENABLED === "true" },
   };
 }
 
@@ -122,6 +126,7 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
+      if (url.pathname === "/api/live") return await liveRoute(request, env, url, VERSION);
       if (url.pathname === "/api/health") {
         const report = await health(env);
         return json(report, report.ok ? 200 : 503);
