@@ -24,7 +24,7 @@ export async function nextGeminiKeys(
   const names = ["GEMINI_API_KEY", ...Array.from({ length: LEARNERS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
   const configured = names.flatMap((name, index) => {
     const key = read(name);
-    return key ? [{ slot: index === 0 ? "owner" : `learner_${index}`, key }] : [];
+    return key ? [{ slot: `key_${index}`, key }] : [];
   });
   if (!configured.length) return [];
   const row = await db
