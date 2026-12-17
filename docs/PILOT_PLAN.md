@@ -1,6 +1,6 @@
 # Learner pilot plan
 
-Status: prepared, not authorised to start. The Owner's current decision is that learners begin only after the product is complete and fully tested. This plan does not override the legal and native-speaker gates.
+**Responsibility: Owner-owned pilot plan.** Status: prepared, not authorised to start. The Owner decides when other people may use the app and is responsible for completing all legal/privacy, linguistic/native-speaker, participant notice/consent, rights and pilot go/no-go items. This does not pause technical development.
 
 ## Pilot shape
 
@@ -11,7 +11,7 @@ Status: prepared, not authorised to start. The Owner's current decision is that 
 - Credentials and costs: all ten learners share every configured Gemini key in the global pool. No key is assigned to a learner, and there are no per-learner API quotas, budget partitions or spending caps. The same policy applies to future paid keys. Provider billing is shared; do not promise individual cost attribution.
 - Privacy: no camera or screen capture. The current turn-by-turn app does not persist raw audio or a full conversation recording. Learning progress and correction records remain separated by learner. Any change to transcript/audio storage requires a fresh privacy review and notice.
 
-## Entry gates
+## Owner-coordinated entry gates
 
 1. Swiss privacy/legal checklist signed off; data locations and processor contracts approved.
 2. Learner information and consent notice published, including shared provider pool and third-party audio processing.
