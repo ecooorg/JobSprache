@@ -1,6 +1,7 @@
 // Talks to /api/turn. Keeps the history of this conversation; the server stores none of it.
 const MESSAGES = {
   unauthorized: "wrong passphrase or code",
+  no_key: "No Gemini key is configured in the shared pool.",
   slow_down: "too many attempts, wait a minute",
   not_configured: "live mode is not set up",
 };
@@ -16,7 +17,7 @@ export function createLiveTransport(scenario, passphrase, send = (url, init) => 
     });
     if (response.ok) return response.json();
     const { error: code } = await response.json().catch(() => ({}));
-    const error = new Error(code === "no_key" ? "No Gemini key is configured in the shared pool." : (MESSAGES[code] ?? `server ${response.status}`));
+    const error = new Error(MESSAGES[code] ?? `server ${response.status}`);
     error.fatal = code in MESSAGES;
     throw error;
   }
