@@ -35,32 +35,21 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
     const completed = await storedSession(env.DB, learner, sessionId);
     return completed ? json(completed) : json({ error: "analysis_in_progress" }, 409);
   }
-  const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
-  if (!keys.length) return json({ error: "no_key" }, 503);
-  const configured = cascade(env.MODEL_CASCADE_STRONG);
-  const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
-  let result: Analysis;
   try {
+    const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
+    if (!keys.length) return json({ error: "no_key" }, 503);
+    const configured = cascade(env.MODEL_CASCADE_STRONG);
+    const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
     const rotated = await withGeminiKeyFallback(
       keys,
       (key, slot) =>
         analyse(key, models, scenario, turns, undefined, 5000, (model, ms) =>
-          insertEvent(env.DB as D1Database, {
-            level: "info",
-            kind: "analysis.model",
-            message: `${slot}|${model}`,
-            value_ms: ms,
-          }, version),
+          insertEvent(env.DB as D1Database, { level: "info", kind: "analysis.model", message: `${slot}|${model}`, value_ms: ms }, version),
         ),
       (slot, reason) =>
-        insertEvent(env.DB as D1Database, {
-          level: "warn",
-          kind: "analysis.key_error",
-          message: `${slot}|${reason}`,
-          value_ms: null,
-        }, version),
+        insertEvent(env.DB as D1Database, { level: "warn", kind: "analysis.key_error", message: `${slot}|${reason}`, value_ms: null }, version),
     );
-    result = rotated.value;
+    const result: Analysis = rotated.value;
     const saved = await saveSession(env.DB, learner, sessionId, scenario.id, result, claim);
     if (!saved) {
       const completed = await storedSession(env.DB, learner, sessionId);
