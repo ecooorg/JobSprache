@@ -53,6 +53,7 @@ export function createSession({
   async function turn(text) {
     const id = generation;
     const started = now();
+    onEvent("info", "talk.turn.start", "started", 0);
     set("thinking");
     try {
       const reply = await request(text, id);
