@@ -41,7 +41,7 @@ The latest production smoke measured a 2,019 ms median total turn time over six 
 - No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
 - Whisper transcripts are close to Standard German and are not a dialect corpus.
 - Voice cost per minute depends strongly on session length. All learners intentionally share all provider keys and quotas; there are no per-learner limits or budget partitions. Provider billing and legal terms remain applicable.
-- Third-party books and source material moved to the `archive` branch (2026-12-17); they remain in the Git history of `main`, which must be cleaned before any public release.
+- Unused original books and the transcription tool were moved to the `archive` branch. Two source files remain in `app/data/sources` as importer inputs; their licensing/redistribution rights and historical copies must be checked before any public release.
 - The current D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
 - The current CI workflow previously used Node 22 although `ts-fsrs@6.0.1` declares Node >=24; CI was updated to Node 24 and that follow-up run must be confirmed green.
 - The provider diagnostic step after deploy is marked `continue-on-error`; a provider smoke failure warns but does not itself roll back the Worker.
