@@ -112,15 +112,17 @@ describe("/api/turn", () => {
     expect([failed.status, await failed.json()]).toEqual([502, { error: "upstream" }]);
     upstream.mockRestore();
   });
-  it("spends only the caller's own key", async () => {
+  it("rotates the shared key pool across learner accounts", async () => {
     const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer("Gut?"));
     const e = env({ GEMINI_API_KEY_3: "key-of-three" });
     const code = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 3);
     expect((await post(e, turn, code)).status).toBe(200);
-    expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
-    expect((await post(e, turn, await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 4))).status).toBe(503);
+    expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
+    const learnerFour = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 4);
+    expect((await post(e, turn, learnerFour)).status).toBe(200);
+    expect(upstream.mock.calls[1][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
     expect((await post(e, turn, code.replace("3-", "4-"))).status).toBe(401);
-    expect(upstream).toHaveBeenCalledTimes(1);
+    expect(upstream).toHaveBeenCalledTimes(2);
     upstream.mockRestore();
   });
   it("shows access codes to the Owner only", async () => {
