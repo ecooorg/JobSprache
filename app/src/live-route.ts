@@ -121,9 +121,8 @@ function validCloseCode(code: number): number {
   return code === 1000 || (code >= 3000 && code <= 4999) ? code : 1011;
 }
 
-function bridge(client: WebSocket, server: WebSocket, upstream: WebSocket): void {
+function bridge(server: WebSocket, upstream: WebSocket): void {
   server.accept({ allowHalfOpen: true });
-  server.send(JSON.stringify({ setupComplete: true }));
   upstream.addEventListener("message", (event) => {
     if (server.readyState !== WebSocket.CLOSED && server.readyState !== WebSocket.CLOSING) {
       try { server.send(event.data as string | ArrayBuffer); } catch { /* peer disconnected */ }
@@ -157,8 +156,6 @@ function bridge(client: WebSocket, server: WebSocket, upstream: WebSocket): void
   upstream.addEventListener("error", () => {
     if (server.readyState === WebSocket.OPEN) server.close(1011, "provider_error");
   });
-  // Keep the client parameter explicit: the returned socket is the peer of server.
-  void client;
 }
 
 export async function liveRoute(request: Request, env: Env, url: URL, version: string): Promise<Response> {
@@ -214,7 +211,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   }, version).catch(() => false);
   const pair = new WebSocketPair();
   const [client, server] = Object.values(pair);
-  bridge(client, server, upstream);
+  bridge(server, upstream);
   server.send(setupMessage);
   for (const message of pending) server.send(message);
   return new Response(null, {
