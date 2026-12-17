@@ -10,12 +10,12 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ### Verified release
 
-- Version 0.7.4 application source commit: e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa. Documentation-only deployments can advance the runtime GIT_SHA without changing the application version.
-- GitHub Actions run: 50127149938; all four jobs passed, including deploy and production smoke check. Rollback was skipped.
+- Version 0.7.5 release commit: cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb; GitHub Actions run 50148545013 passed all four jobs. Later operations/documentation-only commits do not change application version 0.7.5.
+- GitHub Actions run: 50148545013; all four jobs passed, including deploy and production smoke check. Rollback was skipped.
 - 70 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
 - Dependency audit: 0 vulnerabilities.
-- Production diagnostic exercised GEMINI_API_KEY_1 through GEMINI_API_KEY_9 successfully. The base GEMINI_API_KEY slot was not shown; do not assume all ten slots are configured.
-- Six live turns passed (five typed, one spoken). Median total turn latency was 2,019 ms; slowest 3,893 ms. Target is below 1,000 ms. This is total turn time, not first-audio latency.
+- Numbered Gemini slots GEMINI_API_KEY_1 through GEMINI_API_KEY_9 passed. The base GEMINI_API_KEY returned HTTP 429 for gemini-3.5-flash-lite; global fallback remained available and all six live turns succeeded. Treat this as a per-key/model rate-limit warning, not a deployment failure.
+- Six live turns passed (five typed, one spoken). Median total turn latency was 1,654 ms; slowest 6,544 ms. This is about 18% below the previous 2,019 ms median but still above the <1,000 ms target. The sample is small and measures total turn time, not first-audio latency. Browser speech-synthesis start is now separately instrumented as talk.first_audio.
 - STREAMING_VOICE_ENABLED=false. Production D1 primary is WEUR (Western Europe), not Switzerland.
 
 ## Inventory
@@ -23,7 +23,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 | Area | Current state |
 |---|---|
 | Runtime | Cloudflare Worker and PWA assets; deployed and smoke-verified |
-| Database | Cloudflare D1; migrations 0001–0007; migration 0007 adds atomic analysis claims and awaits 0.7.5 deployment |
+| Database | Cloudflare D1; migrations 0001–0007; migration 0007 atomic analysis claims applied in 0.7.5 deployment |
 | Authentication | Owner passphrase and up to ten HMAC-derived learner codes; IP rate limit |
 | Gemini | One D1-rotated global key pool shared by Owner and all learners; no per-learner quota or key assignment |
 | Dialogue | Turn-by-turn Gemini cascade, text/audio input, fallback |
@@ -38,11 +38,11 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ### P1 — Performance target is not met
 
-The latest production smoke median is 2,019 ms against a target below 1,000 ms. The six-turn sample is small and measures total turn completion, not first audio. Instrument first model token/audio separately from total response time, profile the model cascade/network path, and re-measure on a larger fixed sample. Do not weaken the quality gate to improve speed.
+The 0.7.5 production smoke median is 1,654 ms against a target below 1,000 ms (previous baseline: 2,019 ms). The six-turn sample is small and measures total turn completion, not first audio. The application now records browser speech-synthesis start separately (`talk.first_audio`). Next, collect a larger sample and profile request, model and TTS phases; optimise without weakening quality or silently increasing parallel provider spend.
 
-### P1 — Streaming and real-device acceptance are incomplete
+### Technical implementation / Owner-coordinated acceptance — Streaming and physical devices
 
-The Gemini Live proxy exists, but the feature flag remains false. Real-provider session resumption/reconnect has not been accepted. Chromium mobile viewports do not test physical microphone permissions, Bluetooth routing, speakers, app backgrounding or network transitions. Run controlled Owner-only real-key tests, verify interruption/reconnect/text fallback and a ten-minute session, then test Android Chrome and iOS Safari. Keep turn-by-turn fallback.
+The Gemini Live proxy exists behind `STREAMING_VOICE_ENABLED=false`. 0.7.5 adds strict subprotocol validation and deterministic ticket-expiry/resume-token tests. Remaining engineering work is additional mocked reconnect/interruption/fallback coverage. Real-provider session acceptance and physical Android/iOS microphone, Bluetooth, backgrounding and network tests require Owner-coordinated credentials/devices. Keep turn-by-turn fallback and do not enable streaming until acceptance.
 
 ### Owner-owned pre-use prerequisite — Privacy/legal and pilot readiness
 
@@ -54,7 +54,7 @@ The current data contains 538 records: 217 dialect records marked approved, 321 
 
 ### Resolved in 0.7.5 — Node engine mismatch
 
-The 0.7.4 CI run used Node 22 while ts-fsrs@6.0.1 declares Node >=24; npm emitted EBADENGINE. Tests passed, but the declared engine requirement was not met. CI was updated to Node 24 in commit 25cf129b216a17a49ca0427e17c169c29a78edd8. Confirm that follow-up run and the run after documentation commits are green before closing this item.
+The 0.7.4 CI run used Node 22 while ts-fsrs@6.0.1 declares Node >=24; npm emitted EBADENGINE. CI now uses Node 24 and the 0.7.5 release run passed without the engine mismatch.
 
 ### Owner decision — Provider smoke release policy
 
@@ -90,23 +90,23 @@ The Owner explicitly owns all non-technical readiness matters: native-speaker/la
 ## Documentation corrections made
 
 - EXECUTION_STATE.md: replaced stale text claiming the quality evaluation was pending and deployment blocked with the verified deployment, quality result and remaining gates.
-- ROADMAP.md: corrected Stage 0 from 0.7.3 to 0.7.4 and added measured production facts.
+- ROADMAP.md: updated Stage 0 to 0.7.5 and added measured production facts.
 - PLAN.md: removed stale progress through 0.7.2 and stale future tense around the already implemented streaming prototype; clarified acceptance work and backlog.
-- SETUP_MVP.md: updated expected version to 0.7.4 and documented current production checks and limitations.
-- CHANGELOG.md: the 0.7.4 verification record includes the successful production run; 0.7.5 technical changes await CI/deploy verification.
+- SETUP_MVP.md: updated expected version to 0.7.5 and documented current production checks and limitations.
+- CHANGELOG.md: records the fully verified 0.7.5 release and production diagnostics.
 - AGENTS.md and both long-term specifications: clarified that the German/Russian v5.1 documents are a future concept, not evidence of current camera, Swiss hosting, LiveKit or pronunciation features.
 
 Historical CHANGELOG entries describing per-learner keys are intentionally historical; they must not be rewritten as if the old releases had today's shared-pool policy. Current policy is authoritative in README, AGENTS, PLAN, ROADMAP, setup and this report.
 
 ## Prioritised technical work remaining
 
-1. Complete 0.7.5 CI on Node 24, including the new migration, concurrency tests, UTF-8 boundary test and browser suite; verify deployment.
-2. Use talk.first_audio, talk.reply and turn.model measurements to profile and reduce latency below target without weakening quality or silently multiplying provider spend.
-3. Continue deterministic Gemini Live protocol tests and reliability hardening; keep production streaming disabled pending Owner-coordinated acceptance.
-4. Improve automated monitor/alert-path tests, secret scanning and health/migration checks.
+1. Use talk.first_audio, talk.reply and turn.model measurements to reduce median total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
+2. Continue deterministic Gemini Live reconnect/session-resumption, interruption and fallback tests; keep production streaming disabled pending Owner-coordinated acceptance.
+3. Observe the production monitor's issue create/comment/recovery path in a controlled failure/recovery event.
+4. Continue health/migration and secret-scanning hardening; consider branch protection when repository permissions allow.
 5. Expand automated language-quality regression coverage for ASR noise, technical safety language and accepted variants without weakening thresholds.
 6. Review and fix additional issues exposed by CI and production diagnostics.
 
 ## Conclusion
 
-The 0.7.4 baseline is deployed. Version 0.7.5 contains technical hardening whose CI/deploy result is pending. The learner pilot is a separate Owner decision. Engineering continues independently on performance, reliability, protocol tests and automated quality; Owner-owned legal, linguistic, rights and participant-readiness items are pre-use responsibilities, not development blockers.
+Version 0.7.5 is deployed and all release-blocking checks passed. The median total-turn time improved by about 18% but remains above target. Remaining engineering priorities are latency, additional protocol resilience tests and operational monitoring. The Owner handles legal, linguistic, rights and participant-readiness items before external use; they do not block development.
