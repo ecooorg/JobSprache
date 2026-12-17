@@ -1,0 +1,57 @@
+# Privacy and legal review checklist
+
+Status: technical pre-review only. This is not a legal opinion and does not establish FADP/GDPR compliance. Do not start the learner pilot until the Owner has completed the open items with qualified Swiss privacy/legal advice.
+
+## Current technical facts
+
+- The app runs on Cloudflare Workers and uses Cloudflare D1.
+- The current app stores learning progress and corrections in D1. The turn-by-turn flow sends the learner's spoken turn to Gemini for processing; the app does not persist raw audio or a full conversation transcript as a recording.
+- Diagnostic events are stored in D1. The event logger is designed not to store IP addresses or learner IDs, but the actual event message content and retention should be audited before a pilot.
+- Provider credentials are one shared pool for the Owner and all ten learners. There are no per-learner key assignments, provider quotas or budget partitions, including for future paid keys. Learning records remain separate by learner.
+- The current Worker and D1 deployment must not be described as Swiss-hosted without evidence of actual data-location settings and provider processing locations.
+
+## Data-location finding
+
+Cloudflare's current D1 documentation lists jurisdiction restrictions for the EU, US and FedRAMP, but not Switzerland. A western-Europe location hint is not a guarantee of Swiss storage. A Switzerland-specific Cloudflare Regional Services option controls where HTTPS traffic is decrypted/served; it does not by itself move D1 storage or third-party model processing into Switzerland.
+
+Before making a Swiss-hosting claim:
+1. Inspect the actual D1 database jurisdiction and primary location in the Cloudflare dashboard/API.
+2. Inventory Worker execution/logging, D1 primary/replicas, backups, analytics, and every AI/speech provider's processing and retention locations.
+3. Decide whether EU processing with suitable safeguards is acceptable, or whether D1 must be migrated to a provider/region that contractually guarantees Swiss storage.
+4. If changing D1 location, plan a tested migration and rollback; D1 jurisdiction cannot simply be changed on an existing database.
+
+## Required legal and privacy review
+
+- Identify the data controller and publish a contact address.
+- Define the exact purpose and lawful basis for learner accounts, progress, corrections, speech input and diagnostics.
+- Give learners clear notice before collecting data: what is sent to which providers, purposes, locations, retention, deletion, and their rights.
+- Check whether any learners are minors and what consent/guardian requirements apply.
+- Review whether a data protection impact assessment is required based on scale, sensitivity, new technology and risk.
+- Sign and review data-processing agreements with Cloudflare, Google and any chosen speech provider; review sub-processors, transfer mechanisms, security controls, breach notice, deletion, and model-training terms.
+- Verify the exact Google Gemini service and region used by the current API keys. Do not assume that a Google Cloud EU region or paid tier automatically applies to Google AI Studio API-key traffic.
+- Review Suisse Speech's actual contract, data locations, retention and subprocessors before sending learner audio. Vendor marketing statements are not a substitute for a signed agreement.
+- If OpenAI Realtime is selected, verify its regional processing/data-residency options, retention and applicable DPA for the exact API product.
+- Define retention periods for learner progress, diagnostic events, access codes, and any future transcripts/audio. Implement and test deletion for every store and processor.
+- Document the shared provider pool and shared billing model to learners/Owner. No per-learner cost attribution or quota is promised.
+- Define incident response, access review, credential rotation, backup deletion and breach-notification procedures.
+- Remove third-party copyrighted course books from Git history before any public release; an archive branch does not remove historical copies from repository history.
+
+## Pre-pilot acceptance checklist
+
+- [ ] Swiss privacy/legal review completed and signed off by the Owner.
+- [ ] Provider DPAs and cross-border transfer mechanisms reviewed.
+- [ ] D1 and model processing locations documented and acceptable.
+- [ ] Privacy notice and learner consent flow published.
+- [ ] Retention schedule and deletion test completed.
+- [ ] Learner age/guardian requirements resolved.
+- [ ] Security review of access codes, shared credentials, logs and admin diagnostics completed.
+- [ ] Pilot data collection and opt-out procedure documented.
+
+## Primary references (checked 17 December 2026)
+
+- Swiss Federal Act on Data Protection, especially Arts. 6–9, 16–19 and 22–24: https://www.fedlex.admin.ch/eli/cc/2022/491/en
+- FDPIC guidance on outsourcing: https://www.edoeb.admin.ch/en/outsourcing-of-data-processing
+- Cloudflare D1 data location and jurisdiction: https://developers.cloudflare.com/d1/configuration/data-location/
+- Cloudflare regional support: https://developers.cloudflare.com/data-localization/region-support/
+- Gemini Live API regions and model: https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-live
+- Suisse Speech data and voice agent documentation: https://suisse-speech.ch/docs/
