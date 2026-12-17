@@ -75,6 +75,26 @@ describe("turn input", () => {
   });
 });
 
+describe("streaming voice feature flag", () => {
+  it("is disabled by default and requires a WebSocket upgrade when enabled", async () => {
+    const off = await worker.fetch(new Request("https://x.test/api/live"), {
+      ASSETS: { fetch: async () => new Response() },
+      DB: testDb().db,
+      GEMINI_API_KEY: "test-key",
+      APP_PASSPHRASE: "zäme schaffe 2026",
+    });
+    expect(off.status).toBe(404);
+    const on = await worker.fetch(new Request("https://x.test/api/live"), {
+      ASSETS: { fetch: async () => new Response() },
+      DB: testDb().db,
+      GEMINI_API_KEY: "test-key",
+      APP_PASSPHRASE: "zäme schaffe 2026",
+      STREAMING_VOICE_ENABLED: "true",
+    });
+    expect(on.status).toBe(426);
+  });
+});
+
 describe("/api/turn", () => {
   const live = { GEMINI_API_KEY: "test-key", APP_PASSPHRASE: "zäme schaffe 2026" };
   const env = (over: Partial<Env> = {}): Env => ({
