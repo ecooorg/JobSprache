@@ -51,7 +51,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
         insertEvent(env.DB as D1Database, {
           level: "warn",
           kind: "analysis.key_error",
-          message: slot + "|" + reason,
+          message: `${slot}|${reason}`,
           value_ms: null,
         }, version),
     );
