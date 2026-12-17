@@ -1,17 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
+import { testDb } from "./d1";
 import { askModels } from "../src/gemini";
 
 describe("shared Gemini key rotation", () => {
-  it("rotates the starting credential while including every configured key", () => {
+  it("rotates the starting credential globally in D1 while including every configured key", async () => {
     const values: Record<string, string> = {
       GEMINI_API_KEY: "secret-a",
       GEMINI_API_KEY_1: "secret-b",
       GEMINI_API_KEY_2: "secret-c",
     };
     const read = (name: string) => values[name];
-    const first = nextGeminiKeys(read);
-    const second = nextGeminiKeys(read);
+    const { db } = testDb();
+    const first = await nextGeminiKeys(db, read);
+    const second = await nextGeminiKeys(db, read);
     expect(first.map((x) => x.slot)).toEqual(["owner", "learner_1", "learner_2"]);
     expect(second.map((x) => x.slot)).toEqual(["learner_1", "learner_2", "owner"]);
     expect(first.map((x) => x.key)).toEqual(["secret-a", "secret-b", "secret-c"]);
@@ -33,9 +35,10 @@ describe("shared Gemini key rotation", () => {
     expect(result).toEqual({ value: "success", slot: "learner_2" });
   });
 
-  it("skips missing credentials without breaking rotation", () => {
+  it("skips missing credentials without breaking the shared rotation", async () => {
+    const { db } = testDb();
     const read = (name: string) => name === "GEMINI_API_KEY_2" ? "secret-c" : undefined;
-    expect(nextGeminiKeys(read)).toEqual([{ slot: "learner_2", key: "secret-c" }]);
+    expect(await nextGeminiKeys(db, read)).toEqual([{ slot: "learner_2", key: "secret-c" }]);
   });
 });
 
