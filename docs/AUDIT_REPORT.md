@@ -23,7 +23,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 | Area | Current state |
 |---|---|
 | Runtime | Cloudflare Worker and PWA assets; deployed and smoke-verified |
-| Database | Cloudflare D1; migrations 0001–0006; migration 0006 applied |
+| Database | Cloudflare D1; migrations 0001–0007; migration 0007 adds atomic analysis claims and awaits 0.7.5 deployment |
 | Authentication | Owner passphrase and up to ten HMAC-derived learner codes; IP rate limit |
 | Gemini | One D1-rotated global key pool shared by Owner and all learners; no per-learner quota or key assignment |
 | Dialogue | Turn-by-turn Gemini cascade, text/audio input, fallback |
@@ -44,33 +44,33 @@ The latest production smoke median is 2,019 ms against a target below 1,000 ms. 
 
 The Gemini Live proxy exists, but the feature flag remains false. Real-provider session resumption/reconnect has not been accepted. Chromium mobile viewports do not test physical microphone permissions, Bluetooth routing, speakers, app backgrounding or network transitions. Run controlled Owner-only real-key tests, verify interruption/reconnect/text fallback and a ten-minute session, then test Android Chrome and iOS Safari. Keep turn-by-turn fallback.
 
-### P1 — Privacy/legal and pilot gates remain open
+### Owner-owned pre-use prerequisite — Privacy/legal and pilot readiness
 
-D1 is WEUR with jurisdiction unset; this is not Swiss data residency. Review Cloudflare/Google processing locations, subprocessors, contracts/DPAs, retention and cross-border transfers. Publish privacy notice and consent, resolve learner-age requirements, deletion/retention and incident response. Obtain qualified Swiss advice and explicit Owner sign-off before a learner pilot.
+D1 is WEUR with jurisdiction unset; this is not Swiss data residency. The Owner is responsible for legal/privacy review, processor contracts, cross-border transfer decisions, notices/consent, learner-age requirements, retention/deletion policy and pilot go/no-go before other people use the app. These are not engineering tasks and do not pause technical work.
 
-### P1 — Native-speaker language and voice validation remain open
+### Owner-owned pre-use prerequisite — Native-speaker language and voice validation
 
-The current data contains 538 records: 217 dialect records marked approved, 321 Standard German records with review=none, and 103 dialect-only records without a Standard German equivalent. The 217 approvals are recorded as reported by the Owner; this audit did not independently re-review them. The 20 voice phrases still need authentic native-speaker recordings and listening scores. Review the remaining Standard German records, translations, dialect forms and technical terms. Do not enable pronunciation scores before the separate validation plan is satisfied (at least 100 consented reference utterances and human-rating comparison).
+The current data contains 538 records: 217 dialect records marked approved, 321 Standard German records with review=none, and 103 dialect-only records without a Standard German equivalent. The 217 approvals are recorded as reported by the Owner; this audit did not independently re-review them. Authentic native-speaker recordings and linguistic approval are the Owner's responsibility before external use. Technical tooling, data validation and regression tests remain engineering work.
 
 ### P2 — Node engine mismatch; workflow updated, verification pending
 
 The 0.7.4 CI run used Node 22 while ts-fsrs@6.0.1 declares Node >=24; npm emitted EBADENGINE. Tests passed, but the declared engine requirement was not met. CI was updated to Node 24 in commit 25cf129b216a17a49ca0427e17c169c29a78edd8. Confirm that follow-up run and the run after documentation commits are green before closing this item.
 
-### P2 — Provider smoke is non-blocking
+### Owner decision — Provider smoke release policy
 
-The post-deploy Gemini key/model/turn diagnostic step in .github/workflows/ci.yml has continue-on-error=true. Its failures warn but do not roll back a healthy Worker. The separate quality gate is blocking and passed. Decide whether a provider smoke failure should block/roll back deployment, then align the release policy and docs.
+The post-deploy Gemini key/model/turn diagnostic step in .github/workflows/ci.yml has continue-on-error=true. Its failures warn but do not roll back a healthy Worker. The separate quality gate is blocking and passed. Whether a provider smoke failure should block/roll back deployment is a release-policy decision for the Owner. The current workflow warns but does not roll back a healthy Worker; no policy change is made without that decision.
 
-### P2 — Concurrent analysis/review idempotency race
+### Implemented in 0.7.5; CI verification pending — Concurrent analysis/review idempotency
 
-/api/analyze checks for a stored session before calling Gemini, then writes the session and mistakes. Two simultaneous requests for the same learner/session can both pass the initial read and both incur model cost; mistake counters may be incremented twice although the session row is unique. Review deduplication similarly checks the review id before the batch, while the card update can still run if a concurrent insert loses the INSERT OR IGNORE race. Make the claim/deduplication atomic in D1 before expensive work and make card mutation conditional on a successful unique review insert. Add concurrency tests.
+Version 0.7.5 adds a D1 `analysis_claims` table with expiring single-flight claims before Gemini calls, claim-guarded transactional persistence, and card updates conditional on the unique review insert. Concurrent analysis and review regression tests were added. CI verification is pending.
 
-### P2 — Proficiency-level adaptation is not implemented
+### Deferred product definition — Proficiency-level adaptation
 
-Stage 5 includes level and scenario selection, but the current learner algorithm selects the next scenario using previous term coverage; there is no implemented/verified proficiency-level placement or progression model. Either define and implement that behavior with tests, or explicitly remove it from the accepted scope.
+There is no implemented/verified proficiency-level placement or progression model. This requires a product definition from the Owner and is deferred; it is not an active technical blocker.
 
-### P2 — Request byte limit is not a byte limit
+### Implemented in 0.7.5; CI verification pending — Request byte limit
 
-Shared readJson compares raw.length to maxBytes. JavaScript string length counts UTF-16 code units, not UTF-8 bytes, so multibyte text can exceed the intended byte cap. The turn route already uses a UTF-8 byte count. Use TextEncoder().encode(raw).byteLength in readJson and add a multibyte boundary test.
+Version 0.7.5 now reads request bodies as bounded byte streams before decoding with a fatal UTF-8 decoder, cancels oversized bodies, and has a multibyte emoji boundary regression test. CI verification is pending.
 
 ### P2 — Copyright history must be cleaned before publication
 
@@ -83,30 +83,30 @@ Moving unused original books and the transcription tool to the archive branch do
 - Expand secret scanning to cover provider-specific key formats and accidental credentials in all tracked artifacts.
 - Review diagnostic message allowlists and retention before the pilot.
 
+## Owner responsibility boundary
+
+The Owner explicitly owns all non-technical readiness matters: native-speaker/language sign-off, legal and privacy review, processor contracts, data-location acceptability, participant notices and consent, learner-age requirements, licensing/rights decisions, provider selection or paid-service approvals, and the decision to start a learner pilot. The Owner will resolve these before external use. They are not pending engineering tasks and must not pause technical development. Real-device tests requiring Owner-held hardware or credentials are coordinated with the Owner; deterministic protocol and browser automation remain engineering work.
+
 ## Documentation corrections made
 
 - EXECUTION_STATE.md: replaced stale text claiming the quality evaluation was pending and deployment blocked with the verified deployment, quality result and remaining gates.
 - ROADMAP.md: corrected Stage 0 from 0.7.3 to 0.7.4 and added measured production facts.
 - PLAN.md: removed stale progress through 0.7.2 and stale future tense around the already implemented streaming prototype; clarified acceptance work and backlog.
 - SETUP_MVP.md: updated expected version to 0.7.4 and documented current production checks and limitations.
-- CHANGELOG.md: the 0.7.4 verification record now includes the successful production run; the Node 24 follow-up CI result remains to be confirmed.
+- CHANGELOG.md: the 0.7.4 verification record includes the successful production run; 0.7.5 technical changes await CI/deploy verification.
 - AGENTS.md and both long-term specifications: clarified that the German/Russian v5.1 documents are a future concept, not evidence of current camera, Swiss hosting, LiveKit or pronunciation features.
 
 Historical CHANGELOG entries describing per-learner keys are intentionally historical; they must not be rewritten as if the old releases had today's shared-pool policy. Current policy is authoritative in README, AGENTS, PLAN, ROADMAP, setup and this report.
 
-## Remaining work in priority order
+## Prioritised technical work remaining
 
-1. Confirm Node 24 CI and the post-documentation CI run are green.
-2. Reduce measured turn latency; measure first-audio separately from total turn time.
-3. Fix atomic idempotency for concurrent analysis/review requests, enforce UTF-8 byte limits and decide/implement proficiency-level adaptation.
-4. Decide whether provider smoke failures should block deployment.
-5. Complete real-key Gemini Live acceptance and physical Android/iOS audio/network tests; keep streaming disabled until passed.
-6. Complete native-speaker review, authentic 20-phrase recordings and voice benchmark.
-7. Complete Swiss privacy/legal review, provider terms, privacy notice, consent, retention/deletion and pilot readiness.
-8. Obtain explicit Owner approval, then run the learner pilot.
-9. Clean third-party copyrighted source material from Git history before public release.
-10. Improve branch protection, monitoring verification and secret scanning when feasible.
+1. Complete 0.7.5 CI on Node 24, including the new migration, concurrency tests, UTF-8 boundary test and browser suite; verify deployment.
+2. Use talk.first_audio, talk.reply and turn.model measurements to profile and reduce latency below target without weakening quality or silently multiplying provider spend.
+3. Continue deterministic Gemini Live protocol tests and reliability hardening; keep production streaming disabled pending Owner-coordinated acceptance.
+4. Improve automated monitor/alert-path tests, secret scanning and health/migration checks.
+5. Expand automated language-quality regression coverage for ASR noise, technical safety language and accepted variants without weakening thresholds.
+6. Review and fix additional issues exposed by CI and production diagnostics.
 
 ## Conclusion
 
-The 0.7.4 turn-by-turn application is deployed and the automated quality gate is green. The project is not complete and the learner pilot is not cleared. Immediate engineering priorities are performance, request/idempotency hardening and streaming/device acceptance; native-speaker and legal work remain external gates.
+The 0.7.4 baseline is deployed. Version 0.7.5 contains technical hardening whose CI/deploy result is pending. The learner pilot is a separate Owner decision. Engineering continues independently on performance, reliability, protocol tests and automated quality; Owner-owned legal, linguistic, rights and participant-readiness items are pre-use responsibilities, not development blockers.
