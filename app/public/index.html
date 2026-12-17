@@ -1,29 +1,18 @@
 <!doctype html>
-<html lang="de-CH">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>JobSprache GR</title>
-  <style>
-    body{font-family:system-ui,sans-serif;max-width:32rem;margin:2rem auto;padding:0 1rem}
-    .ok{color:#0a7a2f}.bad{color:#b00020}
-  </style>
+  <link rel="stylesheet" href="/style.css">
 </head>
 <body>
   <h1>JobSprache GR</h1>
-  <p id="status">Prüfe Server …</p>
-  <p>Modus: <b id="mode">?</b>. Sprachdialog folgt in Schritt 4.</p>
-  <script>
-    fetch("/api/health").then(r => r.json()).then(d => {
-      const s = document.getElementById("status");
-      s.textContent = "OK, Version " + d.version;
-      s.className = "ok";
-      document.getElementById("mode").textContent = d.mode;
-    }).catch(() => {
-      const s = document.getElementById("status");
-      s.textContent = "Server antwortet nicht";
-      s.className = "bad";
-    });
-  </script>
+  <p id="status">Checking the server …</p>
+  <p>Mode: <b id="mode">?</b>. The voice dialogue is not built yet.</p>
+  <button id="mic-test" type="button">Test microphone</button>
+  <p id="mic-status"></p>
+  <p><a href="/diag.html">Diagnostics</a></p>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

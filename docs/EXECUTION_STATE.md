@@ -1,17 +1,9 @@
-# EXECUTION_STATE — Multi-Step Checkpoint
+# Execution state
 
-- **Execution Status:** `IN_PROGRESS`
-- **Active Phase:** Phase 1 — Core Engineering (Months 1–3)
-- **Governing Specification:** `docs/ki_jobsprache_gr_de.md`
-- **Last Updated:** 2026-12-09
-
-## Completed Work
-1. Created core governance and planning documentation (`README.md`, `AGENTS.md`, `docs/ROADMAP.md`, `docs/EXECUTION_STATE.md`, `CHANGELOG.md`).
-2. Added initial offline CI workflow (`.github/workflows/ci.yml`) enforcing structure and `Zero-Biometrics` compliance.
-
-## Known Failures / Blockers
-- None (`0` blockers).
-
-## Next Concrete Action
-0. Step 1 of `docs/PLAN_MVP.md`: skeleton committed; Owner connects Cloudflare Workers Builds per `docs/SETUP_MVP.md`. Next: step 2 (prompt + Chur glossary).
-1. (Superseded by the MVP plan, pending approval) Implement `P1-03` & `P1-04`: Add production `docker-compose.yml`, `livekit/livekit.yaml`, `caddy/Caddyfile`, and `database/init.sql` (`pgvector` schema) and verify via CI.
+- **Status:** `IN_PROGRESS`
+- **Version:** 0.1.2
+- **Updated:** 2026-12-17
+- **Done:** stage 0 and stage 1 code (see `CHANGELOG.md`).
+- **Production:** `https://jobsprache-mvp.ecooorg.workers.dev` still runs 0.1.1 until the first automatic deployment.
+- **Blocker:** repository secret `CLOUDFLARE_API_TOKEN` is missing (`SETUP_MVP.md`).
+- **Next action:** after the token is added, run the CI workflow and verify the deployment, then start stage 2 (record format and import of the glossaries into `app/data/`).

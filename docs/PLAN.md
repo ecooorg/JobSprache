@@ -1,0 +1,41 @@
+# Work plan
+
+Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable algorithms and code, quality of results, response speed, automatic diagnostics, automated development.
+
+## Decisions
+1. Technical dialect: technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar.
+2. Deployment through GitHub Actions, only after all checks pass.
+3. English UI; learning content in German and dialect; explanations in Russian.
+
+## Stages
+| # | Stage | Scope | Done when |
+|---|---|---|---|
+| 0 | Order and automation | Docs match decisions, clean dependencies, lint, one version source, auto-deploy with rollback | A change in `main` reaches production or rolls back by itself |
+| 1 | Diagnostics | Health with checks, client error and latency log, report page, daily monitor that opens an issue, browser tests | The cause of a failure is visible without screenshots |
+| 2 | Language base | One record format (DE, RU, dialect, topic, source, label, reviewer), import of glossaries, lessons v4 and phrases with schema, duplicate and conflict checks, technical scenarios, native-speaker review page | Every word shown has a source and a status |
+| 3 | Voice selection | Same phrase set across OpenAI realtime models and Swiss speech services; measure latency, cost, dialect quality, technical terms | Choice made from a measurement table and the Owner's listening test |
+| 4 | Voice dialogue | Full mock simulator first, then WebRTC with short-lived keys, transcript, reconnect, text fallback, passphrase, server-side minute and cost limits, PWA | 10-minute conversation without drops; latency measured on every turn |
+| 5 | Learning algorithms | Session analysis with strict schema, retry and deduplication; FSRS spaced repetition; level and scenario selection; feedback in Russian; progress | The next lesson is built from earlier results |
+| 6 | Quality control | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics on every prompt, model or vocabulary change | A regression blocks the release |
+| 7 | Extension | Pronunciation scoring (only with a verified model and reference audio), 10 modules, more learners, Swiss hosting, legal review; avatar last | After a week of real use |
+
+## Targets (not measurements)
+| Metric | Target |
+|---|---|
+| Median time to first reply audio | < 1000 ms, later < 550 ms |
+| Successful connections | >= 99% |
+| Forbidden dialect forms | 0 |
+| Seeded errors detected | >= 80% |
+| False corrections | <= 5% |
+
+## Known risks
+- No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
+- Whisper transcripts are close to Standard German and are not a dialect corpus.
+- Voice cost per minute depends strongly on session length; limits are required before live mode.
+- `archive/` holds copyrighted texts. Acceptable only for private personal use; remove them before a pilot or publication.
+- `main` cannot be branch-protected on the current GitHub plan.
+
+## Needed from the Owner
+- Stage 0: add the `CLOUDFLARE_API_TOKEN` secret (see `SETUP_MVP.md`).
+- Stage 2: a native speaker from Chur for review.
+- Stage 3: API keys with a spending limit, and a listening test.

@@ -1,0 +1,45 @@
+name: Production monitor
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Only used to know whether automatic deployment has been set up.
+      HAS_DEPLOY: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
+      GH_TOKEN: ${{ github.token }}
+      TITLE: "Monitor: production check failed"
+      RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    steps:
+      - uses: actions/checkout@v4
+        if: env.HAS_DEPLOY == 'true'
+      - uses: actions/setup-node@v4
+        if: env.HAS_DEPLOY == 'true'
+        with:
+          node-version: "22"
+      - name: Smoke check
+        id: smoke
+        if: env.HAS_DEPLOY == 'true'
+        run: |
+          set -o pipefail
+          node app/scripts/smoke.mjs https://jobsprache-mvp.ecooorg.workers.dev | tee smoke.log
+      - name: Open or update the issue
+        if: failure() && steps.smoke.outcome == 'failure'
+        run: |
+          body="$(printf 'Run: %s\n\n```\n%s\n```\n' "$RUN_URL" "$(tail -c 3000 smoke.log)")"
+          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi
+      - name: Close the issue after recovery
+        if: success() && env.HAS_DEPLOY == 'true'
+        run: |
+          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$n" ]; then gh issue close "$n" --comment "Recovered: $RUN_URL"; fi

@@ -2,6 +2,14 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.1.2] - 2026-12-17
+### Change record
+Owner approved `docs/PLAN.md` and three decisions: technical dialect = Swiss Standard German terms inside verified Churerdeutsch sentences; deploy through GitHub Actions; English UI. Added diagnostics (health with database check, client error and timing log, report page, microphone test) and automatic deployment with rollback and a daily monitor.
+### Technical record
+- `app/` (diagnostic log in D1 `jobsprache-db`, CSP headers, lint, browser tests, single version source, dependencies upgraded: npm audit 0 findings), `.github/workflows/ci.yml`, `monitor.yml`, `AGENTS.md`, `README.md`, `docs/`.
+- Superseded rules: AGENTS 3.1/3.3 (LiveKit, Swiss residency) deferred; 70% technical content is now 80%; README language is English; no new copies in `archive/`.
+- Local: lint, typecheck, 8 unit tests, 2 browser tests, smoke check PASS. Deployment NOT_RUN until the `CLOUDFLARE_API_TOKEN` secret exists.
+
 ## [0.1.1] - 2026-12-17
 ### Added
 - MVP app skeleton `app/` (Cloudflare Worker, `/api/health`, placeholder page, default `APP_MODE=mock`), CI job `app-mvp-checks`, `docs/SETUP_MVP.md`.
