@@ -6,7 +6,7 @@ export interface Case {
   error?: string; // the wrong words; absent for a correct sentence
 }
 
-export const GATE = { detected: 0.8, falseAlarms: 0.1, unanswered: 0.2 };
+export const GATE = { detected: 0.8, falseAlarms: 0.05, unanswered: 0.2 };
 
 export function score(cases: Case[], results: (Mistake[] | null)[]) {
   let seeded = 0;
