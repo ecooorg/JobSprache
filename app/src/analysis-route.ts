@@ -1,9 +1,9 @@
 // POST /api/analyze: one analysis per conversation id, stored so that a repeat costs nothing.
 import scenarios from "../data/scenarios.json";
 import { DAILY_TURN_CAP, take } from "./access";
-import { type Analysis, analysisBody, parseAnalysis } from "./analysis";
+import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
-import { askModels, cascade, type Turn } from "./gemini";
+import { cascade, type Turn } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
 import { keyName } from "./learners";
 import { saveSession, storedSession } from "./study";
@@ -36,8 +36,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
   let result: Analysis;
   try {
-    const parse = (data: unknown) => parseAnalysis(data, scenario, turns);
-    result = (await askModels(key, cascade(env.MODEL_CASCADE_STRONG), analysisBody(turns), parse)).value;
+    result = await analyse(key, cascade(env.MODEL_CASCADE_STRONG), scenario, turns);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown";
     await insertEvent(env.DB, { level: "error", kind: "analysis.upstream", message: `learner ${learner}: ${reason}`, value_ms: null }, version);

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import scenarios from "../data/scenarios.json";
-import { parseAnalysis } from "../src/analysis";
+import { analyse, parseAnalysis } from "../src/analysis";
 import type { Turn } from "../src/gemini";
 import { lesson, nextScenario, progress, review, saveSession } from "../src/study";
 import worker, { type Env } from "../src/worker";
@@ -37,6 +37,17 @@ describe("analysis", () => {
   });
 });
 
+describe("second check", () => {
+  const answers = (...values: object[]) =>
+    vi.fn(async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(values.shift()) }] } }] }));
+
+  it("drops what the second examiner rejects and fails when it gives no answer", async () => {
+    const rejected = await analyse("k", ["m"], scenario, history, answers(reply, { keep: [] }));
+    expect(rejected.mistakes).toEqual([]);
+    await expect(analyse("k", ["m"], scenario, history, answers(reply, { nonsense: 1 }))).rejects.toThrow("rejected_reply");
+  });
+});
+
 describe("mistakes and the next scenario", () => {
   const result = { mistakes: [mistake], summary: "s", used: ["der Not-Halt"], missed: [] };
 
@@ -65,7 +76,11 @@ describe("/api/analyze", () => {
   it("calls the model once per conversation and stores no transcript", async () => {
     const upstream = vi
       .spyOn(globalThis, "fetch")
-      .mockImplementation(async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(reply) }] } }] }));
+      .mockImplementation(async (_url, init) => {
+        const checking = String(init?.body).includes("PROPOSALS:");
+        const value = checking ? { keep: [1] } : reply;
+        return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
+      });
     const { db, sqlite } = testDb();
     const env: Env = {
       ASSETS: { fetch: async () => new Response() },
@@ -86,7 +101,7 @@ describe("/api/analyze", () => {
     const body = { sessionId: "session-0001", scenarioId: scenario.id, history };
     expect(await (await post(body)).json()).toMatchObject({ mistakes: [mistake] });
     expect((await post(body)).status).toBe(200);
-    expect(upstream).toHaveBeenCalledTimes(1);
+    expect(upstream).toHaveBeenCalledTimes(2); // proposal and second check
     expect((await post({ ...body, sessionId: "session-0002", history: [history[0]] })).status).toBe(400);
     expect(JSON.stringify(sqlite.prepare("SELECT * FROM sessions").all())).not.toContain("neben der Tür");
     upstream.mockRestore();
