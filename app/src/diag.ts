@@ -36,7 +36,7 @@ export function parseEvent(raw: string): ClientEvent | null {
   return { level: level as ClientEvent["level"], kind, message: scrub(message), value_ms: ms };
 }
 
-// Returns false when the daily cap is reached. The cap is checked inside the insert statement.
+// Returns false when the diagnostic daily cap is reached. This is not a learner usage quota.
 export async function insertEvent(db: D1Database, e: ClientEvent, version: string): Promise<boolean> {
   const result = await db
     .prepare(
@@ -63,10 +63,40 @@ export async function summary(db: D1Database) {
                 COUNT(*) OVER (PARTITION BY kind) AS n
          FROM events WHERE value_ms IS NOT NULL AND ${LAST_DAY}
        )
-       SELECT kind, n, CAST(ROUND(AVG(value_ms)) AS INTEGER) AS median_ms
-       FROM ranked WHERE rn IN ((n + 1) / 2, (n + 2) / 2) GROUP BY kind, n`,
+       SELECT kind, n,
+              CAST(ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN value_ms END)) AS INTEGER) AS median_ms,
+              MAX(CASE WHEN rn >= CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
+       FROM ranked GROUP BY kind, n`,
     )
-    .all<{ kind: string; n: number; median_ms: number }>();
+    .all<{ kind: string; n: number; median_ms: number; p95_ms: number }>();
+  const modelUsage = await db
+    .prepare(
+      `WITH parsed AS (
+         SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
+                substr(message, instr(message, '|') + 1) AS model, value_ms
+         FROM events
+         WHERE kind IN ('turn.model', 'analysis.model') AND instr(message, '|') > 0 AND ${LAST_DAY}
+       ), ranked AS (
+         SELECT kind, slot, model, value_ms,
+                ROW_NUMBER() OVER (PARTITION BY kind, slot, model ORDER BY value_ms) AS rn,
+                COUNT(*) OVER (PARTITION BY kind, slot, model) AS n
+         FROM parsed
+       )
+       SELECT kind, slot, model, n AS successes,
+              CAST(ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN value_ms END)) AS INTEGER) AS median_ms,
+              MAX(CASE WHEN rn >= CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
+       FROM ranked GROUP BY kind, slot, model, n ORDER BY kind, slot, model`,
+    )
+    .all<{ kind: string; slot: string; model: string; successes: number; median_ms: number; p95_ms: number }>();
+  const keyErrors = await db
+    .prepare(
+      `SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
+              substr(message, instr(message, '|') + 1) AS reason, COUNT(*) AS failures
+       FROM events
+       WHERE kind IN ('turn.key_error', 'analysis.key_error') AND instr(message, '|') > 0 AND ${LAST_DAY}
+       GROUP BY kind, slot, reason ORDER BY failures DESC`,
+    )
+    .all<{ kind: string; slot: string; reason: string; failures: number }>();
   const problems = await db
     .prepare(
       `SELECT ts, level, kind, message, version FROM events
@@ -76,6 +106,8 @@ export async function summary(db: D1Database) {
   return {
     last_24h: Object.fromEntries(counts.results.map((r) => [r.level, r.n])),
     timings: timings.results,
+    model_usage: modelUsage.results,
+    key_errors: keyErrors.results,
     recent_problems: problems.results,
   };
 }
