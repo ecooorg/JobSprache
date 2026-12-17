@@ -1,4 +1,4 @@
-import { defineConfig } from "@playwright/test";
+import { defineConfig, devices } from "@playwright/test";
 
 export default defineConfig({
   testDir: "e2e",
@@ -11,6 +11,11 @@ export default defineConfig({
     permissions: ["microphone"],
     launchOptions: { args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream"] },
   },
+  projects: [
+    { name: "desktop-chromium", use: { ...devices["Desktop Chrome"] } },
+    { name: "android-chromium", use: { ...devices["Pixel 7"] } },
+    { name: "ios-viewport-chromium", use: { ...devices["iPhone 13"], browserName: "chromium" } },
+  ],
   webServer: {
     command:
       "npx wrangler d1 migrations apply jobsprache-db --local && npx wrangler dev --ip 127.0.0.1 --port 8787",
