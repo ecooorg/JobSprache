@@ -107,13 +107,6 @@ async function openGeminiSession(
     if (onMessage) socket.removeEventListener("message", onMessage);
     if (onError) socket.removeEventListener("error", onError);
   }
-  // Ask the model to open the scenario; the actual learner's speech is streamed afterwards.
-  socket.send(JSON.stringify({
-    clientContent: {
-      turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
-      turnComplete: true,
-    },
-  }));
   return { socket, setupMessage, pending };
 }
 
@@ -213,6 +206,12 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   const [client, server] = Object.values(pair);
   bridge(server, upstream);
   server.send(setupMessage);
+  upstream.send(JSON.stringify({
+    clientContent: {
+      turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
+      turnComplete: true,
+    },
+  }));
   for (const message of pending) server.send(message);
   return new Response(null, {
     status: 101,
