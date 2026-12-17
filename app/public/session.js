@@ -22,6 +22,7 @@ export function createSession({
   let state = "idle";
   let generation = 0; // replies from an earlier session are ignored
   let limitTimer;
+  let activeController;
 
   const set = (next) => {
     state = next;
@@ -31,22 +32,37 @@ export function createSession({
   function end(next = "ended") {
     generation++;
     clearTimeout(limitTimer);
+    activeController?.abort();
+    activeController = undefined;
     transport.close();
     set(next);
   }
 
+  async function invoke(operation) {
+    const controller = new AbortController();
+    activeController = controller;
+    try {
+      return await withTimeout(operation(controller.signal), timeoutMs);
+    } catch (error) {
+      controller.abort();
+      throw error;
+    } finally {
+      if (activeController === controller) activeController = undefined;
+    }
+  }
+
   async function request(text, id) {
     try {
-      return await withTimeout(transport.send(text), timeoutMs);
+      return await invoke((signal) => transport.send(text, { signal }));
     } catch (error) {
       // A wrong passphrase or a used-up cap will not get better by reconnecting.
       if (id !== generation || error.fatal) throw error;
       onEvent("warn", "talk.reconnect", error.message);
       set("reconnecting");
       transport.close();
-      await withTimeout(transport.connect(), timeoutMs);
+      await invoke((signal) => transport.connect({ signal }));
       if (id !== generation) throw error;
-      return await withTimeout(transport.send(text), timeoutMs);
+      return await invoke((signal) => transport.send(text, { signal }));
     }
   }
 
@@ -80,7 +96,7 @@ export function createSession({
       const id = ++generation;
       set("connecting");
       try {
-        await withTimeout(transport.connect(), timeoutMs);
+        await invoke((signal) => transport.connect({ signal }));
       } catch (error) {
         if (id !== generation) return;
         onEvent("error", "talk.connect", error.message);
