@@ -8,12 +8,9 @@ const PROTOCOL = "jobsprache.v1";
 const LIVE_MODEL_DEFAULT = "gemini-3.8-live";
 const SETUP_TIMEOUT_MS = 8000;
 
-function secretFromProtocols(header: string | null): string | null {
-  const protocols = (header ?? "").split(",").map((value) => value.trim());
-  const token = protocols.find((value) => value.startsWith("auth."));
-  if (!protocols.includes(PROTOCOL) || !token) return null;
+function decodeProtocolValue(token: string, prefix: string): string | null {
   try {
-    const encoded = token.slice(5).replace(/-/g, "+").replace(/_/g, "/");
+    const encoded = token.slice(prefix.length).replace(/-/g, "+").replace(/_/g, "/");
     const binary = atob(encoded + "=".repeat((4 - (encoded.length % 4)) % 4));
     return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
   } catch {
@@ -21,6 +18,19 @@ function secretFromProtocols(header: string | null): string | null {
   }
 }
 
+function authFromProtocols(header: string | null): { secret: string; resumeHandle: string | null; slot: string | null } | null {
+  const protocols = (header ?? "").split(",").map((value) => value.trim());
+  const auth = protocols.find((value) => value.startsWith("auth."));
+  if (!protocols.includes(PROTOCOL) || !auth) return null;
+  const secret = decodeProtocolValue(auth, "auth.");
+  if (!secret) return null;
+  const resume = protocols.find((value) => value.startsWith("resume."));
+  const resumeHandle = resume ? decodeProtocolValue(resume, "resume.") : null;
+  const slotToken = protocols.find((value) => value.startsWith("slot."));
+  const slot = slotToken?.slice(5) ?? null;
+  if (slot && !/^key_[0-9]$/.test(slot)) return null;
+  return { secret, resumeHandle, slot };
+}
 function systemPrompt(scenario: (typeof scenarios)[number]): string {
   return [
     "You are a patient workplace German conversation coach for an adult learner in Chur, Switzerland.",
@@ -40,6 +50,7 @@ async function openGeminiSession(
   key: string,
   scenario: (typeof scenarios)[number],
   model: string,
+  resumeHandle: string | null,
 ): Promise<{ socket: WebSocket; setupMessage: string; pending: string[] }> {
   const endpoint =
     `https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(key)}`;
@@ -93,6 +104,7 @@ async function openGeminiSession(
           realtimeInputConfig: {
             automaticActivityDetection: { disabled: false, silenceDurationMs: 700 },
           },
+          sessionResumption: resumeHandle ? { handle: resumeHandle } : {},
           contextWindowCompression: {
             triggerTokens: "10000",
             slidingWindow: { targetTokens: "512" },
@@ -159,9 +171,9 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   }
   const origin = request.headers.get("origin");
   if (origin !== url.origin) return json({ error: "forbidden" }, 403);
-  const secret = secretFromProtocols(request.headers.get("sec-websocket-protocol"));
-  if (!secret) return json({ error: "unauthorized" }, 401);
-  const learner = await learnerOf(request, env, encodeURIComponent(secret));
+  const auth = authFromProtocols(request.headers.get("sec-websocket-protocol"));
+  if (!auth) return json({ error: "unauthorized" }, 401);
+  const learner = await learnerOf(request, env, encodeURIComponent(auth.secret));
   if (learner instanceof Response) return learner;
   const scenarioId = url.searchParams.get("scenario");
   const scenario = scenarios.find((item) => item.id === scenarioId);
@@ -170,14 +182,16 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return json({ error: "no_key" }, 503);
   const model = env.LIVE_VOICE_MODEL || LIVE_MODEL_DEFAULT;
+  const preferredIndex = auth.slot ? keys.findIndex((entry) => entry.slot === auth.slot) : -1;
+  const orderedKeys = preferredIndex >= 0 ? [...keys.slice(preferredIndex), ...keys.slice(0, preferredIndex)] : keys;
   let upstream: WebSocket | undefined;
   let setupMessage = "";
   let pending: string[] = [];
   let slot = "";
   const started = Date.now();
-  for (const entry of keys) {
+  for (const entry of orderedKeys) {
     try {
-      const opened = await openGeminiSession(entry.key, scenario, model);
+      const opened = await openGeminiSession(entry.key, scenario, model, auth.resumeHandle);
       upstream = opened.socket;
       setupMessage = opened.setupMessage;
       pending = opened.pending;
