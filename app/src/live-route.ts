@@ -1,0 +1,225 @@
+import scenarios from "../data/scenarios.json";
+import { insertEvent } from "./diag";
+import { isLive, json, learnerOf } from "./http";
+import { nextGeminiKeys } from "./learners";
+import type { Env } from "./worker";
+
+const PROTOCOL = "jobsprache.v1";
+const LIVE_MODEL_DEFAULT = "gemini-3.8-live";
+const SETUP_TIMEOUT_MS = 8000;
+
+function secretFromProtocols(header: string | null): string | null {
+  const protocols = (header ?? "").split(",").map((value) => value.trim());
+  const token = protocols.find((value) => value.startsWith("auth."));
+  if (!protocols.includes(PROTOCOL) || !token) return null;
+  try {
+    const encoded = token.slice(5).replace(/-/g, "+").replace(/_/g, "/");
+    const binary = atob(encoded + "=".repeat((4 - (encoded.length % 4)) % 4));
+    return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
+  } catch {
+    return null;
+  }
+}
+
+function systemPrompt(scenario: (typeof scenarios)[number]): string {
+  return [
+    "You are a patient workplace German conversation coach for an adult learner in Chur, Switzerland.",
+    "Speak concise, natural Swiss Standard German. Do not invent Churerdeutsch words or claim a dialect form is verified when it is not.",
+    "Use the scenario role and goals below. Ask one clear question at a time and wait for the learner.",
+    "Correct only meaningful errors, briefly and kindly. Keep safety instructions accurate; never suggest bypassing machine guards, lockout procedures or emergency stops.",
+    "The learner may speak with a non-native accent. Prioritise intelligibility and workplace communication over accent imitation.",
+    "Begin by saying this exact opening: " + scenario.opening,
+    "Your role: " + scenario.role,
+    "Goals: " + scenario.goals.join("; "),
+    "Important terms: " + scenario.terms.join(", "),
+    "Useful vocabulary: " + scenario.vocabulary.map(([de, ru]) => de + " (" + ru + ")").join("; "),
+  ].join("\n");
+}
+
+async function openGeminiSession(
+  key: string,
+  scenario: (typeof scenarios)[number],
+  model: string,
+): Promise<{ socket: WebSocket; setupMessage: string; pending: string[] }> {
+  const endpoint =
+    "https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
+    encodeURIComponent(key);
+  const response = await fetch(endpoint, { headers: { Upgrade: "websocket" } });
+  const socket = response.webSocket;
+  if (!socket) {
+    await response.body?.cancel();
+    throw new Error("handshake_" + response.status);
+  }
+  socket.accept({ allowHalfOpen: true });
+  const pending: string[] = [];
+  let setupMessage = "";
+  let onMessage: ((event: MessageEvent) => void) | undefined;
+  let onError: (() => void) | undefined;
+  try {
+    await new Promise<void>((resolve, reject) => {
+      const timer = setTimeout(() => reject(new Error("setup_timeout")), SETUP_TIMEOUT_MS);
+      onMessage = (event: MessageEvent) => {
+        if (typeof event.data !== "string") return;
+        let message: Record<string, unknown>;
+        try {
+          message = JSON.parse(event.data) as Record<string, unknown>;
+        } catch {
+          return;
+        }
+        if (message.setupComplete) {
+          setupMessage = event.data;
+          clearTimeout(timer);
+          resolve();
+        } else if (message.error) {
+          clearTimeout(timer);
+          reject(new Error("setup_rejected"));
+        } else {
+          pending.push(event.data);
+        }
+      };
+      onError = () => {
+        clearTimeout(timer);
+        reject(new Error("upstream_socket_error"));
+      };
+      socket.addEventListener("message", onMessage);
+      socket.addEventListener("error", onError);
+      socket.send(JSON.stringify({
+        setup: {
+          model: "models/" + model,
+          generationConfig: { responseModalities: ["AUDIO"] },
+          systemInstruction: { parts: [{ text: systemPrompt(scenario) }] },
+          inputAudioTranscription: {},
+          outputAudioTranscription: {},
+          realtimeInputConfig: {
+            automaticActivityDetection: { disabled: false, silenceDurationMs: 700 },
+          },
+          contextWindowCompression: {
+            triggerTokens: "10000",
+            slidingWindow: { targetTokens: "512" },
+          },
+        },
+      }));
+    });
+  } catch (error) {
+    try { socket.close(1011, "setup_failed"); } catch { /* already closed */ }
+    throw error;
+  } finally {
+    if (onMessage) socket.removeEventListener("message", onMessage);
+    if (onError) socket.removeEventListener("error", onError);
+  }
+  // Ask the model to open the scenario; the actual learner's speech is streamed afterwards.
+  socket.send(JSON.stringify({
+    clientContent: {
+      turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
+      turnComplete: true,
+    },
+  }));
+  return { socket, setupMessage, pending };
+}
+
+function validCloseCode(code: number): number {
+  return code === 1000 || (code >= 3000 && code <= 4999) ? code : 1011;
+}
+
+function bridge(client: WebSocket, server: WebSocket, upstream: WebSocket): void {
+  server.accept({ allowHalfOpen: true });
+  server.send(JSON.stringify({ setupComplete: true }));
+  upstream.addEventListener("message", (event) => {
+    if (server.readyState !== WebSocket.CLOSED && server.readyState !== WebSocket.CLOSING) {
+      try { server.send(event.data as string | ArrayBuffer); } catch { /* peer disconnected */ }
+    }
+  });
+  server.addEventListener("message", (event) => {
+    if (typeof event.data !== "string" || event.data.length > 100_000) {
+      server.close(1009, "invalid_message");
+      return;
+    }
+    try {
+      const message = JSON.parse(event.data) as Record<string, unknown>;
+      if (!message.realtimeInput) {
+        server.close(1008, "realtime_input_only");
+        return;
+      }
+      if (upstream.readyState === WebSocket.OPEN) upstream.send(event.data);
+    } catch {
+      server.close(1008, "invalid_json");
+    }
+  });
+  server.addEventListener("close", (event) => {
+    if (upstream.readyState === WebSocket.OPEN) upstream.close(validCloseCode(event.code), "client_closed");
+  });
+  upstream.addEventListener("close", (event) => {
+    if (server.readyState === WebSocket.OPEN) server.close(validCloseCode(event.code), "provider_closed");
+  });
+  server.addEventListener("error", () => {
+    if (upstream.readyState === WebSocket.OPEN) upstream.close(1011, "client_error");
+  });
+  upstream.addEventListener("error", () => {
+    if (server.readyState === WebSocket.OPEN) server.close(1011, "provider_error");
+  });
+  // Keep the client parameter explicit: the returned socket is the peer of server.
+  void client;
+}
+
+export async function liveRoute(request: Request, env: Env, url: URL, version: string): Promise<Response> {
+  if (env.STREAMING_VOICE_ENABLED !== "true") return json({ error: "not_found" }, 404);
+  if (!isLive(env)) return json({ error: "not_configured" }, 503);
+  if (request.method !== "GET" || request.headers.get("upgrade")?.toLowerCase() !== "websocket") {
+    return json({ error: "websocket_required" }, 426);
+  }
+  const origin = request.headers.get("origin");
+  if (origin !== url.origin) return json({ error: "forbidden" }, 403);
+  const secret = secretFromProtocols(request.headers.get("sec-websocket-protocol"));
+  if (!secret) return json({ error: "unauthorized" }, 401);
+  const headers = new Headers(request.headers);
+  headers.set("x-passphrase", encodeURIComponent(secret));
+  const authRequest = new Request(request, { headers });
+  const learner = await learnerOf(authRequest, env);
+  if (learner instanceof Response) return learner;
+  const scenarioId = url.searchParams.get("scenario");
+  const scenario = scenarios.find((item) => item.id === scenarioId);
+  if (!scenario) return json({ error: "bad_scenario" }, 400);
+  if (!env.DB) return json({ error: "no_database" }, 503);
+  const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
+  if (!keys.length) return json({ error: "no_key" }, 503);
+  const model = env.LIVE_VOICE_MODEL || LIVE_MODEL_DEFAULT;
+  let upstream: WebSocket | undefined;
+  let setupMessage = "";
+  let pending: string[] = [];
+  let slot = "";
+  const started = Date.now();
+  for (const entry of keys) {
+    try {
+      const opened = await openGeminiSession(entry.key, scenario, model);
+      upstream = opened.socket;
+      setupMessage = opened.setupMessage;
+      pending = opened.pending;
+      slot = entry.slot;
+      break;
+    } catch {
+      await insertEvent(env.DB, {
+        level: "warn",
+        kind: "live.key_error",
+        message: entry.slot + "|setup_failed",
+        value_ms: null,
+      }, version).catch(() => false);
+    }
+  }
+  if (!upstream) return json({ error: "upstream" }, 502);
+  await insertEvent(env.DB, {
+    level: "info",
+    kind: "live.model",
+    message: slot + "|" + model,
+    value_ms: Date.now() - started,
+  }, version).catch(() => false);
+  const pair = new WebSocketPair();
+  const [client, server] = Object.values(pair);
+  bridge(client, server, upstream);
+  server.send(setupMessage);
+  for (const message of pending) server.send(message);
+  return new Response(null, {
+    status: 101,
+    headers: { "Sec-WebSocket-Protocol": PROTOCOL },
+    webSocket: client,
+  });
+}
