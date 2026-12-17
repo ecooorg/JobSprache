@@ -1,6 +1,6 @@
 import scenarios from "../data/scenarios.json";
 import pkg from "../package.json";
-import { DAILY_TURN_CAP, sameSecret, take } from "./access";
+import { sameSecret } from "./access";
 import { analyzeRoute } from "./analysis-route";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
@@ -84,20 +84,23 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
   if (!isLive(env)) return json({ error: "not_configured" }, 503);
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
-  const keys = nextGeminiKeys((name) => env[name as keyof Env] as string | undefined);
-  if (!keys.length) return json({ error: "no_key" }, 503);
   const data = await readJson(request, url, MAX_TURN_BYTES);
   if (data instanceof Response) return data;
   if ((data as { check?: unknown }).check === true) return json({ ok: true });
   const turn = parseTurn(data);
   if (!turn) return json({ error: "bad_turn" }, 400);
   if (!env.DB) return json({ error: "no_database" }, 503);
-  if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
+  const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
+  if (!keys.length) return json({ error: "no_key" }, 503);
   try {
     const started = Date.now();
     const configured = cascade(env.MODEL_CASCADE_STRONG);
     const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
-    const rotated = await withGeminiKeyFallback(keys, (key) => askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS));
+    const rotated = await withGeminiKeyFallback(
+      keys,
+      (key) => askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS),
+      (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: slot + "|" + reason, value_ms: null }, VERSION),
+    );
     const result = rotated.value;
     const ms = Date.now() - started;
     // Log the safe pool slot and model, never the credential.
