@@ -2,7 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
-## [Unreleased] - 2026-12-17
+## [0.1.1] - 2026-12-17
+### Added
+- MVP app skeleton `app/` (Cloudflare Worker, `/api/health`, placeholder page, default `APP_MODE=mock`), CI job `app-mvp-checks`, `docs/SETUP_MVP.md`.
+- Technical record: local `tsc` and `vitest` PASS (3 tests); CI_PENDING; no deployment yet, awaits Owner connecting Cloudflare Workers Builds. Owner decisions recorded: Cloudflare yes, LiveKit and Swiss-only residency deferred (supersedes AGENTS §3.1/§3.3 for the personal MVP only), paid keys later.
+
+## [Unreleased-plan] - 2026-12-17
 ### Added
 - `docs/PLAN_MVP.md`: contradictions and risks review, first vertical slice (single-user MVP on Cloudflare Workers + OpenAI Realtime over WebRTC + Haiku memory) and an 8-step plan. Copy in `archive/docs/PLAN_MVP.md`.
 - Technical record: documentation only, no code. LiveKit, pgvector, Wav2Vec2 and MediaPipe are deferred pending Owner approval of the plan.

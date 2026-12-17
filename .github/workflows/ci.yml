@@ -78,3 +78,40 @@ jobs:
           else
             echo "Frontend scaffold not yet initialized (Phase 1 P1-08 pending)."
           fi
+
+  app-mvp-checks:
+    name: MVP app (Worker) typecheck, tests, privacy gate
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Install, typecheck and test (offline, no paid API calls)
+        working-directory: app
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Privacy gate (no camera or video capture in app/)
+        run: |
+          if grep -rnEi "video: *true|video: *\{|mediapipe|face_mesh|getDisplayMedia" app/src app/public; then
+            echo "PRIVACY VIOLATION: camera/video capture found in app/. Must stay audio-only or fully local."
+            exit 1
+          fi
+          echo "Audio-only privacy gate passed."
+
+      - name: Secret scan (simple patterns)
+        run: |
+          if grep -rnE "sk-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,}" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=archive . ; then
+            echo "SECRET LEAK: API key pattern found in repository."
+            exit 1
+          fi
+          echo "No key patterns found."
