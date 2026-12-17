@@ -156,9 +156,34 @@ function validCloseCode(code: number): number {
   return code === 1000 || (code >= 3000 && code <= 4999) ? code : 1011;
 }
 
-function bridge(server: WebSocket, upstream: WebSocket): void {
+function bridge(server: WebSocket, upstream: WebSocket, onFirstAudio: (ms: number) => void): void {
+  let lastInputAt: number | null = null;
+  let measured = false;
   server.accept({ allowHalfOpen: true });
   upstream.addEventListener("message", (event) => {
+    if (typeof event.data === "string") {
+      try {
+        const message = JSON.parse(event.data) as { serverContent?: { inputTranscription?: { text?: string }; modelTurn?: { parts?: Array<{ inlineData?: { mimeType?: string }; inline_data?: { mime_type?: string } }> }; turnComplete?: boolean } };
+        const content = message.serverContent;
+        if (content?.inputTranscription?.text) {
+          lastInputAt = Date.now();
+          measured = false;
+        }
+        const hasAudio = content?.modelTurn?.parts?.some((part) =>
+          (part.inlineData?.mimeType ?? part.inline_data?.mime_type ?? "").startsWith("audio/pcm"),
+        );
+        if (hasAudio && lastInputAt !== null && !measured) {
+          measured = true;
+          onFirstAudio(Date.now() - lastInputAt);
+        }
+        if (content?.turnComplete) {
+          lastInputAt = null;
+          measured = false;
+        }
+      } catch {
+        // Non-JSON provider frames are forwarded unchanged.
+      }
+    }
     if (server.readyState !== WebSocket.CLOSED && server.readyState !== WebSocket.CLOSING) {
       try { server.send(event.data as string | ArrayBuffer); } catch { /* peer disconnected */ }
     }
@@ -244,7 +269,12 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   }, version).catch(() => false);
   const pair = new WebSocketPair();
   const [client, server] = Object.values(pair);
-  bridge(server, upstream);
+  bridge(server, upstream, (ms) => insertEvent(env.DB as D1Database, {
+    level: "info",
+    kind: "live.turn",
+    message: `${slot}|${model}`,
+    value_ms: ms,
+  }, version).catch(() => false));
   server.send(JSON.stringify({ jobsprache: { slot } }));
   server.send(setupMessage);
   if (!auth.resumeHandle) {
