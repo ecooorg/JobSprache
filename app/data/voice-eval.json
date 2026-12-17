@@ -1,0 +1,182 @@
+[
+  {
+    "id": "safety-stop-voice-1",
+    "scenario": "safety-stop",
+    "text": "Der Not-Halt ist neben der Tür.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "safety-stop-voice-2",
+    "scenario": "safety-stop",
+    "text": "Ich trage immer eine Schutzbrille und den Gehörschutz.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "cnc-setup-voice-1",
+    "scenario": "cnc-setup",
+    "text": "Zuerst prüfe ich das Werkzeug.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "cnc-setup-voice-2",
+    "scenario": "cnc-setup",
+    "text": "Ich habe den Nullpunkt gesetzt.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "maintenance-fault-voice-1",
+    "scenario": "maintenance-fault",
+    "text": "Das Ventil ist seit gestern undicht.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "maintenance-fault-voice-2",
+    "scenario": "maintenance-fault",
+    "text": "Der Sensor ist kaputtgegangen.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "shift-handover-voice-1",
+    "scenario": "shift-handover",
+    "text": "Der Auftrag ist noch nicht erledigt.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "shift-handover-voice-2",
+    "scenario": "shift-handover",
+    "text": "Der Ausschuss war heute ziemlich hoch.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "automation-restart-voice-1",
+    "scenario": "automation-restart",
+    "text": "Der Roboter steht, weil die Schutztür offen ist.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "automation-restart-voice-2",
+    "scenario": "automation-restart",
+    "text": "Ich habe die Fehlermeldung quittiert.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "electrical-cabinet-voice-1",
+    "scenario": "electrical-cabinet",
+    "text": "Zuerst schalte ich die Sicherung aus.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "electrical-cabinet-voice-2",
+    "scenario": "electrical-cabinet",
+    "text": "Ich habe geprüft, dass keine Spannung da ist.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "cad-change-voice-1",
+    "scenario": "cad-change",
+    "text": "Wir müssen die Bohrung vergrössern, weil die Schraube nicht passt.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "cad-change-voice-2",
+    "scenario": "cad-change",
+    "text": "Ich habe die Stückliste angepasst.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "logistics-quality-voice-1",
+    "scenario": "logistics-quality",
+    "text": "Die Lieferung ist gestern angekommen.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "logistics-quality-voice-2",
+    "scenario": "logistics-quality",
+    "text": "Auf dem Lieferschein fehlen zwei Positionen.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "building-onsite-voice-1",
+    "scenario": "building-onsite",
+    "text": "Die Heizung funktioniert seit drei Tagen nicht.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "building-onsite-voice-2",
+    "scenario": "building-onsite",
+    "text": "Ich muss zuerst die Leitung entlüften.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "authorities-daily-voice-1",
+    "scenario": "authorities-daily",
+    "text": "Ich möchte mich bei der Gemeinde anmelden.",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  },
+  {
+    "id": "authorities-daily-voice-2",
+    "scenario": "authorities-daily",
+    "text": "Welche Unterlagen muss ich mitbringen?",
+    "targetDialect": "Churerdeutsch",
+    "source": "app/data/eval.json",
+    "referenceAudio": null,
+    "nativeSpeakerReview": "pending"
+  }
+]
