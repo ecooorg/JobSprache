@@ -52,6 +52,15 @@ def resolve(url, max_eps, tmp):
     return [(url, "")]
 
 
+def load_wav(path):
+    """16 kHz mono PCM16 wav -> float32 array (avoids PyAV version issues)."""
+    import wave
+    import numpy as np
+    with wave.open(str(path), "rb") as w:
+        data = w.readframes(w.getnframes())
+    return np.frombuffer(data, dtype=np.int16).astype(np.float32) / 32768.0
+
+
 def main():
     urls, model_name, max_min, max_eps, out_dir = sys.argv[1:6]
     max_min, max_eps = int(max_min), int(max_eps)
@@ -84,7 +93,7 @@ def main():
                             "-segment_time", str(chunk), "-c", "copy",
                             str(audio_dir / f"{sid}_%04d.wav")], check=True)
             for i, c in enumerate(sorted(audio_dir.glob(f"{sid}_*.wav"))):
-                segs, _ = model.transcribe(str(c), language="de", beam_size=5, vad_filter=True)
+                segs, _ = model.transcribe(load_wav(c), language="de", beam_size=5, vad_filter=True)
                 text = " ".join(s.text.strip() for s in segs).strip()
                 t0 = i * chunk
                 rows.append({"id": f"{sid}-{i:04d}", "text": text,
