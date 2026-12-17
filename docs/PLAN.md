@@ -46,8 +46,15 @@ Done in this order; each step ships through CI with its own tests.
 | 0.3.0 | Missing Russian explanations, topic lessons, spaced repetition (FSRS), progress per learner, data deletion | Unit, API and browser tests |
 | 0.4.0 | Analysis after a conversation (strict schema, retry, deduplication), feedback in Russian, mistakes go into repetition, next scenario from earlier results | Unit and API tests with fake model answers |
 | 0.5.0 | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics; a regression blocks the deployment | Live evaluation in CI |
-| 0.6.0 | Installable app, offline shell, latency in the report, 10-minute session test, CI upkeep | Browser and unit tests |
+| 0.6.x | Installable app, offline shell, latency in the report, 10-minute session test, CI upkeep | Browser and unit tests |
 | later | Streaming speech-to-speech, more modules and scenarios | Needs a model choice and a listening test |
+
+Status 2026-12-17: 0.3.0 to 0.6.x are built. Open in this list: only "later".
+
+## Next automated candidates
+1. More scenarios up to the 10 modules of the specification, each with terms from the lexicon.
+2. A larger reference set for the quality gate, including spoken recordings.
+3. Streaming speech-to-speech prototype behind a flag (needs the Owner's model choice).
 
 ## Needs people (not scheduled yet)
 Listening test for voices, pronunciation reference audio, pilot with learners, legal review, removal of third-party books from `archive/` before publication.

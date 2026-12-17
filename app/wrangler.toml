@@ -19,11 +19,11 @@ migrations_dir = "migrations"
 [observability]
 enabled = true
 
-# Slows down passphrase guessing.
+# Slows down passphrase guessing without getting in the way of quick flashcard reviews.
 [[ratelimits]]
 name = "AUTH_LIMIT"
 namespace_id = "1001"
-simple = { limit = 30, period = 60 }
+simple = { limit = 240, period = 60 }
 
 # Live mode starts when the secrets GEMINI_API_KEY and APP_PASSPHRASE exist.
 [vars]
