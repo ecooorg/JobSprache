@@ -11,7 +11,7 @@ import { score } from "./score";
 const PAUSE_MS = 4500; // stays under the free tier's requests per minute
 
 it("finds seeded errors without inventing new ones", async () => {
-  const keys = Array.from({ length: GEMINI_KEY_SLOTS }, (_, learner) => ({ slot: `key_${learner}`, key: process.env[keyName(learner)] ?? "" }))
+  const keys = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => ({ slot: `key_${slot}`, key: process.env[keyName(slot)] ?? "" }))
     .filter((entry) => entry.key);
   const models = cascade(process.env.MODELS);
   expect(keys.length && models.length).toBeTruthy();
