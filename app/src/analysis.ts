@@ -130,13 +130,9 @@ export async function analyse(
   history: Turn[],
   send?: typeof fetch,
   hedgeMs = 0,
-  onModel?: (model: string, ms: number) => void | Promise<unknown>,
 ): Promise<Analysis> {
   const parse = (data: unknown) => parseAnalysis(data, scenario, history);
-  const draftStarted = Date.now();
-  const draftResult = await askModels(key, models, analysisBody(history), parse, send, hedgeMs);
-  await onModel?.(draftResult.model, Date.now() - draftStarted);
-  const draft = draftResult.value;
+  const draft = (await askModels(key, models, analysisBody(history), parse, send, hedgeMs)).value;
   if (!draft.mistakes.length) return draft;
   const keep = (data: unknown) => {
     const list = (data as { keep?: unknown } | null)?.keep;
