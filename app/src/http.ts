@@ -16,13 +16,13 @@ export function isLive(env: Env): boolean {
 }
 
 // The secret sent in a header, after the per-address rate limit. An error response when limited.
-export async function givenSecret(request: Request, env: Env, header: string): Promise<string | Response> {
+export async function givenSecret(request: Request, env: Env, header: string, supplied?: string): Promise<string | Response> {
   if (env.AUTH_LIMIT) {
     const key = request.headers.get("cf-connecting-ip") ?? "local";
     if (!(await env.AUTH_LIMIT.limit({ key })).success) return json({ error: "slow_down" }, 429);
   }
   // Percent-encoded by the browser, so that any characters fit into a header.
-  const given = request.headers.get(header) ?? "";
+  const given = supplied ?? request.headers.get(header) ?? "";
   try {
     return decodeURIComponent(given);
   } catch {
@@ -31,8 +31,8 @@ export async function givenSecret(request: Request, env: Env, header: string): P
 }
 
 // Which learner is calling: 0 for the Owner, 1-10 for learner access codes.
-export async function learnerOf(request: Request, env: Env): Promise<number | Response> {
-  const given = await givenSecret(request, env, "x-passphrase");
+export async function learnerOf(request: Request, env: Env, supplied?: string): Promise<number | Response> {
+  const given = await givenSecret(request, env, "x-passphrase", supplied);
   if (given instanceof Response) return given;
   const passphrase = env.APP_PASSPHRASE as string;
   if (await sameSecret(given, passphrase)) return 0;
