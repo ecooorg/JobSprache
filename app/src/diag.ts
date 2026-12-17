@@ -88,6 +88,28 @@ export async function summary(db: D1Database) {
        FROM ranked GROUP BY kind, slot, model, n ORDER BY kind, slot, model`,
     )
     .all<{ kind: string; slot: string; model: string; successes: number; median_ms: number; p95_ms: number }>();
+  const modelAttempts = await db
+    .prepare(
+      `WITH raw AS (
+         SELECT substr(message, 1, instr(message, '|') - 1) AS slot,
+                substr(message, instr(message, '|') + 1) AS rest, value_ms
+         FROM events WHERE kind = 'turn.attempt' AND instr(message, '|') > 0 AND ${LAST_DAY}
+       ), parsed AS (
+         SELECT slot, substr(rest, 1, instr(rest, '|') - 1) AS model,
+                substr(rest, instr(rest, '|') + 1) AS outcome, value_ms
+         FROM raw WHERE instr(rest, '|') > 0
+       ), ranked AS (
+         SELECT slot, model, outcome, value_ms,
+                ROW_NUMBER() OVER (PARTITION BY slot, model, outcome ORDER BY value_ms) AS rn,
+                COUNT(*) OVER (PARTITION BY slot, model, outcome) AS n
+         FROM parsed
+       )
+       SELECT slot, model, outcome, n AS attempts,
+              CAST(ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN value_ms END)) AS INTEGER) AS median_ms,
+              MAX(CASE WHEN rn = CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
+       FROM ranked GROUP BY slot, model, outcome, n ORDER BY slot, model, outcome`,
+    )
+    .all<{ slot: string; model: string; outcome: string; attempts: number; median_ms: number; p95_ms: number }>();
   const keyErrors = await db
     .prepare(
       `SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
@@ -107,6 +129,7 @@ export async function summary(db: D1Database) {
     last_24h: Object.fromEntries(counts.results.map((r) => [r.level, r.n])),
     timings: timings.results,
     model_usage: modelUsage.results,
+    model_attempts: modelAttempts.results,
     key_errors: keyErrors.results,
     recent_problems: problems.results,
   };
