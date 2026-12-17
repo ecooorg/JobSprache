@@ -42,7 +42,7 @@ describe("event log", () => {
       events: { last_24h: object; timings: object[]; recent_problems: { message: string }[] };
     };
     expect(report.events.last_24h).toEqual({ error: 1, info: 3 });
-    expect(report.events.timings).toEqual([{ kind: "page.health", n: 3, median_ms: 20 }]);
+    expect(report.events.timings).toEqual([{ kind: "page.health", n: 3, median_ms: 20, p95_ms: 30 }]);
     expect(report.events.recent_problems.map((p) => p.message)).toEqual(["boom"]);
   });
   it("rejects bad, oversized and cross-origin requests", async () => {
