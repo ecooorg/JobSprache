@@ -28,11 +28,11 @@ function systemPrompt(scenario: (typeof scenarios)[number]): string {
     "Use the scenario role and goals below. Ask one clear question at a time and wait for the learner.",
     "Correct only meaningful errors, briefly and kindly. Keep safety instructions accurate; never suggest bypassing machine guards, lockout procedures or emergency stops.",
     "The learner may speak with a non-native accent. Prioritise intelligibility and workplace communication over accent imitation.",
-    "Begin by saying this exact opening: " + scenario.opening,
-    "Your role: " + scenario.role,
-    "Goals: " + scenario.goals.join("; "),
-    "Important terms: " + scenario.terms.join(", "),
-    "Useful vocabulary: " + scenario.vocabulary.map(([de, ru]) => de + " (" + ru + ")").join("; "),
+    `Begin by saying this exact opening: ${scenario.opening}`,
+    `Your role: ${scenario.role}`,
+    `Goals: ${scenario.goals.join("; ")}`,
+    `Important terms: ${scenario.terms.join(", ")}`,
+    `Useful vocabulary: ${scenario.vocabulary.map(([de, ru]) => `${de} (${ru})`).join("; ")}`,
   ].join("\n");
 }
 
@@ -42,13 +42,12 @@ async function openGeminiSession(
   model: string,
 ): Promise<{ socket: WebSocket; setupMessage: string; pending: string[] }> {
   const endpoint =
-    "https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=" +
-    encodeURIComponent(key);
+    `https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(key)}`;
   const response = await fetch(endpoint, { headers: { Upgrade: "websocket" } });
   const socket = response.webSocket;
   if (!socket) {
     await response.body?.cancel();
-    throw new Error("handshake_" + response.status);
+    throw new Error(`handshake_${response.status}`);
   }
   socket.binaryType = "arraybuffer";
   socket.accept({ allowHalfOpen: true });
@@ -86,7 +85,7 @@ async function openGeminiSession(
       socket.addEventListener("error", onError);
       socket.send(JSON.stringify({
         setup: {
-          model: "models/" + model,
+          model: `models/${model}`,
           generationConfig: { responseModalities: ["AUDIO"] },
           systemInstruction: { parts: [{ text: systemPrompt(scenario) }] },
           inputAudioTranscription: {},
@@ -188,7 +187,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
       await insertEvent(env.DB, {
         level: "warn",
         kind: "live.key_error",
-        message: entry.slot + "|setup_failed",
+        message: `${entry.slot}|setup_failed`,
         value_ms: null,
       }, version).catch(() => false);
     }
@@ -197,7 +196,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   await insertEvent(env.DB, {
     level: "info",
     kind: "live.model",
-    message: slot + "|" + model,
+    message: `${slot}|${model}`,
     value_ms: Date.now() - started,
   }, version).catch(() => false);
   const pair = new WebSocketPair();
