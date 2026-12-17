@@ -6,7 +6,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ## Executive summary
 
-**Version 0.7.4 is deployed and its verified release pipeline passed. The learner pilot is not ready or authorised.** The previous false-correction regression is fixed: the latest live quality run on 100 sentences (50 seeded errors, 50 clean) reported 100% detection, 0% false alarms and 0% unanswered.
+**Version 0.7.5 is deployed and its verified release pipeline passed.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The previous false-correction regression remains fixed: the latest live quality run on 100 sentences (50 seeded errors, 50 clean) reported 100% detection, 0% false alarms and 0% unanswered.
 
 ### Verified release
 
