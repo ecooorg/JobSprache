@@ -154,6 +154,7 @@ async function loadScenarios() {
   try {
     const health = await (await fetch("/api/health")).json();
     live = health.mode === "live";
+    $("streaming-link").hidden = !health.features?.streamingVoice;
     $("login").hidden = !live;
     $("about").textContent = live
       ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. On a free key Google may also use it to improve its products. Corrected phrases are saved for your lessons."
