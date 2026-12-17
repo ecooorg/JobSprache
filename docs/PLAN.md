@@ -14,7 +14,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 
 | # | Stage | Current state | Remaining acceptance work |
 |---|---|---|---|
-| 0 | Order and automation | 0.7.4 deployed; 0.7.5 technical hardening is in progress. CI uses Node 24; 0.7.5 validation is pending. | Confirm 0.7.5 CI and deployment; strengthen automated release checks. |
+| 0 | Order and automation | 0.7.5 deployed; Node 24, CI gates and rollback workflow verified. Extended provider-secret scan and monitor-handler tests also pass. | Keep release checks reproducible; strengthen automated operational verification. |
 | 1 | Diagnostics | Implemented: health/database checks, client error and latency log, report page, daily monitor, D1-backed global key rotation and per-key/model statistics. First browser speech-start timing is now instrumented. | Use production measurements to optimise first-audio and total-turn latency; add automated monitor/alert-path tests. |
 | 2 | Language base | 538 sourced records, 10 scenarios, lessons and native-speaker review page. Data validation is automated. | Technical data-integrity and regression coverage are engineering work. Native-speaker approval of linguistic content is Owner-owned pre-use work. |
 | 3 | Voice selection | Provider benchmark harness and 20 fixed phrases prepared. | Improve repeatable technical latency/availability measurements. Native-speaker recordings/listening and provider choice or paid-provider approval are Owner-owned. |
