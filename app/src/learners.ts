@@ -51,7 +51,7 @@ export async function withGeminiKeyFallback<T>(
       return { value: await run(entry.key, entry.slot), slot: entry.slot };
     } catch (error) {
       const reason = error instanceof Error ? error.message.slice(0, 120) : "error";
-      failures.push(entry.slot + ":" + reason);
+      failures.push(`${entry.slot}:${reason}`);
       try {
         await onFailure?.(entry.slot, reason);
       } catch {
