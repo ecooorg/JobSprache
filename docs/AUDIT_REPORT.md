@@ -15,7 +15,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 - 71 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
 - Dependency audit: 0 vulnerabilities.
 - Numbered Gemini slots GEMINI_API_KEY_1 through GEMINI_API_KEY_9 passed. The base GEMINI_API_KEY returned HTTP 429 for gemini-3.5-flash-lite; global fallback remained available and all six live turns succeeded. Treat this as a per-key/model rate-limit warning, not a deployment failure.
-- Six live turns passed (five typed, one spoken). Median total turn latency was 1,654 ms; slowest 6,544 ms. This is about 18% below the previous 2,019 ms median but still above the <1,000 ms target. The sample is small and measures total turn time, not first-audio latency. Browser speech-synthesis start is now separately instrumented as talk.first_audio.
+- The 0.7.6 production smoke passed six turns (five typed, one spoken): 1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms. Correct median is 1,578 ms; slowest 2,635 ms. This is total turn time, not first-audio latency; browser speech-synthesis start is separately instrumented as talk.first_audio. The sample is small and remains above the <1,000 ms target.
 - STREAMING_VOICE_ENABLED=false. Production D1 primary is WEUR (Western Europe), not Switzerland.
 
 ## Inventory
