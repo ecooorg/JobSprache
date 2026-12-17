@@ -5,14 +5,17 @@ import cases from "../../data/eval.json";
 import scenarios from "../../data/scenarios.json";
 import { analyse, type Mistake } from "../../src/analysis";
 import { cascade, type Turn } from "../../src/gemini";
+import { keyName, LEARNERS, withGeminiKeyFallback } from "../../src/learners";
 import { score } from "./score";
 
 const PAUSE_MS = 4500; // stays under the free tier's requests per minute
 
 it("finds seeded errors without inventing new ones", async () => {
-  const key = process.env.GEMINI_API_KEY ?? "";
+  const keys = Array.from({ length: LEARNERS }, (_, learner) => ({ slot: `key_${learner}`, key: process.env[keyName(learner)] ?? "" }))
+    .filter((entry) => entry.key);
   const models = cascade(process.env.MODELS);
-  expect(key && models.length).toBeTruthy();
+  expect(keys.length && models.length).toBeTruthy();
+  let cursor = 0;
   const results: (Mistake[] | null)[] = [];
   for (const c of cases) {
     const scenario = scenarios.find((s) => s.id === c.scenario) ?? scenarios[0];
@@ -21,7 +24,10 @@ it("finds seeded errors without inventing new ones", async () => {
       { role: "user", text: c.text },
     ];
     try {
-      results.push((await analyse(key, models, scenario, history)).mistakes);
+      const start = cursor++ % keys.length;
+      const rotated = [...keys.slice(start), ...keys.slice(0, start)];
+      const result = await withGeminiKeyFallback(rotated, (key) => analyse(key, models, scenario, history));
+      results.push(result.value.mistakes);
     } catch (error) {
       console.log(`unanswered: ${(error as Error).message}`);
       results.push(null);
