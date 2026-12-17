@@ -66,7 +66,7 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 app/        Cloudflare Worker, static PWA, D1 migrations, tests, scripts; data/sources/ feeds the importer
 docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term specification
 .github/    CI with automatic deployment and daily monitor
-            (books, source material and the transcription tool live on the protected `archive` branch)
+            (unused original books and the transcription tool were moved to the protected `archive` branch; importer inputs remain in `app/data/sources` and require rights review before publication)
 ```
 
 ### Language & Encoding Rules
