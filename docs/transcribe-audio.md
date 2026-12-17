@@ -12,3 +12,7 @@
 
 ## Что попадает в git
 Только текст: transcripts/run-<id>/transcripts.csv и .md (копия в archive/transcripts/). Аудио хранится 7 дней как artifact запуска, в git не коммитится.
+
+## Готовые presets (сами удаляются после успеха)
+- .github/workflows/preset-regionaljournal-gr.yml: RSS Regionaljournal Graubünden, 3 последних выпуска по 5 минут, модель small. Запуск кнопкой Run workflow. После успешной записи текста файл сам удаляется коммитом в main; при ошибке остаётся.
+Свои ссылки: общий workflow «Transcribe audio».
