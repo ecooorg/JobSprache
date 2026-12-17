@@ -162,7 +162,7 @@ function bridge(server: WebSocket, upstream: WebSocket, onFirstAudio: (ms: numbe
   upstream.addEventListener("message", (event) => {
     if (typeof event.data === "string") {
       try {
-        const message = JSON.parse(event.data) as { serverContent?: { inputTranscription?: { text?: string }; modelTurn?: { parts?: Array<{ inlineData?: { mimeType?: string }; inline_data?: { mime_type?: string } }> }; turnComplete?: boolean } };
+        const message = JSON.parse(event.data) as { serverContent?: { inputTranscription?: { text?: string }; modelTurn?: { parts?: Array<{ inlineData?: { mimeType?: string }; inline_data?: { mime_type?: string } }> }; turnComplete?: boolean; interrupted?: boolean } };
         const content = message.serverContent;
         if (content?.inputTranscription?.text && !measured) lastInputAt = Date.now();
         const hasAudio = content?.modelTurn?.parts?.some((part) =>
