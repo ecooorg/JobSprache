@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import scenarios from "../data/scenarios.json";
 import { analyse, checkBody, parseAnalysis } from "../src/analysis";
 import type { Turn } from "../src/gemini";
-import { lesson, nextScenario, progress, review, saveSession } from "../src/study";
+import { claimSession, lesson, nextScenario, progress, review, saveSession } from "../src/study";
 import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
 
@@ -13,6 +13,12 @@ const history: Turn[] = [
 ];
 const mistake = { said: "Die Not-Halt", better: "Der Not-Halt", why: "Мужской род." };
 const reply = { mistakes: [mistake], summary: "Хорошо." };
+
+const storeSession = async (db: D1Database, learner: number, id: string, scenarioId: string, result: Parameters<typeof saveSession>[4], now = new Date()) => {
+  const claim = await claimSession(db, learner, id, now);
+  if (!claim) throw new Error("could_not_claim_test_session");
+  return saveSession(db, learner, id, scenarioId, result, claim, now);
+};
 
 describe("analysis", () => {
   it("keeps only corrections that quote the learner and change something", () => {
@@ -62,7 +68,7 @@ describe("mistakes and the next scenario", () => {
   it("turns a mistake into a due card that can be reviewed", async () => {
     const { db } = testDb();
     const now = new Date("2027-01-01T10:00:00Z");
-    await saveSession(db, 0, "session-1", scenario.id, result, now);
+    await storeSession(db, 0, "session-1", scenario.id, result, now);
     const [first] = (await lesson(db, 0, "my-mistakes", now)).cards;
     expect(first.de).toBe("Der Not-Halt");
     expect(await review(db, 0, { id: "review-000001", item: first.item, rating: 3 }, now)).not.toBeNull();
@@ -74,7 +80,7 @@ describe("mistakes and the next scenario", () => {
     expect(await nextScenario(db, 0)).toBe(scenarios[0].id);
     for (const [n, s] of scenarios.entries()) {
       expect(await nextScenario(db, 0)).toBe(s.id);
-      await saveSession(db, 0, `session-${n}`, s.id, { ...result, mistakes: [], used: s.terms.slice(0, n === 2 ? 0 : 3) });
+      await storeSession(db, 0, `session-${n}`, s.id, { ...result, mistakes: [], used: s.terms.slice(0, n === 2 ? 0 : 3) });
     }
     expect(await nextScenario(db, 0)).toBe(scenarios[2].id);
   });
