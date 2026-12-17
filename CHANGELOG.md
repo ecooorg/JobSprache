@@ -13,7 +13,7 @@ Technical reliability and latency work: concurrent analysis/review requests are 
 - Included the analysis-claim table in the health schema check; aligned package-lock root version with app version.
 - Strictly validate WebSocket subprotocols: reject duplicate/unknown tokens, malformed resume handles, empty/invalid key slots and expired one-time tickets; added deterministic parser and ticket-expiry tests.
 - Updated Owner responsibility boundaries and technical backlog in AGENTS.md, PLAN.md, ROADMAP.md, EXECUTION_STATE.md, AUDIT_REPORT.md, LEGAL_REVIEW_CHECKLIST.md, PILOT_PLAN.md and SETUP_MVP.md.
-- Verification: CI_PENDING. The 0.7.4 production baseline remains deployed until 0.7.5 passes all checks and deploys successfully. Streaming remains disabled.
+- Verification: GitHub Actions run 50148545013 PASS and deployed 0.7.5 from commit cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb. Structure/privacy/secret gates, Node 24 lint/type/data checks, 70 unit tests, 27 Chromium E2E tests, Wrangler dry-run, 0 dependency vulnerabilities, live quality (100% detection / 0% false alarms / 0% unanswered on 100 sentences), D1 migration and production smoke check all passed. Post-deploy diagnostic exercised numbered key slots 1–9 successfully; the base GEMINI_API_KEY returned HTTP 429 for gemini-3.5-flash-lite, while fallback and six live turns succeeded. Median total turn time 1,654 ms; slowest 6,544 ms. The provider diagnostic step is warning-only/continue-on-error. Extended security workflow 50150593781 passed provider-secret scan and monitor issue-handler tests. Streaming remains disabled.
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
