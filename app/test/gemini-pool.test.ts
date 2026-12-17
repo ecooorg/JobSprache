@@ -84,6 +84,32 @@ describe("model cascade", () => {
     expect(result.model).toBe("gemini-3.1-flash-lite");
   });
 
+  it("reports per-model latency and failure outcomes without affecting fallback", async () => {
+    const attempts: { model: string; ms: number; outcome: string }[] = [];
+    const send: typeof fetch = async (input) => {
+      const model = String(input).match(/models\/([^:]+)/)?.[1] ?? "";
+      if (model.includes("3.1")) return new Response("unavailable", { status: 429 });
+      return new Response(JSON.stringify({
+        candidates: [{ content: { parts: [{ text: JSON.stringify({ ok: true }) }] } }],
+      }), { status: 200, headers: { "content-type": "application/json" } });
+    };
+    const result = await askModels(
+      "secret",
+      ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"],
+      {},
+      (value) => value,
+      send,
+      0,
+      (model, ms, outcome) => attempts.push({ model, ms, outcome }),
+    );
+    expect(result.model).toBe("gemini-3.5-flash-lite");
+    expect(attempts.map(({ model, outcome }) => ({ model, outcome }))).toEqual([
+      { model: "gemini-3.1-flash-lite", outcome: "http_429" },
+      { model: "gemini-3.5-flash-lite", outcome: "success" },
+    ]);
+    expect(attempts.every(({ ms }) => ms >= 0)).toBe(true);
+  });
+
   it("falls through to 3.5 when 3.1 fails", async () => {
     const tried: string[] = [];
     const send: typeof fetch = async (input) => {
