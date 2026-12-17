@@ -50,6 +50,7 @@ async function openGeminiSession(
     await response.body?.cancel();
     throw new Error("handshake_" + response.status);
   }
+  socket.binaryType = "arraybuffer";
   socket.accept({ allowHalfOpen: true });
   const pending: string[] = [];
   let setupMessage = "";
@@ -161,10 +162,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   if (origin !== url.origin) return json({ error: "forbidden" }, 403);
   const secret = secretFromProtocols(request.headers.get("sec-websocket-protocol"));
   if (!secret) return json({ error: "unauthorized" }, 401);
-  const headers = new Headers(request.headers);
-  headers.set("x-passphrase", encodeURIComponent(secret));
-  const authRequest = new Request(request, { headers });
-  const learner = await learnerOf(authRequest, env);
+  const learner = await learnerOf(request, env, encodeURIComponent(secret));
   if (learner instanceof Response) return learner;
   const scenarioId = url.searchParams.get("scenario");
   const scenario = scenarios.find((item) => item.id === scenarioId);
