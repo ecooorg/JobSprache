@@ -11,6 +11,7 @@ const failures = Number(new URLSearchParams(location.search).get("fail") ?? 0);
 let session = null;
 let microphone = null;
 let live = false;
+let turnStartedAt = 0;
 const speaking = () => live && window.speechSynthesis?.speaking;
 
 function speak(text) {
@@ -18,6 +19,9 @@ function speak(text) {
   speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "de-CH";
+  utterance.onstart = () => {
+    sendLog("info", "talk.first_audio", "speech_synthesis", performance.now() - turnStartedAt);
+  };
   speechSynthesis.speak(utterance);
 }
 
@@ -185,6 +189,10 @@ async function loadScenarios() {
         },
         onMessage: addMessage,
         onEvent: (level, kind, message, ms) => {
+          if (kind === "talk.turn.start") {
+            turnStartedAt = performance.now();
+            return;
+          }
           if (kind === "talk.connect" || kind === "talk.failed") $("about").textContent = `Stopped: ${message}`;
           sendLog(level, kind, message, ms);
         },
