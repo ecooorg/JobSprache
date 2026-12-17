@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import scenarios from "../data/scenarios.json";
-import { analyse, parseAnalysis } from "../src/analysis";
+import { analyse, checkBody, parseAnalysis } from "../src/analysis";
 import type { Turn } from "../src/gemini";
 import { lesson, nextScenario, progress, review, saveSession } from "../src/study";
 import worker, { type Env } from "../src/worker";
@@ -40,6 +40,14 @@ describe("analysis", () => {
 describe("second check", () => {
   const answers = (...values: object[]) =>
     vi.fn(async () => Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(values.shift()) }] } }] }));
+
+  it("explicitly rejects stylistic rewrites of correct German", () => {
+    const body = checkBody(history, [{ said: "eine Reklamation machen", better: "eine Reklamation einreichen", why: "formal" }]);
+    const prompt = body.systemInstruction.parts[0].text;
+    expect(prompt).toContain("Do not approve style edits");
+    expect(prompt).toContain("eine Reklamation machen");
+    expect(prompt).toContain("keine Spannung da ist");
+  });
 
   it("drops what the second examiner rejects and fails when it gives no answer", async () => {
     const rejected = await analyse("k", ["m"], scenario, history, answers(reply, { keep: [] }));
