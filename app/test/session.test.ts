@@ -29,7 +29,7 @@ afterEach(() => vi.useRealTimers());
 
 describe("session", () => {
   it("opens with the scenario and answers a turn", async () => {
-    const { session, messages, states } = setup();
+    const { session, messages, states, events } = setup();
     await run(session.start());
     expect(await run(session.say("  Hier ist der Not-Halt.  "))).toBe(true);
     expect(messages[0]).toBe(`coach:${scenario.opening}`);
