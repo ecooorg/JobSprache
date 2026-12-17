@@ -21,11 +21,12 @@ jobs:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
       - uses: actions/checkout@v5
-        if: env.HAS_DEPLOY == 'true'
       - uses: actions/setup-node@v5
         if: env.HAS_DEPLOY == 'true'
         with:
-          node-version: "22"
+          node-version: "24"
+      - name: Test monitor issue handler
+        run: bash .github/scripts/test-monitor-issue.sh
       - name: Smoke check
         id: smoke
         if: env.HAS_DEPLOY == 'true'
@@ -34,12 +35,7 @@ jobs:
           node app/scripts/smoke.mjs https://jobsprache-mvp.ecooorg.workers.dev | tee smoke.log
       - name: Open or update the issue
         if: failure() && steps.smoke.outcome == 'failure'
-        run: |
-          body="$(printf 'Run: %s\n\n```\n%s\n```\n' "$RUN_URL" "$(tail -c 3000 smoke.log)")"
-          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$n" ]; then gh issue comment "$n" --body "$body"; else gh issue create --title "$TITLE" --body "$body"; fi
+        run: bash .github/scripts/monitor-issue.sh failure "$RUN_URL" smoke.log
       - name: Close the issue after recovery
         if: success() && env.HAS_DEPLOY == 'true'
-        run: |
-          n=$(gh issue list --state open --search "$TITLE in:title" --json number --jq '.[0].number // empty')
-          if [ -n "$n" ]; then gh issue close "$n" --comment "Recovered: $RUN_URL"; fi
+        run: bash .github/scripts/monitor-issue.sh recovery "$RUN_URL"
