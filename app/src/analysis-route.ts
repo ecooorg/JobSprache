@@ -1,6 +1,5 @@
 // POST /api/analyze: one analysis per conversation id, stored so that a repeat costs nothing.
 import scenarios from "../data/scenarios.json";
-import { DAILY_TURN_CAP, take } from "./access";
 import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
 import { cascade, type Turn, withRetry } from "./gemini";
@@ -31,15 +30,15 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (!env.DB) return json({ error: "no_database" }, 503);
   const stored = await storedSession(env.DB, learner, sessionId);
   if (stored) return json(stored);
-  const keys = nextGeminiKeys((name) => env[name as keyof Env] as string | undefined);
+  const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return json({ error: "no_key" }, 503);
-  if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
   const configured = cascade(env.MODEL_CASCADE_STRONG);
   const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
   let result: Analysis;
   try {
     const rotated = await withGeminiKeyFallback(keys, (key, slot) => analyse(key, models, scenario, turns, undefined, 5000, async (model, ms) =>
-      insertEvent(env.DB as D1Database, { level: "info", kind: "analysis.model", message: slot + "|" + model, value_ms: ms }, version)));
+      insertEvent(env.DB as D1Database, { level: "info", kind: "analysis.model", message: slot + "|" + model, value_ms: ms }, version),
+      (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "analysis.key_error", message: slot + "|" + reason, value_ms: null }, version)));
     result = rotated.value;
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown";
