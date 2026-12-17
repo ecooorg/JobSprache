@@ -34,7 +34,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 | False corrections | <= 5% |
 | Unanswered evaluation items | <= 20% |
 
-The 0.7.6 production smoke exercised six turns: 1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms (slowest 2,635 ms). The script incorrectly printed the upper middle value (1,637 ms) as the median; the statistically correct median is 1,578 ms. This is total turn time, not first-audio latency. Version 0.7.7 corrects the median calculation. Continue collecting a larger sample and use talk.first_audio separately.
+The 0.7.6 production smoke exercised six turns: 1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms (slowest 2,635 ms). The statistically correct median is 1,578 ms; the previous script incorrectly printed the upper middle value (1,637 ms). These are total-turn round-trip times, not first-audio measurements, so they cannot establish whether the <1,000 ms first-audio target is met. Version 0.7.7 corrects the median calculation. Collect a larger sample of talk.first_audio separately.
 
 ## Known risks and constraints
 
