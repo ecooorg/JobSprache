@@ -20,7 +20,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 - Automated tests on 0.7.6: 71 unit tests and 27 Chromium E2E tests passed; Node 24 and dependency audit (0 vulnerabilities) verified.
 - Live quality evaluation on 0.7.6: 98% seeded-error detection, 0% false alarms, 0% unanswered (100 reference sentences).
 - Production smoke exercised numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`) successfully. The base `GEMINI_API_KEY` returned HTTP 429 for `gemini-3.5-flash-lite`; the global fallback remained available and six live turns succeeded.
-- Six live turns passed on 0.7.6 (1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms). Correct median: 1,578 ms; slowest 2,635 ms. The previous diagnostic printed the upper-middle sample (1,637 ms) instead of the statistical median; 0.7.7 fixes this. The sample is small and remains above the <1,000 ms target.
+- Six live turns passed on 0.7.6 (1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms). Correct total-turn median: 1,578 ms; slowest 2,635 ms. The previous diagnostic printed the upper-middle sample (1,637 ms) instead of the statistical median; 0.7.7 fixes this. These measurements are total-turn round trips, not first-audio latency, and cannot be compared directly with the <1,000 ms first-audio target.
 - Streaming voice remains disabled by default. D1 placement is WEUR, not Switzerland.
 
 ## Shared Gemini pool policy
