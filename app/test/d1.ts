@@ -12,9 +12,16 @@ export function testDb() {
     run: async () => ({ meta: { changes: Number(sqlite.prepare(sql).run(...args).changes) } }),
   });
   const batch = async (all: { run: () => Promise<unknown> }[]) => {
-    const results = [];
-    for (const one of all) results.push(await one.run());
-    return results;
+    sqlite.exec("BEGIN");
+    try {
+      const results = [];
+      for (const one of all) results.push(await one.run());
+      sqlite.exec("COMMIT");
+      return results;
+    } catch (error) {
+      sqlite.exec("ROLLBACK");
+      throw error;
+    }
   };
   return { sqlite, db: { prepare: (sql: string) => statement(sql), batch } as unknown as D1Database };
 }
