@@ -8,13 +8,14 @@ import { cascade, type Turn } from "../../src/gemini";
 import { keyName, GEMINI_KEY_SLOTS, withGeminiKeyFallback } from "../../src/learners";
 import { score } from "./score";
 
-const PAUSE_MS = 4500; // stays under the free tier's requests per minute
+const MIN_KEY_CYCLE_MS = 10_000; // two model calls per case; keep each shared key near 12 requests/minute
 
 it("finds seeded errors without inventing new ones", async () => {
   const keys = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => ({ slot: `key_${slot}`, key: process.env[keyName(slot)] ?? "" }))
     .filter((entry) => entry.key);
   const models = cascade(process.env.MODELS);
   expect(keys.length && models.length).toBeTruthy();
+  const pauseMs = Math.max(1000, Math.ceil(MIN_KEY_CYCLE_MS / keys.length));
   let cursor = 0;
   const results: (Mistake[] | null)[] = [];
   for (const c of cases) {
@@ -32,7 +33,7 @@ it("finds seeded errors without inventing new ones", async () => {
       console.log(`unanswered: ${(error as Error).message}`);
       results.push(null);
     }
-    await new Promise((resolve) => setTimeout(resolve, PAUSE_MS));
+    await new Promise((resolve) => setTimeout(resolve, pauseMs));
   }
   const report = score(cases, results);
   console.log(report.problems.join("\n"));
