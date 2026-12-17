@@ -1,6 +1,7 @@
 import scenarios from "../data/scenarios.json";
 import pkg from "../package.json";
 import { DAILY_TURN_CAP, sameSecret, take } from "./access";
+import { analyzeRoute } from "./analysis-route";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
@@ -111,6 +112,7 @@ export default {
         return json(report, report.ok ? 200 : 503);
       }
       if (url.pathname === "/api/scenarios") return json(scenarios);
+      if (url.pathname === "/api/analyze") return await analyzeRoute(request, env, url, VERSION);
       if (url.pathname === "/api/turn") return await postTurn(request, env, url);
       if (url.pathname === "/api/learners") return await getLearners(request, env);
       const study = await studyRoute(request, env, url);

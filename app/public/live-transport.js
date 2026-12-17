@@ -10,8 +10,8 @@ const MESSAGES = {
 export function createLiveTransport(scenario, passphrase, send = (url, init) => fetch(url, init)) {
   const history = [];
 
-  async function post(body) {
-    const response = await send("/api/turn", {
+  async function post(path, body) {
+    const response = await send(path, {
       method: "POST",
       headers: { "content-type": "application/json", "x-passphrase": encodeURIComponent(passphrase) },
       body: JSON.stringify(body),
@@ -24,8 +24,12 @@ export function createLiveTransport(scenario, passphrase, send = (url, init) => 
   }
 
   return {
+    history: () => history.slice(-60),
+    async analyze(sessionId) {
+      return post("/api/analyze", { sessionId, scenarioId: scenario.id, history: history.slice(-60) });
+    },
     async connect() {
-      await post({ check: true });
+      await post("/api/turn", { check: true });
     },
     async send(input) {
       // The opening line is fixed, so it costs no API call.
@@ -34,7 +38,7 @@ export function createLiveTransport(scenario, passphrase, send = (url, init) => 
         return scenario.opening;
       }
       const body = typeof input === "string" ? { text: input } : input;
-      const result = await post({ scenarioId: scenario.id, history: history.slice(-12), ...body });
+      const result = await post("/api/turn", { scenarioId: scenario.id, history: history.slice(-12), ...body });
       const said = typeof input === "string" ? input : result.heard;
       history.push({ role: "user", text: said || "(unclear)" }, { role: "model", text: result.reply });
       return { heard: result.heard, reply: result.reply };

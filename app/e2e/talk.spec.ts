@@ -33,6 +33,13 @@ test("live mode sends a typed turn with the passphrase and shows the reply", asy
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.locator("#log li")).toHaveCount(3);
   expect(sent).toEqual(["test%20passphrase", "test%20passphrase"]);
+  await page.route("**/api/analyze", (route) =>
+    route.fulfill({
+      json: { summary: "Хорошо.", mistakes: [{ said: "Hier.", better: "Er ist hier.", why: "Полное предложение." }], used: [], missed: ["die Gefahr"] },
+    }),
+  );
+  await page.getByRole("button", { name: "Stop", exact: true }).click();
+  await expect(page.locator("#mistakes li")).toHaveText("Hier. → Er ist hier.. Полное предложение.");
 });
 
 test("a browser recording converts to WAV", async ({ page }) => {

@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.4.0] - 2026-12-17
+### Change record
+After a live conversation the learner gets corrections and a short summary in Russian; mistakes join the lessons and the next scenario follows from earlier results.
+### Technical record
+- `/api/analyze`, `src/analysis.ts` (corrections must quote the learner), migration `0004_analysis.sql`, one result per session id; tests PASS locally with fake model answers.
+
 ## [0.3.0] - 2026-12-17
 ### Change record
 Lessons by topic with spaced repetition and progress for each learner; a learner can delete their data. 86 missing Russian (and German) equivalents were added by the assistant and are marked `translated`.

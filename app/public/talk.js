@@ -1,4 +1,4 @@
-import { bindCode } from "./code.js";
+import { bindCode, codeHeader } from "./code.js";
 import { createLiveTransport } from "./live-transport.js";
 import { sendLog } from "./log.js";
 import { createMockTransport } from "./mock-transport.js";
@@ -118,28 +118,65 @@ async function startMicrophone() {
   }
 }
 
+// After a live conversation: ask once for feedback; the server keeps one result per session id.
+async function showFeedback(transport, sessionId) {
+  if (!transport.history().some((t) => t.role === "user")) return;
+  $("feedback").hidden = false;
+  $("summary").textContent = "Checking your German …";
+  try {
+    const result = await transport.analyze(sessionId);
+    $("summary").textContent = result.summary;
+    $("mistakes").replaceChildren(
+      ...result.mistakes.map((m) => {
+        const item = document.createElement("li");
+        item.textContent = `${m.said} → ${m.better}. ${m.why}`;
+        return item;
+      }),
+    );
+    $("terms").textContent = `Terms used: ${result.used.join(", ") || "none"}. Not yet: ${result.missed.join(", ") || "none"}.`;
+  } catch (error) {
+    $("summary").textContent = `Feedback unavailable: ${error.message}`;
+    sendLog("warn", "talk.analysis", error.message);
+  }
+}
+
+async function preselect() {
+  if (!live || !$("passphrase").value) return;
+  const response = await fetch("/api/progress", { headers: codeHeader($("passphrase")) });
+  if (response.ok) $("scenario").value = (await response.json()).next;
+}
+
 async function loadScenarios() {
   try {
     const health = await (await fetch("/api/health")).json();
     live = health.mode === "live";
     $("login").hidden = !live;
     $("about").textContent = live
-      ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. On a free key Google may also use it to improve its products."
+      ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. On a free key Google may also use it to improve its products. Corrected phrases are saved for your lessons."
       : "Simulator: replies are scripted and speech is not recognised yet.";
     const response = await fetch("/api/scenarios");
     const scenarios = await response.json();
     for (const scenario of scenarios) $("scenario").append(new Option(scenario.id, scenario.id));
     $("start").disabled = false;
+    preselect().catch(() => {});
     $("start").addEventListener("click", () => {
       const scenario = scenarios.find((s) => s.id === $("scenario").value);
       $("log").replaceChildren();
+      $("mistakes").replaceChildren();
+      $("terms").textContent = "";
+      $("feedback").hidden = true;
       window.speechSynthesis?.cancel();
+      const transport = live
+        ? createLiveTransport(scenario, $("passphrase").value)
+        : createMockTransport(scenario, { failures });
+      const sessionId = crypto.randomUUID();
       session = createSession({
-        transport: live
-          ? createLiveTransport(scenario, $("passphrase").value)
-          : createMockTransport(scenario, { failures }),
+        transport,
         timeoutMs: live ? 20_000 : undefined,
-        onState,
+        onState: (state) => {
+          onState(state);
+          if (live && (state === "ended" || state === "error")) showFeedback(transport, sessionId);
+        },
         onMessage: addMessage,
         onEvent: (level, kind, message, ms) => {
           if (kind === "talk.connect" || kind === "talk.failed") $("about").textContent = `Stopped: ${message}`;
@@ -167,4 +204,5 @@ $("form").addEventListener("submit", async (event) => {
 });
 window.addEventListener("pagehide", () => session?.stop());
 bindCode($("passphrase"));
+$("passphrase").addEventListener("change", () => preselect().catch(() => {}));
 loadScenarios();
