@@ -3,6 +3,7 @@
 Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable algorithms and code, quality of results, response speed, automatic diagnostics, automated development.
 
 ## Decisions
+4. **Gemini credentials and quotas:** all learners and the Owner use the same global pool of every configured Gemini key. No learner owns a key or has an individual quota/budget. Fallback tries the remaining keys. The same policy applies to future paid keys; do not introduce per-learner isolation or spending caps without a new explicit Owner decision.
 1. Technical dialect: technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar.
 2. Deployment through GitHub Actions, only after all checks pass.
 3. English UI; learning content in German and dialect; explanations in Russian.
@@ -14,7 +15,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 | 1 | Diagnostics | Health with checks, client error and latency log, report page, daily monitor that opens an issue, browser tests | The cause of a failure is visible without screenshots |
 | 2 | Language base | One record format (DE, RU, dialect, topic, source, label, reviewer), import of glossaries, lessons v4 and phrases with schema, duplicate and conflict checks, technical scenarios, native-speaker review page | Every word shown has a source and a status |
 | 3 | Voice selection | Same phrase set across OpenAI realtime models and Swiss speech services; measure latency, cost, dialect quality, technical terms | Choice made from a measurement table and the Owner's listening test |
-| 4 | Voice dialogue | Full mock simulator first, then turn-by-turn Gemini dialogue (Owner decision 2026-12-17), later WebRTC with short-lived keys, transcript, reconnect, text fallback, passphrase, server-side minute and cost limits, PWA | 10-minute conversation without drops; latency measured on every turn |
+| 4 | Voice dialogue | Full mock simulator first, then turn-by-turn Gemini dialogue (Owner decision 2026-12-17), later WebRTC with short-lived keys, transcript, reconnect, text fallback, passphrase, shared Gemini key pool for all learners with no per-learner quota or budget partition, PWA | 10-minute conversation without drops; latency measured on every turn |
 | 5 | Learning algorithms | Session analysis with strict schema, retry and deduplication; FSRS spaced repetition; level and scenario selection; feedback in Russian; progress | The next lesson is built from earlier results |
 | 6 | Quality control | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics on every prompt, model or vocabulary change | A regression blocks the release |
 | 7 | Extension | Pronunciation scoring (only with a verified model and reference audio), 10 modules, more learners, Swiss hosting, legal review; avatar last | After a week of real use |
@@ -31,7 +32,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 ## Known risks
 - No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
 - Whisper transcripts are close to Standard German and are not a dialect corpus.
-- Voice cost per minute depends strongly on session length; limits are required before live mode.
+- Voice cost per minute depends strongly on session length. All learners intentionally share all provider keys and quotas; there are no per-learner limits or budget partitions. Provider billing and legal terms remain applicable.
 - Third-party books and source material moved to the `archive` branch (2026-12-17); they remain in the Git history of `main`, which must be cleaned before any publication.
 - `main` cannot be branch-protected on the current GitHub plan.
 
