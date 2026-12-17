@@ -3,6 +3,6 @@
 - **Status:** `IN_PROGRESS`
 - **Version:** 0.2.2
 - **Updated:** 2026-12-17
-- **Done:** stages 0 and 1; stage 2 data with native-speaker approval (as reported by the Owner); live dialogue built and tested with fake replies.
-- **Waiting:** nothing for the Owner's own use; learners in Switzerland, the EEA or the UK need billing on their project.
-- **Next action:** read the post-deploy live check, then lessons from the lexicon (add missing Russian explanations) and learner memory.
+- **Done:** stages 0 and 1; stage 2 data approved; live turn-by-turn dialogue verified in production (CI run 50059753073, typed and spoken turn).
+- **Waiting:** nothing. Learners start only after full testing (Owner decision).
+- **Next action:** the automated backlog in `docs/PLAN.md`, starting with 0.3.0.

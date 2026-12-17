@@ -35,7 +35,19 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 - `archive/` holds copyrighted texts. Acceptable only for private personal use; remove them before a pilot or publication.
 - `main` cannot be branch-protected on the current GitHub plan.
 
-## Needed from the Owner
-- Stage 0: add the `CLOUDFLARE_API_TOKEN` secret (see `SETUP_MVP.md`).
-- Stage 2: a native speaker from Chur for review.
-- Stage 3: API keys with a spending limit, and a listening test.
+## Current state (2026-12-17, version 0.2.2)
+Stages 0 and 1 are done. Stage 2 data is approved by a native speaker (as reported by the Owner); 86 entries lack a Russian explanation. Stage 4 works as turn-by-turn dialogue. Learners start only after the product is complete and fully tested (Owner decision).
+
+## Automated backlog (no people needed)
+Done in this order; each step ships through CI with its own tests.
+
+| Version | Work | Verified by |
+|---|---|---|
+| 0.3.0 | Missing Russian explanations, topic lessons, spaced repetition (FSRS), progress per learner, data deletion | Unit, API and browser tests |
+| 0.4.0 | Analysis after a conversation (strict schema, retry, deduplication), feedback in Russian, mistakes go into repetition, next scenario from earlier results | Unit and API tests with fake model answers |
+| 0.5.0 | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics; a regression blocks the deployment | Live evaluation in CI |
+| 0.6.0 | Installable app, offline shell, latency in the report, 10-minute session test, CI upkeep | Browser and unit tests |
+| later | Streaming speech-to-speech, more modules and scenarios | Needs a model choice and a listening test |
+
+## Needs people (not scheduled yet)
+Listening test for voices, pronunciation reference audio, pilot with learners, legal review, removal of third-party books from `archive/` before publication.
