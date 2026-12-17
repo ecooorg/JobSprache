@@ -10,7 +10,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ### Verified release
 
-- Production commit: e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa.
+- Version 0.7.4 application source commit: e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa. Documentation-only deployments can advance the runtime GIT_SHA without changing the application version.
 - GitHub Actions run: 50127149938; all four jobs passed, including deploy and production smoke check. Rollback was skipped.
 - 62 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
 - Dependency audit: 0 vulnerabilities.
