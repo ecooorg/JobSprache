@@ -39,7 +39,7 @@ export async function nextGeminiKeys(
 export async function withGeminiKeyFallback<T>(
   keys: GeminiKey[],
   run: (key: string, slot: string) => Promise<T>,
-  onFailure?: (slot: string, reason: string) => void | Promise<void>,
+  onFailure?: (slot: string, reason: string) => unknown,
 ): Promise<{ value: T; slot: string }> {
   const failures: string[] = [];
   for (const entry of keys) {
