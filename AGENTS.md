@@ -27,7 +27,8 @@ Do not duplicate status across files or invent competing authorities:
 | Current work plan | `docs/PLAN.md` | Stages, completion criteria, targets. |
 | Long-term specification and budget | `docs/ki_jobsprache_gr_de.md` | Mirrored in `docs/ki_jobsprache_gr_ru.md`; vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
-| Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |\n| Full audit and prioritised findings | `docs/AUDIT_REPORT.md` | Audit findings and remaining engineering/operational gates; implementation claims still require runtime evidence. |
+| Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
+| Full audit and prioritised findings | `docs/AUDIT_REPORT.md` | Audit findings and remaining engineering/operational gates; implementation claims still require runtime evidence. |
 | Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
 | Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
 | Deployment | `app/wrangler.toml`, `.github/workflows/ci.yml` | Cloudflare Worker `jobsprache-mvp`, D1 `jobsprache-db`. |
