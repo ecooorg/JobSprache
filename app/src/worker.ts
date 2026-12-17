@@ -43,7 +43,7 @@ async function getLearners(request: Request, env: Env): Promise<Response> {
     .filter((name) => Boolean(env[name as keyof Env])).length;
   const list = [];
   for (let n = 1; n <= LEARNER_COUNT; n++) {
-    const code = await accessCode(env.APP_PASSPHRASE as string, env.GEMINI_API_KEY as string, n);
+    const code = await accessCode(env.APP_PASSPHRASE as string, n);
     list.push({ learner: n, code, poolSize });
   }
   return json(list);
