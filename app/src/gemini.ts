@@ -61,10 +61,15 @@ export function askModels<T>(
   parse: (data: unknown) => T | null,
   send: typeof fetch = (url, init) => fetch(url, init),
   hedgeMs = 0,
+  onAttempt?: (model: string, ms: number, outcome: string) => void,
 ): Promise<{ value: T; model: string }> {
   const body = JSON.stringify(payload);
 
   async function attempt(model: string, signal: AbortSignal): Promise<Attempt<T>> {
+    const started = Date.now();
+    const report = (outcome: string) => {
+      try { onAttempt?.(model, Date.now() - started, outcome); } catch { /* diagnostics must not affect the turn */ }
+    };
     try {
       const response = await send(
         `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
@@ -72,6 +77,7 @@ export function askModels<T>(
       );
       if (!response.ok) {
         const fatal = response.status === 401 || response.status === 403; // the key itself is refused
+        report(`http_${response.status}`);
         return { failure: `${model}: http_${response.status}`, fatal };
       }
       const data = (await response.json()) as {
@@ -82,9 +88,16 @@ export function askModels<T>(
         .map((p) => p.text ?? "")
         .join("");
       const value = parse(JSON.parse(text));
-      return value !== null ? { value } : { failure: `${model}: rejected_reply`, fatal: false };
+      if (value !== null) {
+        report("success");
+        return { value };
+      }
+      report("rejected_reply");
+      return { failure: `${model}: rejected_reply`, fatal: false };
     } catch (error) {
-      return { failure: `${model}: ${error instanceof Error ? error.name : "error"}`, fatal: false };
+      const name = error instanceof Error ? error.name : "error";
+      report(name === "TimeoutError" ? "timeout" : name === "AbortError" ? "aborted" : "error");
+      return { failure: `${model}: ${name}`, fatal: false };
     }
   }
 
@@ -134,6 +147,7 @@ export async function askGemini(
   accept: (reply: string) => boolean = () => true,
   send?: typeof fetch,
   hedgeMs = 0,
+  onAttempt?: (model: string, ms: number, outcome: string) => void,
 ): Promise<TurnResult> {
   const parse = (data: unknown) => {
     const { heard, reply } = (data ?? {}) as { heard?: unknown; reply?: unknown };
@@ -141,6 +155,6 @@ export async function askGemini(
     if (!clean || !accept(clean)) return null;
     return { heard: typeof heard === "string" ? heard.trim() : "", reply: clean };
   };
-  const { value, model } = await askModels(key, models, requestBody(request), parse, send, hedgeMs);
+  const { value, model } = await askModels(key, models, requestBody(request), parse, send, hedgeMs, onAttempt);
   return { ...value, model };
 }
