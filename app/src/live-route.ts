@@ -47,6 +47,7 @@ export async function liveTicketRoute(request: Request, env: Env, url: URL): Pro
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
   if (!env.DB) return json({ error: "no_database" }, 503);
+  await env.DB.prepare("DELETE FROM live_tickets WHERE expires_at <= strftime('%Y-%m-%dT%H:%M:%fZ', 'now')").run();
   const ticket = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
   const expiresAt = new Date(Date.now() + 60_000).toISOString();
   await env.DB.prepare("INSERT INTO live_tickets (token_hash, expires_at) VALUES (?1, ?2)")
