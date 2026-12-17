@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.7.1] - 2026-12-17
+### Change record
+Replies now ask gemini-3.1-flash-lite first: in the 0.7.0 check the previous first model was often too slow (Owner decision).
+### Technical record
+- Cascade order swapped in wrangler.toml and CI, so the quality gate runs again before deploy. Live results CI_PENDING.
+
 ## [0.7.0] - 2026-12-17
 ### Change record
 Ten modules with scenarios and vocabulary; replies no longer wait for a slow model; the quality set grew to 100 sentences. Unused books and material moved to the `archive` branch (commit 5f03a45).

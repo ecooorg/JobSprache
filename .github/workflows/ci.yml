@@ -82,7 +82,7 @@ jobs:
         working-directory: app
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+      MODELS: gemini-3.1-flash-lite,gemini-3.5-flash-lite
     steps:
       - uses: actions/checkout@v5
       # Skipped only when this exact set of prompts, models and sentences has passed before.
@@ -210,7 +210,7 @@ jobs:
           GEMINI_API_KEY_8: ${{ secrets.GEMINI_API_KEY_8 }}
           GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
           APP_PASSPHRASE: ${{ secrets.APP_PASSPHRASE }}
-          MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+          MODELS: gemini-3.1-flash-lite,gemini-3.5-flash-lite
         run: npm run gemini:check
       - name: Roll back
         if: failure() && steps.deploy.outcome == 'success'
