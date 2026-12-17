@@ -2,6 +2,13 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.2.1] - 2026-12-17
+### Change record
+Up to ten learners: each uses their own Gemini key through a personal access code (the Owner sees the codes on `/learners.html`). Every deployment now checks all keys and runs a typed and a spoken turn in production.
+### Technical record
+- `src/learners.ts`, `/api/learners`, 300 turns a day per learner; the Worker receives `GEMINI_API_KEY` and `_1`-`_9`.
+- Keys are not pooled. Changing `APP_PASSPHRASE` replaces every code.
+
 ## [0.2.0] - 2026-12-17
 ### Change record
 Live dialogue on Gemini behind a passphrase: speak or type, the coach answers in Swiss Standard German and the browser can read it aloud. Without the secrets the simulator stays. The Owner reported that the native speaker marked the review page "Richtig"; its 217 dialect entries are recorded as approved.

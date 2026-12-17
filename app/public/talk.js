@@ -123,7 +123,7 @@ async function loadScenarios() {
     live = health.mode === "live";
     $("login").hidden = !live;
     $("about").textContent = live
-      ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app."
+      ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. On a free key Google may also use it to improve its products."
       : "Simulator: replies are scripted and speech is not recognised yet.";
     const response = await fetch("/api/scenarios");
     const scenarios = await response.json();

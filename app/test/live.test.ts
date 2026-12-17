@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { DAILY_TURN_CAP, take } from "../src/access";
 import { acceptableReply, parseTurn } from "../src/dialogue";
+import { accessCode } from "../src/learners";
 import { askGemini, cascade, type TurnRequest } from "../src/gemini";
 import { createLiveTransport } from "../public/live-transport.js";
 import { createSession } from "../public/session.js";
@@ -75,9 +76,27 @@ describe("/api/turn", () => {
     expect([failed.status, await failed.json()]).toEqual([502, { error: "upstream" }]);
     upstream.mockRestore();
   });
+  it("spends only the caller's own key", async () => {
+    const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer("Gut?"));
+    const e = env({ GEMINI_API_KEY_3: "key-of-three" });
+    const code = await accessCode(live.APP_PASSPHRASE, 3);
+    expect((await post(e, turn, code)).status).toBe(200);
+    expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
+    expect((await post(e, turn, await accessCode(live.APP_PASSPHRASE, 4))).status).toBe(503);
+    expect((await post(e, turn, code.replace("3-", "4-"))).status).toBe(401);
+    expect(upstream).toHaveBeenCalledTimes(1);
+    upstream.mockRestore();
+  });
+  it("shows access codes to the Owner only", async () => {
+    const get = async (secret: string) =>
+      worker.fetch(new Request("https://x.test/api/learners", { headers: { "x-passphrase": encodeURIComponent(secret) } }), env());
+    const list = (await (await get(live.APP_PASSPHRASE)).json()) as { code: string }[];
+    expect(list).toHaveLength(9);
+    expect((await get(list[0].code)).status).toBe(401);
+  });
   it("stops at the daily cap", async () => {
     const { db } = testDb();
-    for (let i = 0; i < DAILY_TURN_CAP; i++) expect(await take(db, "turn", DAILY_TURN_CAP)).toBe(true);
+    for (let i = 0; i < DAILY_TURN_CAP; i++) expect(await take(db, "turn:0", DAILY_TURN_CAP)).toBe(true);
     expect((await post(env({ DB: db }), turn)).status).toBe(429);
   });
 });
