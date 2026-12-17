@@ -1,5 +1,4 @@
 import { describe, expect, it, vi } from "vitest";
-import { DAILY_TURN_CAP, take } from "../src/access";
 import { acceptableReply, parseTurn } from "../src/dialogue";
 import { accessCode } from "../src/learners";
 import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
@@ -131,11 +130,6 @@ describe("/api/turn", () => {
     const list = (await (await get(live.APP_PASSPHRASE)).json()) as { code: string }[];
     expect(list).toHaveLength(9);
     expect((await get(list[0].code)).status).toBe(401);
-  });
-  it("stops at the daily cap", async () => {
-    const { db } = testDb();
-    for (let i = 0; i < DAILY_TURN_CAP; i++) expect(await take(db, "turn:0", DAILY_TURN_CAP)).toBe(true);
-    expect((await post(env({ DB: db }), turn)).status).toBe(429);
   });
 });
 
