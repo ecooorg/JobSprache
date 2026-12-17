@@ -1,6 +1,6 @@
 {
   "name": "jobsprache-mvp",
-  "version": "0.1.4",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "biome lint src test e2e public scripts",
+    "gemini:check": "node --experimental-strip-types scripts/check-gemini.ts",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run data:check && npm test",
     "data:build": "node scripts/import-lexicon.mjs",

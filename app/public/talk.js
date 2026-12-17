@@ -1,17 +1,30 @@
+import { createLiveTransport } from "./live-transport.js";
 import { sendLog } from "./log.js";
 import { createMockTransport } from "./mock-transport.js";
 import { createSession } from "./session.js";
 import { createVad } from "./vad.js";
+import { toBase64Wav } from "./wav.js";
 
 const $ = (id) => document.getElementById(id);
 const failures = Number(new URLSearchParams(location.search).get("fail") ?? 0);
 let session = null;
 let microphone = null;
+let live = false;
+const speaking = () => live && window.speechSynthesis?.speaking;
+
+function speak(text) {
+  if (!live || !$("aloud").checked || !window.speechSynthesis) return;
+  speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "de-CH";
+  speechSynthesis.speak(utterance);
+}
 
 function addMessage(who, text) {
   const item = document.createElement("li");
   item.textContent = `${who === "you" ? "You" : "Coach"}: ${text}`;
   $("log").append(item);
+  if (who === "coach") speak(text);
 }
 
 function onState(state) {
@@ -28,13 +41,15 @@ function onState(state) {
 function stopMicrophone() {
   if (!microphone) return;
   clearInterval(microphone.timer);
+  microphone.drop();
   for (const track of microphone.stream.getTracks()) track.stop();
   microphone.context.close();
   microphone = null;
   $("mic").textContent = "Use microphone";
 }
 
-// The level is analysed in the browser only, to find the end of a sentence.
+// The level is analysed in the browser to find the end of a sentence.
+// In the simulator nothing leaves the device; in live mode that sentence is sent as one recording.
 async function startMicrophone() {
   const current = session;
   try {
@@ -48,14 +63,53 @@ async function startMicrophone() {
     context.createMediaStreamSource(stream).connect(analyser);
     const samples = new Float32Array(analyser.fftSize);
     const vad = createVad();
+    let recorder = null;
+    let since = 0;
+    let speechAt = null;
+    const drop = () => {
+      if (recorder) recorder.ondataavailable = recorder.onstop = null;
+      if (recorder?.state === "recording") recorder.stop();
+      recorder = null;
+      speechAt = null;
+      vad.reset();
+    };
+    const send = () => {
+      const chunks = [];
+      const finished = recorder;
+      recorder = null;
+      speechAt = null;
+      vad.reset();
+      finished.ondataavailable = (e) => chunks.push(e.data);
+      finished.onstop = async () => {
+        try {
+          const audio = await toBase64Wav(new Blob(chunks, { type: finished.mimeType }), context);
+          await current.sayAudio(audio);
+        } catch (error) {
+          sendLog("warn", "talk.recording", error.name);
+        }
+      };
+      finished.stop();
+    };
     const timer = setInterval(() => {
-      if (session.state !== "listening") return vad.reset();
+      if (current.state !== "listening" || speaking()) return drop();
+      const time = performance.now();
+      // Restart an idle recording so silence does not pile up.
+      if (live && recorder && speechAt === null && time - since > 15_000) drop();
+      if (live && !recorder) {
+        recorder = new MediaRecorder(stream);
+        recorder.start();
+        since = time;
+      }
       analyser.getFloatTimeDomainData(samples);
       const level = Math.sqrt(samples.reduce((sum, v) => sum + v * v, 0) / samples.length);
-      const event = vad.push(level, performance.now());
-      if (event?.type === "end") session.say(`(spoken, ${(event.durationMs / 1000).toFixed(1)} s)`);
+      const event = vad.push(level, time);
+      if (event?.type === "start") speechAt = time;
+      if (event?.type === "noise") speechAt = null;
+      const tooLong = speechAt !== null && time - speechAt > 20_000;
+      if (live && recorder && (event?.type === "end" || tooLong)) send();
+      else if (!live && event?.type === "end") current.say(`(spoken, ${(event.durationMs / 1000).toFixed(1)} s)`);
     }, 50);
-    microphone = { stream, context, timer };
+    microphone = { stream, context, timer, drop };
     $("mic").textContent = "Stop microphone";
   } catch (error) {
     sendLog("warn", "talk.mic", error.name);
@@ -65,6 +119,12 @@ async function startMicrophone() {
 
 async function loadScenarios() {
   try {
+    const health = await (await fetch("/api/health")).json();
+    live = health.mode === "live";
+    $("login").hidden = !live;
+    $("about").textContent = live
+      ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app."
+      : "Simulator: replies are scripted and speech is not recognised yet.";
     const response = await fetch("/api/scenarios");
     const scenarios = await response.json();
     for (const scenario of scenarios) $("scenario").append(new Option(scenario.id, scenario.id));
@@ -72,11 +132,18 @@ async function loadScenarios() {
     $("start").addEventListener("click", () => {
       const scenario = scenarios.find((s) => s.id === $("scenario").value);
       $("log").replaceChildren();
+      window.speechSynthesis?.cancel();
       session = createSession({
-        transport: createMockTransport(scenario, { failures }),
+        transport: live
+          ? createLiveTransport(scenario, $("passphrase").value)
+          : createMockTransport(scenario, { failures }),
+        timeoutMs: live ? 20_000 : undefined,
         onState,
         onMessage: addMessage,
-        onEvent: sendLog,
+        onEvent: (level, kind, message, ms) => {
+          if (kind === "talk.connect" || kind === "talk.failed") $("about").textContent = `Stopped: ${message}`;
+          sendLog(level, kind, message, ms);
+        },
       });
       session.start();
     });
@@ -86,7 +153,10 @@ async function loadScenarios() {
   }
 }
 
-$("stop").addEventListener("click", () => session?.stop());
+$("stop").addEventListener("click", () => {
+  window.speechSynthesis?.cancel();
+  session?.stop();
+});
 $("mic").addEventListener("click", () => (microphone ? stopMicrophone() : startMicrophone()));
 $("form").addEventListener("submit", async (event) => {
   event.preventDefault();

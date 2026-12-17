@@ -5,7 +5,8 @@ import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
 
 const assets = { fetch: async () => new Response("asset") };
-const makeEnv = (over: Partial<Env> = {}): Env => ({ ASSETS: assets, DB: testDb().db, APP_MODE: "mock", ...over });
+const makeEnv = (over: Partial<Env> = {}): Env => ({ ASSETS: assets, DB: testDb().db, ...over });
+const live = { GEMINI_API_KEY: "test-key", APP_PASSPHRASE: "correct horse battery" };
 const call = (env: Env, path: string, init?: RequestInit) =>
   worker.fetch(new Request(`https://x.test${path}`, init), env);
 const post = (env: Env, body: unknown, headers: Record<string, string> = {}) =>
@@ -65,11 +66,12 @@ describe("event log", () => {
 });
 
 describe("access and routing", () => {
-  it("closes the report outside mock mode unless the key matches", async () => {
-    expect((await call(makeEnv({ APP_MODE: "live" }), "/api/diag")).status).toBe(401);
-    const env = makeEnv({ APP_MODE: "live", DIAG_KEY: "k" });
-    expect((await call(env, "/api/diag")).status).toBe(401);
-    expect((await call(env, "/api/diag", { headers: { "x-diag-key": "k" } })).status).toBe(200);
+  it("closes the report in live mode unless a key matches", async () => {
+    expect((await call(makeEnv(live), "/api/diag")).status).toBe(401);
+    const env = makeEnv({ ...live, DIAG_KEY: "k" });
+    for (const key of ["k", live.APP_PASSPHRASE]) {
+      expect((await call(env, "/api/diag", { headers: { "x-diag-key": key } })).status).toBe(200);
+    }
   });
   it("returns 404 for unknown API paths and serves assets otherwise", async () => {
     expect((await call(makeEnv(), "/api/nope")).status).toBe(404);

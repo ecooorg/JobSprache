@@ -2,6 +2,15 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.2.0] - 2026-12-17
+### Change record
+Live dialogue on Gemini behind a passphrase: speak or type, the coach answers in Swiss Standard German and the browser can read it aloud. Without the secrets the simulator stays. The Owner reported that the native speaker marked the review page "Richtig"; its 217 dialect entries are recorded as approved.
+### Technical record
+- `/api/turn`, `src/gemini.ts` (model cascade), `src/access.ts` (passphrase, 300 turns a day), rate limit, migration `0002_usage.sql`, `live-transport.js`, `wav.js`; deploy passes `GEMINI_API_KEY` and `APP_PASSPHRASE` to the Worker and checks the models.
+- Approved entries without a Russian explanation are not taught until one is added.
+- Only `GEMINI_API_KEY` is used; the numbered keys are not (per-project limits must not be circumvented).
+- Real Gemini answers are `NOT_RUN` until the first deployment with the secrets.
+
 ## [0.1.4] - 2026-12-17
 ### Change record
 First automatic deployment succeeded (0.1.3, CI run 50046278219). Added a practice simulator: scenario choice, typed or spoken turns with local end-of-speech detection, reconnect, 10-minute limit. Replies are scripted; speech is not recognised.

@@ -1,0 +1,110 @@
+import { describe, expect, it, vi } from "vitest";
+import { DAILY_TURN_CAP, take } from "../src/access";
+import { acceptableReply, parseTurn } from "../src/dialogue";
+import { askGemini, cascade, type TurnRequest } from "../src/gemini";
+import { createLiveTransport } from "../public/live-transport.js";
+import { createSession } from "../public/session.js";
+import { encodeWav } from "../public/wav.js";
+import worker, { type Env } from "../src/worker";
+import { testDb } from "./d1";
+
+const request: TurnRequest = { system: "s", history: [], input: { text: "Hallo" } };
+const answer = (reply: string, heard = "Hallo") =>
+  Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify({ heard, reply }) }] } }] });
+const scenario = { id: "safety-stop", opening: "Grüezi." };
+const turn = { scenarioId: "safety-stop", history: [], text: "Der Not-Halt ist hier." };
+
+describe("model cascade", () => {
+  it("falls back to the next model and normalises Swiss spelling", async () => {
+    const send = vi.fn().mockResolvedValueOnce(new Response("", { status: 429 })).mockResolvedValueOnce(answer("Weiß?"));
+    const result = await askGemini("k", cascade("a, b"), request, undefined, send);
+    expect(result).toEqual({ heard: "Hallo", reply: "Weiss?", model: "b" });
+  });
+  it("stops at a refused key and skips rejected replies", async () => {
+    const refused = vi.fn().mockResolvedValue(new Response("", { status: 403 }));
+    await expect(askGemini("k", ["a", "b"], request, undefined, refused)).rejects.toThrow("a: http_403");
+    expect(refused).toHaveBeenCalledTimes(1);
+    const bad = vi.fn().mockImplementation(async () => answer("x"));
+    await expect(askGemini("k", ["a", "b"], request, () => false, bad)).rejects.toThrow("b: rejected_reply");
+  });
+});
+
+describe("turn input", () => {
+  it("accepts text or audio for a known scenario only", () => {
+    expect(parseTurn(turn)?.system).toContain("Swiss Standard German");
+    expect(parseTurn({ ...turn, text: undefined, audio: "UklGRg==" })?.input).toEqual({ audio: "UklGRg==" });
+    expect(parseTurn({ ...turn, scenarioId: "other" })).toBeNull();
+    expect(parseTurn({ ...turn, history: [{ role: "system", text: "x" }] })).toBeNull();
+    expect(parseTurn({ ...turn, text: " " })).toBeNull();
+    expect(acceptableReply("Gut. Wo ist der Not-Halt?")).toBe(true);
+  });
+});
+
+describe("/api/turn", () => {
+  const live = { GEMINI_API_KEY: "test-key", APP_PASSPHRASE: "zäme schaffe 2026" };
+  const env = (over: Partial<Env> = {}): Env => ({
+    ASSETS: { fetch: async () => new Response() },
+    DB: testDb().db,
+    MODEL_CASCADE_STRONG: "m",
+    ...live,
+    ...over,
+  });
+  const post = (e: Env, body: unknown, passphrase = live.APP_PASSPHRASE) =>
+    worker.fetch(
+      new Request("https://x.test/api/turn", {
+        method: "POST",
+        headers: { "x-passphrase": encodeURIComponent(passphrase) },
+        body: JSON.stringify(body),
+      }),
+      e,
+    );
+
+  it("is closed without secrets, with a short passphrase or a wrong one", async () => {
+    expect((await post(env({ GEMINI_API_KEY: undefined }), turn)).status).toBe(503);
+    expect((await post(env({ APP_PASSPHRASE: "short" }), turn)).status).toBe(503);
+    expect((await post(env(), turn, "wrong passphrase")).status).toBe(401);
+    const limited = env({ AUTH_LIMIT: { limit: async () => ({ success: false }) } });
+    expect((await post(limited, turn)).status).toBe(429);
+  });
+  it("answers a turn and reports upstream failures without details", async () => {
+    const upstream = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(answer("Und dann?"));
+    const e = env();
+    expect(await (await post(e, turn)).json()).toMatchObject({ reply: "Und dann?" });
+    upstream.mockResolvedValueOnce(new Response("secret detail", { status: 500 }));
+    const failed = await post(e, turn);
+    expect([failed.status, await failed.json()]).toEqual([502, { error: "upstream" }]);
+    upstream.mockRestore();
+  });
+  it("stops at the daily cap", async () => {
+    const { db } = testDb();
+    for (let i = 0; i < DAILY_TURN_CAP; i++) expect(await take(db, "turn", DAILY_TURN_CAP)).toBe(true);
+    expect((await post(env({ DB: db }), turn)).status).toBe(429);
+  });
+});
+
+describe("live transport", () => {
+  it("shows what was heard and does not retry a wrong passphrase", async () => {
+    const send = vi.fn(async (_url: string, init: RequestInit) => {
+      const body = JSON.parse(String(init.body));
+      return body.check ? Response.json({ ok: true }) : Response.json({ heard: "Hier.", reply: "Gut?" });
+    });
+    const messages: string[] = [];
+    const options = { onState: () => {}, onEvent: () => {}, onMessage: (who: string, t: string) => messages.push(`${who}:${t}`) };
+    const session = createSession({ ...options, transport: createLiveTransport(scenario, "p", send) });
+    await session.start();
+    await session.sayAudio("UklGRg==");
+    expect(messages).toEqual(["coach:Grüezi.", "you:Hier.", "coach:Gut?"]);
+    session.stop();
+
+    const denied = vi.fn(async () => Response.json({ error: "unauthorized" }, { status: 401 }));
+    const closed = createSession({ ...options, transport: createLiveTransport(scenario, "p", denied) });
+    await closed.start();
+    expect(closed.state).toBe("error");
+    expect(denied).toHaveBeenCalledTimes(1);
+  });
+  it("writes a valid WAV header", () => {
+    const wav = encodeWav(new Float32Array([0, 1, -1]));
+    expect(new TextDecoder().decode(wav.subarray(0, 4))).toBe("RIFF");
+    expect(wav.length).toBe(50);
+  });
+});
