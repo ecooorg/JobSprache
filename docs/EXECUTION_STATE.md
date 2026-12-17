@@ -2,9 +2,9 @@
 
 - **Status:** `IN_PROGRESS` — the current application is deployed and automated gates are green; the learner pilot is not authorised.
 - **Application version:** `0.7.4`
-- **Production commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
+- **0.7.4 application source commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev
-- **Last verified deployment:** GitHub Actions run `50127149938`, 2026-12-17. Smoke check passed; deployment completed; rollback step was skipped.
+- **Verified 0.7.4 release deployment:** GitHub Actions run `50127149938`, 2026-12-17. Smoke check passed; deployment completed; rollback step was skipped. Later documentation-only pushes trigger the same deploy workflow and may advance the runtime GIT_SHA without changing application version 0.7.4; query `/api/health` for the current SHA.
 - **Quality evaluation:** 100% seeded-error detection, 0% false alarms, 0% unanswered on 100 reference sentences (50 seeded errors, 50 clean).
 - **Automated checks:** structure/privacy/secret gates passed; lint, TypeScript, data check, 62 unit tests, dependency audit (0 vulnerabilities), 27 Chromium E2E tests and Wrangler dry-run passed.
 - **Production integration check:** all nine numbered Gemini slots `GEMINI_API_KEY_1`…`GEMINI_API_KEY_9` were exercised successfully; six live turns (five typed, one spoken) passed. The base slot `GEMINI_API_KEY` was not listed in the check output, so do not assume all ten slots are configured. Median turn latency was 2,019 ms; target is <1,000 ms.
