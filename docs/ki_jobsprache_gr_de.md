@@ -1,4 +1,7 @@
 # TECHNISCHES ANGEBOT UND PFLICHTENHEFT (Version 5.1)
+
+> **Status-Hinweis (17.12.2026):** Dieses Dokument beschreibt eine langfristige Zielvision und eine frühere Förder-/Architekturplanung, nicht den aktuellen Implementierungs- oder Betriebsstand. Die Kamera-/MediaPipe-Funktionen, LiveKit, Exoscale/Zürich, ausschliesslich Schweizer Datenhaltung, PostgreSQL/pgvector und Wav2Vec2 sind im aktuellen MVP nicht implementiert bzw. ausdrücklich zurückgestellt. Die produktive Anwendung läuft auf Cloudflare Workers und D1; die aktuelle D1-Primärregion ist WEUR (Westeuropa), keine bestätigte Schweizer Datenresidenz. Die Anwendung ist audio-only; die Aussprachebewertung ist deaktiviert. Für den tatsächlichen Stand gelten README.md, docs/PLAN.md, docs/ROADMAP.md und docs/EXECUTION_STATE.md. Dieses Dokument bleibt als langfristige Vision erhalten und darf nicht als Nachweis für bereits vorhandene Funktionen, Hosting-Standorte oder Rechtskonformität verwendet werden.
+
 ## Projekt: «KI-JobSprache GR» — Interaktiver KI-Sprachcoach für Bündnerdeutsch mit Fokus auf Technik, Industrie und Gewerbe
 
 **Dokumentversion:** 5.1 (Finalisierte Projektfassung)  
