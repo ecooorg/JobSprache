@@ -4,13 +4,13 @@ A private learning app for technical German and the Churerdeutsch of technical w
 
 ## What works today
 - A web page with a server health check and a microphone test.
-- A practice simulator (`/talk.html`) with scripted replies.
+- Practice (`/talk.html`): turn-by-turn dialogue on Gemini behind a passphrase; without the secrets, a simulator with scripted replies.
 - A diagnostic report (`/diag.html`) with client errors and timings.
 - Language data in `app/data/` with source and reliability labels (not yet used by the app, not yet reviewed by a native speaker).
 - A review page for a native speaker: `app/review/review.html` (download and open in a browser).
 - Automatic checks, deployment with rollback and a daily monitor.
 
-Real voice dialogue, lessons and learner memory are **not built yet**. See [the plan](docs/PLAN.md) and [current state](docs/EXECUTION_STATE.md).
+Real-time speech-to-speech, lessons and learner memory are **not built yet**. See [the plan](docs/PLAN.md) and [current state](docs/EXECUTION_STATE.md).
 
 ## Development
 In `app/`: `npm ci`, `npm run check`, `npm run test:e2e`. A push to `main` deploys after all checks pass. One-time setup: [docs/SETUP_MVP.md](docs/SETUP_MVP.md).

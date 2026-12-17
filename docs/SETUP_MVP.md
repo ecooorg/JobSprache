@@ -19,3 +19,12 @@ If the deploy job fails for another reason, open its log. A failed check after d
 
 ## Later (paid stage)
 Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Secrets**): `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `APP_PASSPHRASE`, `DIAG_KEY`. Set a spending limit in the provider account first. `APP_MODE` switches from `mock` to `live` only on the Owner's decision.
+
+## Live dialogue (`FOR_NAVIGATOR`)
+
+1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
+2. `GEMINI_API_KEY`: one Gemini API key (already added).
+3. `APP_PASSPHRASE`: your own password, at least 12 characters. You type it on the Practice page.
+4. Actions → KI-JobSprache GR CI → Run workflow.
+
+Before anyone else uses the app, enable billing for that Gemini project: Google allows only paid services for users in Switzerland.

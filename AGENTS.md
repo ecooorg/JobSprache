@@ -29,7 +29,7 @@ Do not duplicate status across files or invent competing authorities:
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
 | Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
 | Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
-| Dialect & technical vocabulary | `app/data/` (stage 2, not created yet) | Validated records with source and reliability label. |
+| Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
 | Deployment | `app/wrangler.toml`, `.github/workflows/ci.yml` | Cloudflare Worker `jobsprache-mvp`, D1 `jobsprache-db`. |
 
 ---
@@ -51,10 +51,11 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 ## 3. Product & Privacy Invariants
 
 1. **Audio first:** never block audio playback on text, database or analysis work. Targets (not measurements): median time to first reply audio below 1000 ms, later below 550 ms.
-2. **No camera data:** the app is audio-only. Any future face tracking must run entirely in the browser and needs an explicit Owner decision.
-3. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred and must be revisited, with a legal review, before any pilot with other people.
-4. **Dialect fidelity:** the technical dialect means technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar. Never invent dialect words. Glossary label D is never taught; label C only when marked as a hypothesis. Technical and industrial topics make up 80% of the content.
-5. **Claims match reality:** README and status documents describe only what exists and was verified.
+2. **Voice data:** in live mode one spoken sentence is sent to Google Gemini for that turn; the app stores no audio and no transcript. Gemini terms allow only paid services for users in Switzerland: enable billing before anyone but the Owner uses the app. One API key in one project; keys are never rotated to add up free quotas.
+3. **No camera data:** the app is audio-only. Any future face tracking must run entirely in the browser and needs an explicit Owner decision.
+4. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred and must be revisited, with a legal review, before any pilot with other people.
+5. **Dialect fidelity:** the technical dialect means technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar. Never invent dialect words. Glossary label D is never taught; label C only when marked as a hypothesis. Technical and industrial topics make up 80% of the content.
+6. **Claims match reality:** README and status documents describe only what exists and was verified.
 
 ---
 
@@ -107,7 +108,7 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_de.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., Worker routes, D1 migrations, UI and CI) and advance them coherently.
 3. **Implementation & Offline Verification:**
-   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures—no live external API calls or billing charges in CI.
+   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live call in CI is the post-deploy diagnostic (one minimal request per model).
    - Keep the static privacy gate (audio only) and the secret scan passing.
 4. **Update Checkpoint (`docs/EXECUTION_STATE.md`):**
    - Maintain `docs/EXECUTION_STATE.md` with exact status (`IN_PROGRESS`, `BLOCKED`, or `COMPLETE`), latest commit SHA, CI workflow run IDs/conclusions, remaining tasks in priority order, and the exact next concrete action.

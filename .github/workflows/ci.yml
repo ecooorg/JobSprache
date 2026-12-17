@@ -118,9 +118,34 @@ jobs:
         id: deploy
         if: steps.token.outputs.present == 'true'
         run: npx wrangler deploy --var "GIT_SHA:$GITHUB_SHA"
+      # Values are piped from GitHub Secrets into the Worker and never printed.
+      - name: Hand the app secrets to the Worker
+        if: steps.token.outputs.present == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          APP_PASSPHRASE: ${{ secrets.APP_PASSPHRASE }}
+        run: |
+          for name in GEMINI_API_KEY APP_PASSPHRASE; do
+            if [ -n "${!name}" ]; then
+              printf '%s' "${!name}" | npx wrangler secret put "$name"
+            else
+              echo "::warning title=LIVE MODE OFF::GitHub secret $name is missing, see docs/SETUP_MVP.md"
+            fi
+          done
+          if [ -n "$APP_PASSPHRASE" ] && [ "${#APP_PASSPHRASE}" -lt 12 ]; then
+            echo "::warning title=LIVE MODE OFF::APP_PASSPHRASE needs at least 12 characters"
+          fi
       - name: Verify the deployment
         if: steps.token.outputs.present == 'true'
         run: node scripts/smoke.mjs "$APP_URL" "$GITHUB_SHA"
+      # A warning, not a rollback: the app itself works without the provider.
+      - name: Check the Gemini key and models
+        if: steps.token.outputs.present == 'true'
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+        run: npm run gemini:check
       - name: Roll back
         if: failure() && steps.deploy.outcome == 'success'
         run: npx wrangler rollback --yes --message "Smoke check failed for $GITHUB_SHA"

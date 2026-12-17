@@ -7,8 +7,12 @@
   <link rel="stylesheet" href="/style.css">
 </head>
 <body>
-  <h1>Practice (simulator)</h1>
-  <p>Replies are scripted and speech is not recognised yet. This page tests the flow before a paid voice service is connected.</p>
+  <h1>Practice</h1>
+  <p id="about">Checking the server …</p>
+  <p id="login" hidden>
+    <label for="passphrase">Passphrase</label> <input id="passphrase" type="password" autocomplete="current-password">
+    <label><input id="aloud" type="checkbox" checked> Read replies aloud</label>
+  </p>
   <label for="scenario">Scenario</label> <select id="scenario"></select>
   <p>
     <button id="start" type="button" disabled>Start</button>
