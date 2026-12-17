@@ -5,7 +5,7 @@ const $ = (id) => document.getElementById(id);
 let queue = [];
 let current = null;
 
-export function topicName(topic) {
+function topicName(topic) {
   const lesson = /^lesson-0?(\d+)$/.exec(topic);
   if (lesson) return `Lesson ${lesson[1]}`;
   const [first, ...rest] = topic.split("-");
@@ -17,8 +17,8 @@ async function api(path, body) {
   const init = body ? { method: "POST", headers: { ...headers, "content-type": "application/json" }, body: JSON.stringify(body) } : { headers };
   const response = await fetch(path, init);
   if (response.ok) return response.json();
-  const message = response.status === 401 ? "Enter your passphrase or access code." : `Server error ${response.status}.`;
-  throw new Error(message);
+  const messages = { 401: "Enter your passphrase or access code.", 429: "Too many requests, wait a minute." };
+  throw new Error(messages[response.status] ?? `Server error ${response.status}.`);
 }
 
 function fail(error) {

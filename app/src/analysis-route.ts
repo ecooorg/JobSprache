@@ -9,7 +9,7 @@ import { keyName } from "./learners";
 import { saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
 
-const MAX_BYTES = 40_000;
+const MAX_BYTES = 150_000; // 60 turns of 1000 characters, non-Latin text included
 
 export async function analyzeRoute(request: Request, env: Env, url: URL, version: string): Promise<Response> {
   if (!isLive(env)) return json({ error: "not_configured" }, 503);

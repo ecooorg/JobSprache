@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.6.1] - 2026-12-17
+### Change record
+Quick flashcard reviews no longer run into the request limit; long typed answers and late feedback are handled; documentation matches the product.
+### Technical record
+- Rate limit 240 a minute, 500-character input, larger analysis body, stale feedback ignored.
+
 ## [0.6.0] - 2026-12-17
 ### Change record
 The app can be installed on a phone or tablet and its pages open without a connection; a ten-minute conversation with dropped connections is tested.

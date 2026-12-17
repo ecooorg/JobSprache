@@ -119,12 +119,15 @@ async function startMicrophone() {
 }
 
 // After a live conversation: ask once for feedback; the server keeps one result per session id.
+let feedbackFor = null; // a result that arrives after a new conversation started is not shown
 async function showFeedback(transport, sessionId) {
   if (!transport.history().some((t) => t.role === "user")) return;
+  feedbackFor = sessionId;
   $("feedback").hidden = false;
   $("summary").textContent = "Checking your German …";
   try {
     const result = await transport.analyze(sessionId);
+    if (feedbackFor !== sessionId) return;
     $("summary").textContent = result.summary;
     $("mistakes").replaceChildren(
       ...result.mistakes.map((m) => {
@@ -135,6 +138,7 @@ async function showFeedback(transport, sessionId) {
     );
     $("terms").textContent = `Terms used: ${result.used.join(", ") || "none"}. Not yet: ${result.missed.join(", ") || "none"}.`;
   } catch (error) {
+    if (feedbackFor !== sessionId) return;
     $("summary").textContent = `Feedback unavailable: ${error.message}`;
     sendLog("warn", "talk.analysis", error.message);
   }
@@ -165,6 +169,7 @@ async function loadScenarios() {
       $("mistakes").replaceChildren();
       $("terms").textContent = "";
       $("feedback").hidden = true;
+      feedbackFor = null;
       window.speechSynthesis?.cancel();
       const transport = live
         ? createLiveTransport(scenario, $("passphrase").value)
