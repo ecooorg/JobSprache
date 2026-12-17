@@ -7,7 +7,7 @@ import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
-import { accessCode, keyName, LEARNERS } from "./learners";
+import { accessCode, keyName, LEARNERS, nextGeminiKeys } from "./learners";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };

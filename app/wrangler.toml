@@ -25,7 +25,7 @@ name = "AUTH_LIMIT"
 namespace_id = "1001"
 simple = { limit = 240, period = 60 }
 
-# Live mode starts when the secrets GEMINI_API_KEY and APP_PASSPHRASE exist.
+# Live mode starts when the secrets GEMINI_API_KEY and APP_PASSPHRASE exist.\n# All configured GEMINI_API_KEY[_1.._9] secrets are shared and rotated across learners.
 [vars]
 MODEL_CASCADE_LIGHT = "gemini-3.1-flash-lite,gemini-3.5-flash-lite"
 MODEL_CASCADE_STRONG = "gemini-3.1-flash-lite,gemini-3.5-flash-lite"

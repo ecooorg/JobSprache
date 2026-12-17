@@ -5,7 +5,7 @@ import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
 import { cascade, type Turn, withRetry } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
-import { keyName } from "./learners";
+import { nextGeminiKeys } from "./learners";
 import { saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
 

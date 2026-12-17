@@ -138,6 +138,9 @@ export async function analyse(
     const list = (data as { keep?: unknown } | null)?.keep;
     return Array.isArray(list) ? new Set(list) : null;
   };
-  const approved = (await askModels(key, models, checkBody(history, draft.mistakes), keep, send, hedgeMs)).value;
+  const checkStarted = Date.now();
+  const checkResult = await askModels(key, models, checkBody(history, draft.mistakes), keep, send, hedgeMs);
+  await onModel?.(checkResult.model, Date.now() - checkStarted);
+  const approved = checkResult.value;
   return { ...draft, mistakes: draft.mistakes.filter((_, i) => approved.has(i + 1)) };
 }
