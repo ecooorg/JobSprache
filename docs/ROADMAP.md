@@ -10,7 +10,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 | 3 Voice selection | Technical benchmark harness and 20-phrase set prepared. Repeatable performance measurement is engineering work; reference recordings/listening and provider selection are Owner-owned. |
 | 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; deterministic protocol tests are engineering work. Real-key and physical-device acceptance are Owner-coordinated. |
 | 5 Learning algorithms | Core implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection by term coverage. Proficiency-level adaptation is deferred pending a product definition, not a current technical blocker. |
-| 6 Quality control | Implemented: 100-sentence live gate. Latest verified result: 100% detection, 0% false alarms, 0% unanswered. Thresholds remain >=80% detection, <=5% false alarms, <=20% unanswered. |
+| 6 Quality control | Implemented: 100-sentence live gate. Latest verified result on 0.7.6: 98% detection, 0% false alarms, 0% unanswered. Thresholds remain >=80% detection, <=5% false alarms, <=20% unanswered. |
 | 7 Extension | PWA and desktop/mobile viewport tests implemented. Physical-device and pronunciation acceptance, legal/privacy readiness and pilot go/no-go are Owner-owned pre-use prerequisites. |
 
 ## Verified production snapshot — 0.7.6 (17 December 2026)
