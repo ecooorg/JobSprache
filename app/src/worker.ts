@@ -50,7 +50,7 @@ async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT 1 FROM events LIMIT 1").all();
+      await env.DB.prepare("SELECT 1 FROM key_rotation LIMIT 1").all();
       database = "ok";
     } catch {
       database = "error";
