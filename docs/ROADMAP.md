@@ -17,9 +17,9 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 - Version 0.7.4 was the previous production baseline (source commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`, run `50127149938`).
 - Version 0.7.5 was released from commit `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`; GitHub Actions run `50148545013` passed all jobs, including deploy and smoke verification. Later operations/documentation-only pushes may advance runtime GIT_SHA without changing app version.
-- Automated tests: 62 unit tests and 27 Chromium E2E tests passed; dependency audit reported 0 vulnerabilities.
+- Automated tests: 70 unit tests and 27 Chromium E2E tests passed; Node 24 and dependency audit (0 vulnerabilities) verified.
 - Live quality evaluation: 100% seeded-error detection, 0% false alarms, 0% unanswered.
-- Production smoke exercised nine numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`); the base slot was not shown in the log. Do not infer that all ten slots are configured.
+- Production smoke exercised numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`) successfully. The base `GEMINI_API_KEY` returned HTTP 429 for `gemini-3.5-flash-lite`; the global fallback remained available and six live turns succeeded.
 - Six live turns passed; median total turn time was 1,654 ms, about 18% below the previous 2,019 ms median but still above the <1,000 ms target.
 - Streaming voice remains disabled by default. D1 placement is WEUR, not Switzerland.
 
