@@ -56,7 +56,7 @@ Status 2026-12-17: 0.3.0 to 0.7.2 are built. The remaining automated work is the
 2. Validate the feature-flagged Gemini Live proxy with a real shared-pool key; add session resumption/reconnect and test the 10-minute session target.
 3. Complete physical Android/iOS microphone tests, native-speaker voice scoring and the legal pre-pilot checklist.
 
-Done in 0.7.0: ten modules, 100 reference sentences, a parallel second request when a model is slow. In 0.7.2: D1-backed global Gemini key rotation, no learner quotas, per-key/model diagnostics and a 5% false-correction gate.
+Done in 0.7.0: ten modules, 100 reference sentences, a parallel second request when a model is slow. In 0.7.2: D1-backed global Gemini key rotation, no learner quotas, per-key/model diagnostics and a 5% false-correction gate. In 0.7.3: ten learner codes over the same ten unprivileged key slots, passphrase-derived access codes, streaming WebSocket prototype with one-time tickets/session resumption, 20-phrase voice benchmark, mobile viewport E2E, and legal/pilot/pronunciation plans.
 
 ## Needs people (not scheduled yet)
 Native-speaker check of all dialect forms and translations once the product is complete (Owner decision), listening test for voices, pronunciation reference audio, pilot with learners, legal review, cleaning third-party books out of the Git history before publication.
