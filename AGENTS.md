@@ -51,7 +51,7 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 ## 3. Product & Privacy Invariants
 
 1. **Audio first:** never block audio playback on text, database or analysis work. Targets (not measurements): median time to first reply audio below 1000 ms, later below 550 ms.
-2. **Voice data:** in live mode one spoken sentence is sent to Google Gemini for that turn; the app stores no audio and no transcript. Gemini terms allow only paid services for users in Switzerland: enable billing before anyone but the Owner uses the app. One API key in one project; keys are never rotated to add up free quotas.
+2. **Voice data:** in live mode one spoken sentence is sent to Google Gemini for that turn; the app stores no audio and no transcript. Gemini terms allow only paid services for users in Switzerland: enable billing before anyone but the Owner uses the app. Each learner has their own key from their own project (Owner decision, 2026-12-17) and spends only that key: keys are never pooled or used as each other's fallback. Models rotate along the cascade. What counts for the terms is where a learner is, not their citizenship.
 3. **No camera data:** the app is audio-only. Any future face tracking must run entirely in the browser and needs an explicit Owner decision.
 4. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred and must be revisited, with a legal review, before any pilot with other people.
 5. **Dialect fidelity:** the technical dialect means technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar. Never invent dialect words. Glossary label D is never taught; label C only when marked as a hypothesis. Technical and industrial topics make up 80% of the content.
@@ -108,7 +108,7 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_de.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., Worker routes, D1 migrations, UI and CI) and advance them coherently.
 3. **Implementation & Offline Verification:**
-   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live call in CI is the post-deploy diagnostic (one minimal request per model).
+   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live calls in CI are the post-deploy diagnostics (one minimal request per model and key, one typed and one spoken turn).
    - Keep the static privacy gate (audio only) and the secret scan passing.
 4. **Update Checkpoint (`docs/EXECUTION_STATE.md`):**
    - Maintain `docs/EXECUTION_STATE.md` with exact status (`IN_PROGRESS`, `BLOCKED`, or `COMPLETE`), latest commit SHA, CI workflow run IDs/conclusions, remaining tasks in priority order, and the exact next concrete action.

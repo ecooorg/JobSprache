@@ -23,8 +23,10 @@ Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Se
 ## Live dialogue (`FOR_NAVIGATOR`)
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
-2. `GEMINI_API_KEY`: one Gemini API key (already added).
+2. `GEMINI_API_KEY` (yours) and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9` (one per learner, already added).
 3. `APP_PASSPHRASE`: your own password, at least 12 characters. You type it on the Practice page.
 4. Actions → KI-JobSprache GR CI → Run workflow.
 
-Before anyone else uses the app, enable billing for that Gemini project: Google allows only paid services for users in Switzerland.
+Learner codes: open `/learners.html`, enter your passphrase, give each person the code for their key.
+
+A learner who is in Switzerland, the EEA or the UK needs billing enabled on their project: Google allows only paid services there.
