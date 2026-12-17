@@ -1,6 +1,5 @@
-// Each learner spends only their own Gemini key. Learner 0 is the Owner (APP_PASSPHRASE);
-// learners 1-9 get an access code derived from it, so no further secrets are needed. The Owner's API key
-// is mixed in: its randomness stops a learner from guessing a short passphrase from their own code.
+// Learner access codes identify learning profiles only. Gemini credentials are never assigned
+// to learners: every authenticated learner shares the same global pool and provider quotas.
 export const LEARNERS = 10;
 
 export const keyName = (learner: number) => (learner ? `GEMINI_API_KEY_${learner}` : "GEMINI_API_KEY");
@@ -14,33 +13,42 @@ export async function accessCode(passphrase: string, ownerKey: string, learner: 
   return `${learner}-${Array.from(mac.slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("")}`;
 }
 
-
-// All configured credentials form one shared pool. Rotation is process-local (Cloudflare isolates
-// keep a warm isolate between requests); no secret is exposed to diagnostics.
-let rotationCursor = 0;
 export interface GeminiKey { slot: string; key: string }
-export function nextGeminiKeys(read: (name: string) => string | undefined): GeminiKey[] {
+
+// Atomically advances one shared cursor in D1. This coordinates every Worker isolate and all
+// learners. A request starts at the next configured key, then tries the rest of the pool.
+export async function nextGeminiKeys(
+  db: D1Database,
+  read: (name: string) => string | undefined,
+): Promise<GeminiKey[]> {
   const names = ["GEMINI_API_KEY", ...Array.from({ length: LEARNERS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
   const configured = names.flatMap((name, index) => {
     const key = read(name);
     return key ? [{ slot: index === 0 ? "owner" : `learner_${index}`, key }] : [];
   });
   if (!configured.length) return [];
-  const start = rotationCursor % configured.length;
-  rotationCursor = (rotationCursor + 1) % configured.length;
+  const row = await db
+    .prepare(`INSERT INTO key_rotation (id, n) VALUES (1, 1)
+      ON CONFLICT (id) DO UPDATE SET n = n + 1 RETURNING n`)
+    .first<{ n: number }>();
+  if (!row) throw new Error("key_rotation_unavailable");
+  const start = (row.n - 1) % configured.length;
   return [...configured.slice(start), ...configured.slice(0, start)];
 }
 
 export async function withGeminiKeyFallback<T>(
   keys: GeminiKey[],
   run: (key: string, slot: string) => Promise<T>,
+  onFailure?: (slot: string, reason: string) => void | Promise<void>,
 ): Promise<{ value: T; slot: string }> {
   const failures: string[] = [];
   for (const entry of keys) {
     try {
       return { value: await run(entry.key, entry.slot), slot: entry.slot };
     } catch (error) {
-      failures.push(entry.slot + ":" + (error instanceof Error ? error.message : "error"));
+      const reason = error instanceof Error ? error.message.slice(0, 120) : "error";
+      failures.push(entry.slot + ":" + reason);
+      await onFailure?.(entry.slot, reason);
     }
   }
   throw new Error(failures.join(";") || "all_keys_failed");
