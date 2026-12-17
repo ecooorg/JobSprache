@@ -68,9 +68,40 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
+  # A live check with the Owner's key: a regression in the feedback blocks the deployment.
+  quality:
+    name: Feedback quality on reference sentences
+    needs: [gates, app]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency:
+      group: quality
+    defaults:
+      run:
+        working-directory: app
+    env:
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Evaluate
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::warning title=Quality not checked::GEMINI_API_KEY is missing"
+          else
+            npm run eval
+          fi
+
   deploy:
     name: Deploy, verify, roll back on failure
-    needs: [gates, app]
+    needs: [gates, app, quality]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 15

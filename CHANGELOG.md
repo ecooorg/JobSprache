@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.5.0] - 2026-12-17
+### Change record
+A quality gate checks the feedback on 40 reference sentences (20 with a seeded error) before every deployment.
+### Technical record
+- `data/eval.json`, `test/eval/`, CI job `quality`; gate: detection at least 80%, false alarms at most 10% (target 5%); unanswered above 20% is inconclusive. Live result: CI_PENDING.
+
 ## [0.4.0] - 2026-12-17
 ### Change record
 After a live conversation the learner gets corrections and a short summary in Russian; mistakes join the lessons and the next scenario follows from earlier results.
