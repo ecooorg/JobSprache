@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.1.4] - 2026-12-17
+### Change record
+First automatic deployment succeeded (0.1.3, CI run 50046278219). Added a practice simulator: scenario choice, typed or spoken turns with local end-of-speech detection, reconnect, 10-minute limit. Replies are scripted; speech is not recognised.
+### Technical record
+- `app/public/talk.*`, `session.js`, `mock-transport.js`, `vad.js`, `/api/scenarios`; unit and browser tests; smoke check covers the new files.
+
 ## [0.1.3] - 2026-12-17
 ### Change record
 First version of the language base: 421 records from textbook v4 and the checked glossary, each with a source and a reliability label; four technical scenarios; an offline review page for a native speaker from Chur.
