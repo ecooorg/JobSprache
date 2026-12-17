@@ -109,13 +109,13 @@ describe("/api/live-ticket", () => {
       method: "POST",
       headers: {
         origin: "https://x.test",
-        "x-passphrase": encodeURIComponent(live.APP_PASSPHRASE),
+        "x-passphrase": encodeURIComponent("zäme schaffe 2026"),
       },
     }), {
       ASSETS: { fetch: async () => new Response() },
       DB: db,
-      GEMINI_API_KEY: live.GEMINI_API_KEY,
-      APP_PASSPHRASE: live.APP_PASSPHRASE,
+      GEMINI_API_KEY: "test-key",
+      APP_PASSPHRASE: "zäme schaffe 2026",
       STREAMING_VOICE_ENABLED: "true",
     });
     expect(response.status).toBe(200);
