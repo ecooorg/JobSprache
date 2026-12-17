@@ -10,7 +10,7 @@ Technical reliability and latency work: concurrent analysis/review requests are 
 - Reworked shared JSON parsing to count streamed UTF-8 bytes, cancel oversized requests and reject invalid UTF-8; added a multibyte boundary test.
 - Reduced dialogue response budget from 1,024 to 384 output tokens (coach replies are constrained to at most three short sentences); added a request-budget test.
 - Added `talk.turn.start` and `talk.first_audio` diagnostics to measure browser speech-synthesis start latency independently of full reply time.
-- Included the analysis-claim table in the health schema check; aligned package-lock root version with app version.
+- Included the analysis-claim table in the health schema check; aligned package-lock root version with app version.\n- Strictly validate WebSocket subprotocols: reject duplicate/unknown tokens, malformed resume handles, empty/invalid key slots and expired one-time tickets; added deterministic parser and ticket-expiry tests.
 - Updated Owner responsibility boundaries and technical backlog in AGENTS.md, PLAN.md, ROADMAP.md, EXECUTION_STATE.md, AUDIT_REPORT.md, LEGAL_REVIEW_CHECKLIST.md, PILOT_PLAN.md and SETUP_MVP.md.
 - Verification: CI_PENDING. The 0.7.4 production baseline remains deployed until 0.7.5 passes all checks and deploys successfully. Streaming remains disabled.
 
