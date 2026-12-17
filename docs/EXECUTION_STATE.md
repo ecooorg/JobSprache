@@ -2,7 +2,7 @@
 
 - **Status:** `IN_PROGRESS` — version 0.7.5 is deployed and all release-blocking CI gates passed. The Owner controls the later learner pilot.
 - **Application version:** `0.7.5` (deployed; GitHub Actions run `50148545013` PASS)
-- **Current main HEAD:** `3b9a8ed862ff8beb05c6ebf7b4f04e6165ac10bc`
+- **Main code/operations checkpoint before this documentation-only refresh:** `3b9a8ed862ff8beb05c6ebf7b4f04e6165ac10bc`
 - **0.7.5 production release commit:** `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`
 - **0.7.4 baseline commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev
