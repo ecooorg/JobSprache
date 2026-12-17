@@ -8,7 +8,7 @@ Stages and completion criteria: `PLAN.md`.
 | 1 Diagnostics | done; global D1 key rotation, model/key success/failure counts, median and p95 |
 | 2 Language base | built: 538 sourced records, 10 scenarios; 217 dialect entries marked approved; remaining reviews are explicit |
 | 3 Voice selection | benchmark prepared in `VOICE_BENCHMARK.md`; 20 phrase set ready; listening test and native-speaker scores pending; provider shortlist documented |
-| 4 Voice dialogue | turn-by-turn Gemini production path; feature-flagged Gemini Live WebSocket proxy/client with one-time hashed tickets and session resumption added; disabled by default pending real-key integration and device tests |
+| 4 Voice dialogue | turn-by-turn Gemini production path; feature-flagged Gemini Live WebSocket proxy/client with one-time hashed tickets and session resumption added; disabled by default pending real-key integration and device tests; see `STREAMING_DESIGN.md` |
 | 5 Learning algorithms | built: FSRS, feedback, mistake repetition, next-scenario selection |
 | 6 Quality control | built: 100-sentence live gate; false-correction threshold tightened to 5% |
 | 7 Extension | mobile Chromium emulation added; pending physical device tests, native-speaker voice review, Swiss privacy/legal review and learner pilot |
