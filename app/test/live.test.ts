@@ -120,15 +120,20 @@ describe("/api/turn", () => {
     const learnerFour = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 4);
     expect((await post(e, turn, learnerFour)).status).toBe(200);
     expect(upstream.mock.calls[1][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
+    const learnerTen = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 10);
+    expect(learnerTen.startsWith("10-")).toBe(true);
+    expect((await post(e, turn, learnerTen)).status).toBe(200);
+    expect(upstream.mock.calls[2][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
     expect((await post(e, turn, code.replace("3-", "4-"))).status).toBe(401);
-    expect(upstream).toHaveBeenCalledTimes(2);
+    expect(upstream).toHaveBeenCalledTimes(3);
     upstream.mockRestore();
   });
   it("shows access codes to the Owner only", async () => {
     const get = async (secret: string) =>
       worker.fetch(new Request("https://x.test/api/learners", { headers: { "x-passphrase": encodeURIComponent(secret) } }), env());
     const list = (await (await get(live.APP_PASSPHRASE)).json()) as { code: string }[];
-    expect(list).toHaveLength(9);
+    expect(list).toHaveLength(10);
+    expect(list[9].code.startsWith("10-")).toBe(true);
     expect((await get(list[0].code)).status).toBe(401);
   });
 });
