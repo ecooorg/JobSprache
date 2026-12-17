@@ -4,8 +4,8 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 | Stage | Status |
 |---|---|
-| 0 Order and automation | 0.7.5 deployed from commit `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`; CI uses Node 24; all release gates passed. |
-| 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success and failure counts; median/p95 latency; daily monitor. |
+| 0 Order and automation | 0.7.5 deployed; 0.7.6 per-model attempt telemetry is in progress. CI uses Node 24; 0.7.5 release gates passed. |
+| 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success/failure counts; median/p95 latency; first-browser-audio timing; daily monitor. 0.7.6 adds per-attempt model timing and outcomes. |
 | 2 Language base | Built: 538 sourced records and 10 scenarios; data checks automated. Linguistic/native-speaker review is Owner-owned before external use. |
 | 3 Voice selection | Technical benchmark harness and 20-phrase set prepared. Repeatable performance measurement is engineering work; reference recordings/listening and provider selection are Owner-owned. |
 | 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; deterministic protocol tests are engineering work. Real-key and physical-device acceptance are Owner-coordinated. |
