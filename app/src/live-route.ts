@@ -252,7 +252,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
       break;
     } catch (error) {
       const rawReason = error instanceof Error ? error.message : "setup_failed";
-      const reason = /^(handshake_\\d{3}|setup_timeout|setup_rejected|upstream_socket_error)$/.test(rawReason) ? rawReason : "setup_failed";
+      const reason = /^(handshake_\d{3}|setup_timeout|setup_rejected|upstream_socket_error)$/.test(rawReason) ? rawReason : "setup_failed";
       await insertEvent(env.DB, {
         level: "warn",
         kind: "live.key_error",
