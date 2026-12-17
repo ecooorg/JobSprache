@@ -2,6 +2,11 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [Unreleased] - 2026-12-17
+### Added
+- `docs/PLAN_MVP.md`: contradictions and risks review, first vertical slice (single-user MVP on Cloudflare Workers + OpenAI Realtime over WebRTC + Haiku memory) and an 8-step plan. Copy in `archive/docs/PLAN_MVP.md`.
+- Technical record: documentation only, no code. LiveKit, pgvector, Wav2Vec2 and MediaPipe are deferred pending Owner approval of the plan.
+
 ## [0.1.0] - 2026-12-09
 ### Added
 - Initial repository governance (`AGENTS.md`) tailored for tablet Navigator workflow and Swiss `revDSG` compliance.
