@@ -4,6 +4,21 @@ import { testDb } from "./d1";
 import { askModels } from "../src/gemini";
 
 describe("shared Gemini key rotation", () => {
+  it("makes all ten configured keys available to every learner in one shared pool", async () => {
+    const { db } = testDb();
+    const names = ["GEMINI_API_KEY", ...Array.from({ length: 9 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
+    const secrets = Object.fromEntries(names.map((name, i) => [name, `secret-${i}`]));
+    const read = (name: string) => secrets[name] as string | undefined;
+    const first = await nextGeminiKeys(db, read);
+    const second = await nextGeminiKeys(db, read);
+    expect(first).toHaveLength(10);
+    expect(first.map((entry) => entry.slot)).toEqual(Array.from({ length: 10 }, (_, i) => `key_${i}`));
+    expect(second.map((entry) => entry.slot)).toEqual([
+      ...Array.from({ length: 9 }, (_, i) => `key_${i + 1}`),
+      "key_0",
+    ]);
+  });
+
   it("rotates the starting credential globally in D1 while including every configured key", async () => {
     const values: Record<string, string> = {
       GEMINI_API_KEY: "secret-a",
