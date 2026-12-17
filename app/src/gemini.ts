@@ -45,15 +45,15 @@ export function requestBody({ system, history, input }: TurnRequest) {
   };
 }
 
-// Throws with the last failure when no model in the list gives an acceptable answer.
-export async function askGemini(
+// Tries each model until one returns JSON that `parse` accepts. Throws with the last failure.
+export async function askModels<T>(
   key: string,
   models: string[],
-  request: TurnRequest,
-  accept: (reply: string) => boolean = () => true,
+  payload: unknown,
+  parse: (data: unknown) => T | null,
   send: typeof fetch = (url, init) => fetch(url, init),
-): Promise<TurnResult> {
-  const body = JSON.stringify(requestBody(request));
+): Promise<{ value: T; model: string }> {
+  const body = JSON.stringify(payload);
   let failure = "no_model";
   for (const model of models) {
     try {
@@ -78,16 +78,29 @@ export async function askGemini(
         .filter((p) => !p.thought)
         .map((p) => p.text ?? "")
         .join("");
-      const parsed = JSON.parse(text) as { heard?: unknown; reply?: unknown };
-      const reply = typeof parsed.reply === "string" ? parsed.reply.trim().replaceAll("ß", "ss") : "";
-      if (!reply || !accept(reply)) {
-        failure = `${model}: rejected_reply`;
-        continue;
-      }
-      return { heard: typeof parsed.heard === "string" ? parsed.heard.trim() : "", reply, model };
+      const value = parse(JSON.parse(text));
+      if (value !== null) return { value, model };
+      failure = `${model}: rejected_reply`;
     } catch (error) {
       failure = `${model}: ${error instanceof Error ? error.name : "error"}`;
     }
   }
   throw new Error(failure);
+}
+
+export async function askGemini(
+  key: string,
+  models: string[],
+  request: TurnRequest,
+  accept: (reply: string) => boolean = () => true,
+  send?: typeof fetch,
+): Promise<TurnResult> {
+  const parse = (data: unknown) => {
+    const { heard, reply } = (data ?? {}) as { heard?: unknown; reply?: unknown };
+    const clean = typeof reply === "string" ? reply.trim().replaceAll("ß", "ss") : "";
+    if (!clean || !accept(clean)) return null;
+    return { heard: typeof heard === "string" ? heard.trim() : "", reply: clean };
+  };
+  const { value, model } = await askModels(key, models, requestBody(request), parse, send);
+  return { ...value, model };
 }
