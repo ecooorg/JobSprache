@@ -1,6 +1,6 @@
 # Privacy and legal review checklist
 
-Status: technical pre-review only. This is not a legal opinion and does not establish FADP/GDPR compliance. Do not start the learner pilot until the Owner has completed the open items with qualified Swiss privacy/legal advice.
+**Responsibility: Owner-owned pre-use checklist.** This document is a technical fact sheet and checklist, not a legal opinion and does not establish FADP/GDPR compliance. The Owner is responsible for completing the legal/privacy review and all decisions with qualified Swiss advice before other people use the app. These items are not engineering tasks and do not block independent technical development.
 
 ## Current technical facts
 
@@ -23,7 +23,7 @@ Before making a Swiss-hosting claim:
 3. Decide whether EU processing with suitable safeguards is acceptable, or whether D1 must be migrated to a provider/region that contractually guarantees Swiss storage.
 4. If changing D1 location, plan a tested migration and rollback; D1 jurisdiction cannot simply be changed on an existing database.
 
-## Required legal and privacy review
+## Owner-owned legal and privacy decisions
 
 - Identify the data controller and publish a contact address.
 - Define the exact purpose and lawful basis for learner accounts, progress, corrections, speech input and diagnostics.
@@ -39,7 +39,7 @@ Before making a Swiss-hosting claim:
 - Define incident response, access review, credential rotation, backup deletion and breach-notification procedures.
 - Remove third-party copyrighted course books from Git history before any public release; an archive branch does not remove historical copies from repository history.
 
-## Pre-pilot acceptance checklist
+## Owner checklist to complete before external use
 
 - [ ] Swiss privacy/legal review completed and signed off by the Owner.
 - [ ] Provider DPAs and cross-border transfer mechanisms reviewed.
