@@ -107,7 +107,7 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_de.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., Worker routes, D1 migrations, UI and CI) and advance them coherently.
 3. **Implementation & Offline Verification:**
-   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live calls in CI are the post-deploy diagnostics (one minimal request per model and key, one typed and one spoken turn) and the quality gate (100 reference sentences with the Owner's key, run when the judged files change). Never lower the gate in `app/test/eval/score.ts` to get a green run.
+   - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live calls in CI are the post-deploy diagnostics (one minimal request per model and key, one typed and one spoken turn) and the quality gate (100 reference sentences using the shared Gemini key pool, run when the judged files change). Never lower the gate in `app/test/eval/score.ts` to get a green run.
    - Keep the static privacy gate (audio only) and the secret scan passing.
 4. **Update Checkpoint (`docs/EXECUTION_STATE.md`):**
    - Maintain `docs/EXECUTION_STATE.md` with exact status (`IN_PROGRESS`, `BLOCKED`, or `COMPLETE`), latest commit SHA, CI workflow run IDs/conclusions, remaining tasks in priority order, and the exact next concrete action.
