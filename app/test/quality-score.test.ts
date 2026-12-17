@@ -15,7 +15,7 @@ describe("quality thresholds", () => {
       ...Array.from({ length: 19 }, () => []),
     ];
     expect(score(cases, results).verdict).toBe("pass");
-    results[5] = [{ said: "false", better: "correction", why: "why" }];
+    results[6] = [{ said: "false", better: "correction", why: "why" }];
     expect(score(cases, results).verdict).toBe("fail");
   });
 });
