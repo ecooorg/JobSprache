@@ -253,6 +253,15 @@ describe("live transport", () => {
     expect(closed.state).toBe("error");
     expect(denied).toHaveBeenCalledTimes(1);
   });
+  it("passes cancellation signals through to the dialogue fetch", async () => {
+    const send = vi.fn(async (_url: string, init: RequestInit) => Response.json({ ok: true }));
+    const transport = createLiveTransport(scenario, "p", send);
+    const controller = new AbortController();
+    await transport.connect({ signal: controller.signal });
+    expect(send.mock.calls[0][1].signal).toBe(controller.signal);
+    controller.abort();
+    expect(controller.signal.aborted).toBe(true);
+  });
   it("writes a valid WAV header", () => {
     const wav = encodeWav(new Float32Array([0, 1, -1]));
     expect(new TextDecoder().decode(wav.subarray(0, 4))).toBe("RIFF");
