@@ -2,8 +2,8 @@
 import { expect, it } from "vitest";
 import cases from "../../data/eval.json";
 import scenarios from "../../data/scenarios.json";
-import { analysisBody, type Mistake, parseAnalysis } from "../../src/analysis";
-import { askModels, cascade, type Turn } from "../../src/gemini";
+import { analyse, type Mistake } from "../../src/analysis";
+import { cascade, type Turn } from "../../src/gemini";
 import { score } from "./score";
 
 const PAUSE_MS = 4500; // stays under the free tier's requests per minute
@@ -20,8 +20,7 @@ it("finds seeded errors without inventing new ones", async () => {
       { role: "user", text: c.text },
     ];
     try {
-      const parse = (data: unknown) => parseAnalysis(data, scenario, history);
-      results.push((await askModels(key, models, analysisBody(history), parse)).value.mistakes);
+      results.push((await analyse(key, models, scenario, history)).mistakes);
     } catch (error) {
       console.log(`unanswered: ${(error as Error).message}`);
       results.push(null);

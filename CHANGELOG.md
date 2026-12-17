@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.5.1] - 2026-12-17
+### Change record
+The first live evaluation blocked 0.5.0 (CI run 50062573228: detection 100%, false alarms 15%). A second check of every correction was added; the gate is unchanged.
+### Technical record
+- `src/analysis.ts` (`analyse`, used by the route and the gate). Live result: CI_PENDING.
+
 ## [0.5.0] - 2026-12-17
 ### Change record
 A quality gate checks the feedback on 40 reference sentences (20 with a seeded error) before every deployment.
