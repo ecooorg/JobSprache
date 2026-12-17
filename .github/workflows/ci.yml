@@ -15,7 +15,7 @@ jobs:
     name: Structure, privacy and secret gates
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Required documents exist
         run: |
@@ -45,8 +45,8 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -84,8 +84,8 @@ jobs:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: "22"
           cache: npm
@@ -125,9 +125,9 @@ jobs:
             echo "::warning title=NOT DEPLOYED::Secret CLOUDFLARE_API_TOKEN is missing, see docs/SETUP_MVP.md"
             echo "**NOT DEPLOYED:** secret CLOUDFLARE_API_TOKEN is missing." >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         if: steps.token.outputs.present == 'true'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         if: steps.token.outputs.present == 'true'
         with:
           node-version: "22"
