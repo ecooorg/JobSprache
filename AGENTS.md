@@ -25,9 +25,9 @@ Do not duplicate status across files or invent competing authorities:
 |---|---|---|
 | Assistant governance, hard gates, CI/Navigator protocol | `AGENTS.md` | Binding operational rules. |
 | Current work plan | `docs/PLAN.md` | Stages, completion criteria, targets. |
-| Long-term specification and budget | `docs/ki_jobsprache_gr_de.md` | Mirrored in `docs/ki_jobsprache_gr_ru.md`. |
+| Long-term specification and budget | `docs/ki_jobsprache_gr_de.md` | Mirrored in `docs/ki_jobsprache_gr_ru.md`; vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
-| Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
+| Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |\n| Full audit and prioritised findings | `docs/AUDIT_REPORT.md` | Audit findings and remaining engineering/operational gates; implementation claims still require runtime evidence. |
 | Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
 | Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
 | Deployment | `app/wrangler.toml`, `.github/workflows/ci.yml` | Cloudflare Worker `jobsprache-mvp`, D1 `jobsprache-db`. |
@@ -63,7 +63,7 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 
 ```text
 app/        Cloudflare Worker, static PWA, D1 migrations, tests, scripts; data/sources/ feeds the importer
-docs/       PLAN, ROADMAP, EXECUTION_STATE, setup guide, long-term specification
+docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term specification
 .github/    CI with automatic deployment and daily monitor
             (books, source material and the transcription tool live on the protected `archive` branch)
 ```
