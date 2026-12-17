@@ -14,9 +14,9 @@ $("form").addEventListener("submit", async (event) => {
       $("status").textContent = response.status === 401 ? "Wrong passphrase." : `Not available (${response.status}).`;
       return;
     }
-    for (const { code, key, configured } of await response.json()) {
+    for (const { code, poolSize } of await response.json()) {
       const item = document.createElement("li");
-      item.textContent = `${code} — ${key}${configured ? "" : " (key missing)"}`;
+      item.textContent = `${code} — shared pool (${poolSize} configured keys)`;
       $("codes").append(item);
     }
   } catch (error) {
