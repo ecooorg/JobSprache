@@ -53,7 +53,7 @@ async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT 1 FROM live_tickets LIMIT 1").all();
+      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets").first();
       database = "ok";
     } catch {
       database = "error";
