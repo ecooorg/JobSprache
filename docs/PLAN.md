@@ -36,7 +36,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 - `main` cannot be branch-protected on the current GitHub plan.
 
 ## Current state (2026-12-17, version 0.7.2)
-Stages 0, 1, 5 and 6 are implemented. Stage 2 contains 538 records with source and Russian explanation; 217 dialect records are marked approved, 321 Standard German records have review status `none`, and 103 dialect-only records intentionally have no Standard German equivalent. There are 10 scenarios and 100 evaluation sentences (50 seeded errors, 50 clean). Stage 3 has a documented provider benchmark and 20 fixed phrases, but listening/native-speaker scoring is pending. Stage 4 currently runs turn-by-turn; streaming is not yet implemented. Stage 7 and all real-device/native-speaker/legal/pilot checks remain open. Learners start only after the product is complete and fully tested (Owner decision).
+Stages 0, 1, 5 and 6 are implemented. Stage 2 contains 538 records with source and Russian explanation; 217 dialect records are marked approved, 321 Standard German records have review status `none`, and 103 dialect-only records intentionally have no Standard German equivalent. There are 10 scenarios and 100 evaluation sentences (50 seeded errors, 50 clean). Stage 3 has a documented provider benchmark and 20 fixed phrases, but listening/native-speaker scoring is pending. Stage 4 has a Gemini Live WebSocket proxy and browser client behind STREAMING_VOICE_ENABLED; the flag remains false by default until a real-key session, reconnect/session-resumption and device checks pass. Stage 7 has desktop, Android-viewport and iPhone-viewport Chromium E2E projects; physical Android/iOS microphone tests remain open. Legal review, native-speaker listening and the learner pilot remain gated. Learners start only after the product is complete and fully tested (Owner decision).
 
 ## Automated backlog (no people needed)
 Done in this order; each step ships through CI with its own tests.
@@ -53,8 +53,8 @@ Status 2026-12-17: 0.3.0 to 0.7.2 are built. The remaining automated work is the
 
 ## Next automated candidates
 1. Capture native-speaker recordings for the 20 fixed phrases in `app/data/voice-eval.json` (requires a consenting speaker; no synthetic audio may substitute).
-2. Implement a feature-flagged Gemini Live WebSocket prototype using the shared key pool; keep turn-by-turn dialogue as fallback.
-3. Add simulated Android/iOS browser coverage and keep real microphone/device checks as a human acceptance step.
+2. Validate the feature-flagged Gemini Live proxy with a real shared-pool key; add session resumption/reconnect and test the 10-minute session target.
+3. Complete physical Android/iOS microphone tests, native-speaker voice scoring and the legal pre-pilot checklist.
 
 Done in 0.7.0: ten modules, 100 reference sentences, a parallel second request when a model is slow. In 0.7.2: D1-backed global Gemini key rotation, no learner quotas, per-key/model diagnostics and a 5% false-correction gate.
 
