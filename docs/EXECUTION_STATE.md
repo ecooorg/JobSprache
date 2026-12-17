@@ -1,7 +1,7 @@
 # Execution state
 
 - **Status:** `IN_PROGRESS`
-- **Version:** 0.7.0
+- **Version:** 0.7.1
 - **Updated:** 2026-12-17
 - **Done:** stages 0 and 1; live dialogue for 10 modules, lessons with repetition, feedback, quality gate on 100 sentences, installable app.
 - **Waiting:** nothing. Learners start only after full testing (Owner decision).
