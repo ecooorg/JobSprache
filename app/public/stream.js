@@ -234,6 +234,7 @@ async function stopSession() {
   activeSlot = null;
   activeScenarioId = null;
   $("scenario").disabled = false;
+  $("passphrase").disabled = false;
   $("start").disabled = false;
   $("stop").disabled = true;
   $("mic").disabled = true;
@@ -249,16 +250,17 @@ async function connect() {
   passphrase = $("passphrase").value;
   scenarioId = $("scenario").value;
   if (!passphrase || !scenarioId) return;
-  $("log").replaceChildren();
-  $("feedback").hidden = true;
-  $("mistakes").replaceChildren();
-  $("terms").textContent = "";
-  currentInput = "";
-  currentOutput = "";
-  sessionId = crypto.randomUUID();
-  const selected = $("scenario").selectedOptions[0]?.textContent ?? scenarioId;
-  addLine("Starting " + selected);
   const canResume = Boolean(resumeHandle && activeSlot && sessionId && activeScenarioId === scenarioId);
+  if (!canResume) {
+    $("log").replaceChildren();
+    $("feedback").hidden = true;
+    $("mistakes").replaceChildren();
+    $("terms").textContent = "";
+    currentInput = "";
+    currentOutput = "";
+  }
+  const selected = $("scenario").selectedOptions[0]?.textContent ?? scenarioId;
+  addLine((canResume ? "Resuming " : "Starting ") + selected);
   if (!canResume) {
     history = scenarioOpening ? [{ role: "model", text: scenarioOpening }] : [];
     sessionId = crypto.randomUUID();
@@ -269,8 +271,9 @@ async function connect() {
   $("state").textContent = canResume ? "reconnecting" : "connecting";
   $("start").disabled = true;
   $("scenario").disabled = true;
+  $("passphrase").disabled = true;
   try {
-    audioContext = new AudioContext({ sampleRate: 16000 });
+    if (!audioContext || audioContext.state === "closed") audioContext = new AudioContext({ sampleRate: 16000 });
     await audioContext.resume();
     const scheme = location.protocol === "https:" ? "wss:" : "ws:";
     const url = scheme + "//" + location.host + "/api/live?scenario=" + encodeURIComponent(scenarioId);
@@ -286,6 +289,7 @@ async function connect() {
         $("state").textContent = "disconnected — reconnect or use turn-by-turn Practice";
         $("start").disabled = false;
         $("scenario").disabled = Boolean(resumeHandle);
+        $("passphrase").disabled = Boolean(resumeHandle);
         $("stop").disabled = true;
         $("mic").disabled = true;
       }
