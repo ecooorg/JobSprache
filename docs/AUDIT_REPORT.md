@@ -72,9 +72,9 @@ There is no implemented/verified proficiency-level placement or progression mode
 
 Version 0.7.5 now reads request bodies as bounded byte streams before decoding with a fatal UTF-8 decoder, cancels oversized bodies, and has a multibyte emoji boundary regression test. CI verification is pending.
 
-### P2 — Copyright history must be cleaned before publication
+### Owner-owned publication prerequisite — Copyright and source rights
 
-Moving unused original books and the transcription tool to the archive branch does not remove historical copies from main or its Git history. In addition, two importer input files remain tracked under app/data/sources. Their licence/redistribution rights and all historical copies must be checked. The repository is private at audit time; do not publish it until rights are confirmed and history has been cleaned.
+Moving unused original books and the transcription tool to the archive branch does not remove historical copies from main or its Git history. In addition, two importer input files remain tracked under app/data/sources. The Owner determines and confirms licence/redistribution rights before any public release. Once rights are confirmed, technical Git-history cleanup is an engineering task; until then, keep the repository private.
 
 ### P3 — Operational hardening
 
