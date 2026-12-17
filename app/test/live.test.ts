@@ -147,6 +147,19 @@ describe("/api/live-ticket", () => {
     expect(stored?.token_hash).not.toBe(ticket);
     expect(await consumeLiveTicket(db, ticket)).toBe(true);
     expect(await consumeLiveTicket(db, ticket)).toBe(false);
+    const expiredResponse = await worker.fetch(new Request("https://x.test/api/live-ticket", {
+      method: "POST",
+      headers: { origin: "https://x.test", "x-passphrase": encodeURIComponent("zäme schaffe 2026") },
+    }), {
+      ASSETS: { fetch: async () => new Response() },
+      DB: db,
+      GEMINI_API_KEY: "test-key",
+      APP_PASSPHRASE: "zäme schaffe 2026",
+      STREAMING_VOICE_ENABLED: "true",
+    });
+    const expired = await expiredResponse.json() as { ticket: string };
+    await db.prepare("UPDATE live_tickets SET expires_at = '2000-01-01T00:00:00.000Z'").run();
+    expect(await consumeLiveTicket(db, expired.ticket)).toBe(false);
   });
 });
 
