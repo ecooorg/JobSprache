@@ -84,8 +84,8 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
   if (!isLive(env)) return json({ error: "not_configured" }, 503);
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
-  const key = env[keyName(learner) as keyof Env] as string | undefined;
-  if (!key) return json({ error: "no_key" }, 503);
+  const keys = nextGeminiKeys((name) => env[name as keyof Env] as string | undefined);
+  if (!keys.length) return json({ error: "no_key" }, 503);
   const data = await readJson(request, url, MAX_TURN_BYTES);
   if (data instanceof Response) return data;
   if ((data as { check?: unknown }).check === true) return json({ ok: true });
@@ -95,11 +95,24 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
   if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
   try {
     const started = Date.now();
-    const models = withRetry(cascade(env.MODEL_CASCADE_STRONG));
-    const result = await askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS);
+    const configured = cascade(env.MODEL_CASCADE_STRONG);
+    const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
+    let result: Awaited<ReturnType<typeof askGemini>> | undefined;
+    let keySlot = "";
+    const failures: string[] = [];
+    for (const entry of keys) {
+      try {
+        result = await askGemini(entry.key, models, turn, acceptableReply, undefined, HEDGE_MS);
+        keySlot = entry.slot;
+        break;
+      } catch (error) {
+        failures.push(entry.slot + ":" + (error instanceof Error ? error.message : "error"));
+      }
+    }
+    if (!result) throw new Error(failures.join(";") || "all_keys_failed");
     const ms = Date.now() - started;
-    // Timing goes to the diagnostics without delaying the reply.
-    const logged = insertEvent(env.DB, { level: "info", kind: "turn.model", message: result.model, value_ms: ms }, VERSION);
+    // Store only the pool slot and model, never the credential.
+    const logged = insertEvent(env.DB, { level: "info", kind: "turn.model", message: keySlot + "|" + result.model, value_ms: ms }, VERSION);
     if (ctx) ctx.waitUntil(logged);
     else await logged;
     return json({ ...result, ms });
