@@ -30,3 +30,18 @@ export function nextGeminiKeys(read: (name: string) => string | undefined): Gemi
   rotationCursor = (rotationCursor + 1) % configured.length;
   return [...configured.slice(start), ...configured.slice(0, start)];
 }
+
+export async function withGeminiKeyFallback<T>(
+  keys: GeminiKey[],
+  run: (key: string, slot: string) => Promise<T>,
+): Promise<{ value: T; slot: string }> {
+  const failures: string[] = [];
+  for (const entry of keys) {
+    try {
+      return { value: await run(entry.key, entry.slot), slot: entry.slot };
+    } catch (error) {
+      failures.push(entry.slot + ":" + (error instanceof Error ? error.message : "error"));
+    }
+  }
+  throw new Error(failures.join(";") || "all_keys_failed");
+}
