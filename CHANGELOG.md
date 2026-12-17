@@ -2,6 +2,16 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.7.4] - 2026-12-17
+### Change record
+Feedback analysis is stricter about distinguishing genuine German errors from stylistic preferences. Correct everyday phrases must remain unchanged, even when a more formal or idiomatic alternative exists.
+
+### Technical record
+- Tightened the primary analysis and second-examiner prompts with explicit examples from the live quality regression.
+- Added a unit regression test that protects the no-style-rewrite rule.
+- Preserved the live quality thresholds: at least 80% seeded-error detection, no more than 5% false alarms, and no more than 20% unanswered.
+- Verification: CI_PENDING; the live Gemini evaluation must pass before deployment. No production claim is made yet.
+
 ## [0.7.3] - 2026-12-17
 ### Change record
 Ten learner access codes are now supported in addition to the Owner. All ten learner profiles and the Owner share every configured Gemini key. No slot is privileged or assigned to a learner; any configured slot can activate live mode. Access codes derive from APP_PASSPHRASE, not from a provider key. There are no application-level per-learner API quotas or spending partitions, including for future paid keys. Learning data remains separated by learner.
