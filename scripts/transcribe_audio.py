@@ -9,11 +9,30 @@ from pathlib import Path
 UA = {"User-Agent": "Mozilla/5.0 (personal-learning-test)"}
 
 
-def fetch(url, dest):
+MAX_FILE = int(float(os.environ.get("MAX_FILE_MB", "100")) * 1048576)
+MAX_TOTAL = int(float(os.environ.get("MAX_TOTAL_MB", "100")) * 1048576)
+used = 0  # bytes downloaded in this run (audio + feeds)
+
+
+def fetch(url, dest, limit=None):
+    """Download with hard limits: checked via Content-Length before reading
+    and again while streaming (servers may omit or lie about the header)."""
+    global used
+    limit = min(limit or MAX_FILE, MAX_FILE, MAX_TOTAL - used)
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=120) as r, open(dest, "wb") as f:
-        while chunk := r.read(1 << 20):
-            f.write(chunk)
+    with urllib.request.urlopen(req, timeout=120) as r:
+        cl = r.headers.get("Content-Length")
+        if cl and int(cl) > limit:
+            raise RuntimeError(f"too large by Content-Length: {int(cl)} > {limit} bytes")
+        n = 0
+        with open(dest, "wb") as f:
+            while chunk := r.read(1 << 20):
+                n += len(chunk)
+                if n > limit:
+                    f.close(); Path(dest).unlink(missing_ok=True)
+                    raise RuntimeError(f"too large while streaming (> {limit} bytes)")
+                f.write(chunk)
+    used += n
 
 
 def resolve(url, max_eps, tmp):
