@@ -38,7 +38,7 @@ export function requestBody({ system, history, input }: TurnRequest) {
       { role: "user", parts: last },
     ],
     generationConfig: {
-      maxOutputTokens: 1024,
+      maxOutputTokens: 384,
       responseMimeType: "application/json",
       responseSchema: {
         type: "OBJECT",
