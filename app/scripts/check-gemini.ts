@@ -13,10 +13,11 @@ function problem(message: string) {
   console.log(`::warning title=Live check failed::${message}`);
 }
 
-const own = process.env.GEMINI_API_KEY ?? "";
+const firstConfiguredKey = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => process.env[keyName(slot)]).find(Boolean) ?? "";
 for (const model of models) {
+  if (!firstConfiguredKey) break;
   try {
-    await askGemini(own, [model], request);
+    await askGemini(firstConfiguredKey, [model], request);
     console.log(`ok model ${model}`);
   } catch (error) {
     // One unavailable model is what the cascade is for.
