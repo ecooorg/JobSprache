@@ -23,10 +23,10 @@ Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Se
 ## Live dialogue (`FOR_NAVIGATOR`)
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
-2. `GEMINI_API_KEY` (yours) and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9` (one per learner, already added).
+2. `GEMINI_API_KEY` and optional `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. Every configured key belongs to one shared pool used by the Owner and all learners; do not assign keys to individual people.
 3. `APP_PASSPHRASE`: your own password, at least 10 characters. You type it on the Practice page.
 4. Actions → KI-JobSprache GR CI → Run workflow.
 
-Learner codes: open `/learners.html`, enter your passphrase, give each person the code for their key.
+Learner codes: open `/learners.html`, enter your passphrase, and give each person an access code. Codes identify learning profiles only; they do not select or reserve a Gemini key.
 
-A learner who is in Switzerland, the EEA or the UK needs billing enabled on their project: Google allows only paid services there.
+The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner.
