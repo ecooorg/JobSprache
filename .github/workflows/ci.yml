@@ -68,7 +68,7 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # A live check with the Owner's key: a regression in the feedback blocks the deployment.
+  # A live check through the shared ten-slot key pool: a feedback regression blocks deployment.
   quality:
     name: Feedback quality on reference sentences
     needs: [gates, app]
@@ -112,8 +112,8 @@ jobs:
       - name: Evaluate
         if: steps.passed.outputs.cache-hit != 'true'
         run: |
-          if [ -z "$GEMINI_API_KEY" ]; then
-            echo "::warning title=Quality not checked::GEMINI_API_KEY is missing"
+          if [ -z "$GEMINI_API_KEY$GEMINI_API_KEY_1$GEMINI_API_KEY_2$GEMINI_API_KEY_3$GEMINI_API_KEY_4$GEMINI_API_KEY_5$GEMINI_API_KEY_6$GEMINI_API_KEY_7$GEMINI_API_KEY_8$GEMINI_API_KEY_9" ]; then
+            echo "::warning title=Quality not checked::all shared Gemini key slots are missing"
           else
             npm run eval
           fi
