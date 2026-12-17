@@ -12,7 +12,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 - Version 0.7.4 application source commit: e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa. Documentation-only deployments can advance the runtime GIT_SHA without changing the application version.
 - GitHub Actions run: 50127149938; all four jobs passed, including deploy and production smoke check. Rollback was skipped.
-- 62 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
+- 70 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
 - Dependency audit: 0 vulnerabilities.
 - Production diagnostic exercised GEMINI_API_KEY_1 through GEMINI_API_KEY_9 successfully. The base GEMINI_API_KEY slot was not shown; do not assume all ten slots are configured.
 - Six live turns passed (five typed, one spoken). Median total turn latency was 2,019 ms; slowest 3,893 ms. Target is below 1,000 ms. This is total turn time, not first-audio latency.
@@ -52,7 +52,7 @@ D1 is WEUR with jurisdiction unset; this is not Swiss data residency. The Owner 
 
 The current data contains 538 records: 217 dialect records marked approved, 321 Standard German records with review=none, and 103 dialect-only records without a Standard German equivalent. The 217 approvals are recorded as reported by the Owner; this audit did not independently re-review them. Authentic native-speaker recordings and linguistic approval are the Owner's responsibility before external use. Technical tooling, data validation and regression tests remain engineering work.
 
-### P2 — Node engine mismatch; workflow updated, verification pending
+### Resolved in 0.7.5 — Node engine mismatch
 
 The 0.7.4 CI run used Node 22 while ts-fsrs@6.0.1 declares Node >=24; npm emitted EBADENGINE. Tests passed, but the declared engine requirement was not met. CI was updated to Node 24 in commit 25cf129b216a17a49ca0427e17c169c29a78edd8. Confirm that follow-up run and the run after documentation commits are green before closing this item.
 
@@ -60,17 +60,17 @@ The 0.7.4 CI run used Node 22 while ts-fsrs@6.0.1 declares Node >=24; npm emitte
 
 The post-deploy Gemini key/model/turn diagnostic step in .github/workflows/ci.yml has continue-on-error=true. Its failures warn but do not roll back a healthy Worker. The separate quality gate is blocking and passed. Whether a provider smoke failure should block/roll back deployment is a release-policy decision for the Owner. The current workflow warns but does not roll back a healthy Worker; no policy change is made without that decision.
 
-### Implemented in 0.7.5; CI verification pending — Concurrent analysis/review idempotency
+### Resolved and deployed in 0.7.5 — Concurrent analysis/review idempotency
 
-Version 0.7.5 adds a D1 `analysis_claims` table with expiring single-flight claims before Gemini calls, claim-guarded transactional persistence, and card updates conditional on the unique review insert. Concurrent analysis and review regression tests were added. CI verification is pending.
+Version 0.7.5 adds a D1 `analysis_claims` table with expiring single-flight claims before Gemini calls, claim-guarded transactional persistence, and card updates conditional on the unique review insert. Concurrent analysis and review regression tests passed in CI; 0.7.5 is deployed.
 
 ### Deferred product definition — Proficiency-level adaptation
 
 There is no implemented/verified proficiency-level placement or progression model. This requires a product definition from the Owner and is deferred; it is not an active technical blocker.
 
-### Implemented in 0.7.5; CI verification pending — Request byte limit
+### Resolved and deployed in 0.7.5 — Request byte limit
 
-Version 0.7.5 now reads request bodies as bounded byte streams before decoding with a fatal UTF-8 decoder, cancels oversized bodies, and has a multibyte emoji boundary regression test. CI verification is pending.
+Version 0.7.5 reads request bodies as bounded byte streams before decoding with a fatal UTF-8 decoder, cancels oversized bodies, and has a multibyte emoji boundary regression test. All tests passed and 0.7.5 is deployed.
 
 ### Owner-owned publication prerequisite — Copyright and source rights
 
@@ -79,8 +79,8 @@ Moving unused original books and the transcription tool to the archive branch do
 ### P3 — Operational hardening
 
 - main is not branch-protected on the current GitHub plan.
-- Exercise the daily monitor's alert/issue-creation path and document who receives alerts.
-- Expand secret scanning to cover provider-specific key formats and accidental credentials in all tracked artifacts.
+- Monitor issue create/comment/recovery logic is extracted and its mocked workflow tests passed in `50150593781`; scheduled production alert delivery still requires a real monitor event.
+- Extended provider-specific secret scan is implemented and passed workflow `50150593781`.
 - Review diagnostic message allowlists and retention before the pilot.
 
 ## Owner responsibility boundary
