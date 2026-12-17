@@ -357,3 +357,8 @@ Die technische Umsetzung erfolgt durch **eine Fachperson** unter Einsatz moderne
 2. **Kommerzielle B2B-Skalierung bei Industriebetrieben:**
    * Potenzielle Pilotpartner im Umkreis von 20 km um Chur: *Hamilton Bonaduz AG*, *EMS-CHEMIE AG (Domat/Ems)*, *TRUMPF Schweiz AG (Grüsch)*, *Oblamatik AG (Chur)* sowie regionale Metallbau- und Handwerksbetriebe.
    * Nach erfolgreichem Pilotabschluss ermöglicht ein B2B-Lizenzmodell von **190–250 CHF/Monat pro Mitarbeitendem** (inklusive firmenspezifischem Fachglossar) bereits ab 35 bis 40 Firmennutzenden einen vollständig selbsttragenden Betrieb.
+
+
+## Verbindliche Ergänzung: gemeinsamer Gemini-Schlüsselpool (Owner-Entscheid 17.12.2026)
+
+Alle zehn Lernenden und der Owner verwenden denselben globalen Pool aus sämtlichen konfigurierten Gemini-API-Schlüsseln (`GEMINI_API_KEY` und `GEMINI_API_KEY_1` bis `_9`). Ein Schlüssel gehört niemals exklusiv zu einer Person. Es gibt keine lernendenbezogenen API-Kontingente, Kostenbudgets oder Schlüssel-Isolation. Bei Fehlern oder erschöpften Provider-Kontingenten wird der nächste Schlüssel des gemeinsamen Pools versucht. Diese Regel gilt ausdrücklich auch für zukünftige kostenpflichtige Schlüssel. Der Rotationszeiger wird atomar in D1 gespeichert. Lernfortschritt und gespeicherte Korrekturen bleiben weiterhin pro Lernendem getrennt; diese fachliche Datentrennung ist keine Trennung der Provider-Schlüssel oder -Kosten. Provider-Abrechnung, Nutzungsbedingungen und gesetzliche Anforderungen gelten weiterhin für den gesamten gemeinsamen Pool.
