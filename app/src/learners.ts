@@ -48,7 +48,11 @@ export async function withGeminiKeyFallback<T>(
     } catch (error) {
       const reason = error instanceof Error ? error.message.slice(0, 120) : "error";
       failures.push(entry.slot + ":" + reason);
-      await onFailure?.(entry.slot, reason);
+      try {
+        await onFailure?.(entry.slot, reason);
+      } catch {
+        // Diagnostics must never prevent trying the remaining shared credentials.
+      }
     }
   }
   throw new Error(failures.join(";") || "all_keys_failed");
