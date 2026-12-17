@@ -7,6 +7,7 @@ Status: technical pre-review only. This is not a legal opinion and does not esta
 - The app runs on Cloudflare Workers and uses Cloudflare D1.
 - The current app stores learning progress and corrections in D1. The turn-by-turn flow sends the learner's spoken turn to Gemini for processing; the app does not persist raw audio or a full conversation transcript as a recording.
 - Diagnostic events are stored in D1. The event logger is designed not to store IP addresses or learner IDs, but the actual event message content and retention should be audited before a pilot.
+- The experimental streaming path (disabled by default) issues a 60-second single-use WebSocket ticket. Only a SHA-256 hash and expiry are stored in D1; the passphrase and Gemini API key are not stored in the ticket table. Live audio is forwarded to Gemini and not recorded by JobSprache; post-session transcripts are used in memory for feedback, while only corrections/progress are persisted.
 - Provider credentials are one shared pool for the Owner and all ten learners. There are no per-learner key assignments, provider quotas or budget partitions, including for future paid keys. Learning records remain separate by learner.
 - The current Worker and D1 deployment must not be described as Swiss-hosted without evidence of actual data-location settings and provider processing locations.
 
