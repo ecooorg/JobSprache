@@ -33,6 +33,11 @@ describe("shared Gemini key rotation", () => {
     });
     expect(tried).toEqual(["key_1", "key_2"]);
     expect(result).toEqual({ value: "success", slot: "key_2" });
+    const diagnosticFailure = await withGeminiKeyFallback(keys, async (key) => {
+      if (key === "bad") throw new Error("key_rejected");
+      return "still works";
+    }, async () => { throw new Error("d1_unavailable"); });
+    expect(diagnosticFailure.value).toBe("still works");
   });
 
   it("skips missing credentials without breaking the shared rotation", async () => {
