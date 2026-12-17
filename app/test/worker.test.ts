@@ -23,6 +23,7 @@ describe("health", () => {
       commit: "abc",
       mode: "mock",
       checks: { database: "ok" },
+      features: { streamingVoice: false },
     });
   });
   it("fails without a database", async () => {
