@@ -14,7 +14,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 
 | # | Stage | Current state | Remaining acceptance work |
 |---|---|---|---|
-| 0 | Order and automation | 0.7.5 deployed; 0.7.6 per-model latency telemetry is in progress. Node 24, CI gates and rollback workflow verified. Extended provider-secret scan and monitor-handler tests also pass. | Complete 0.7.6 verification/deploy; keep release checks reproducible. |
+| 0 | Order and automation | 0.7.6 deployed; 0.7.7 adds request cancellation and correct latency statistics. Node 24, CI gates and deployment smoke verified. Extended provider-secret scan and monitor-handler tests also pass. | Complete 0.7.7 verification/deploy; keep release checks reproducible. |
 | 1 | Diagnostics | Implemented: health/database checks, client error and latency log, report page, daily monitor, D1-backed global key rotation, per-key/model statistics and browser first-audio timing. 0.7.6 adds per-attempt latency/outcome aggregation. | Use production measurements to optimise first-audio and total-turn latency; add automated monitor/alert-path tests. |
 | 2 | Language base | 538 sourced records, 10 scenarios, lessons and native-speaker review page. Data validation is automated. | Technical data-integrity and regression coverage are engineering work. Native-speaker approval of linguistic content is Owner-owned pre-use work. |
 | 3 | Voice selection | Provider benchmark harness and 20 fixed phrases prepared. | Improve repeatable technical latency/availability measurements. Native-speaker recordings/listening and provider choice or paid-provider approval are Owner-owned. |
@@ -34,7 +34,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 | False corrections | <= 5% |
 | Unanswered evaluation items | <= 20% |
 
-The 0.7.5 production smoke measured a 1,654 ms median total turn time over six turns (slowest 6,544 ms), about 18% below the previous 2,019 ms median but still above the <1,000 ms target. This is not a first-audio measurement; browser speech-synthesis start is separately instrumented as talk.first_audio and needs a larger sample.
+The 0.7.6 production smoke exercised six turns: 1,519, 1,050, 946, 1,726, 2,635 and 1,637 ms (slowest 2,635 ms). The script incorrectly printed the upper middle value (1,637 ms) as the median; the statistically correct median is 1,578 ms. This is total turn time, not first-audio latency. Version 0.7.7 corrects the median calculation. Continue collecting a larger sample and use talk.first_audio separately.
 
 ## Known risks and constraints
 
@@ -47,9 +47,9 @@ The 0.7.5 production smoke measured a 1,654 ms median total turn time over six t
 - The provider diagnostic step after deploy is marked `continue-on-error`; a provider smoke failure warns but does not itself roll back the Worker.
 - `main` is not branch-protected on the current GitHub plan.
 
-## Verified 0.7.4 release snapshot (17 December 2026)
+## Verified 0.7.6 production snapshot (17 December 2026)
 
-GitHub Actions run `50148545013` deployed version 0.7.5 from commit `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`. All gates passed: 70 unit tests, 27 Chromium E2E tests, Node 24, dependency audit (0 vulnerabilities), Wrangler dry-run, D1 migration, deployment smoke and live quality (100% seeded-error detection, 0% false alarms, 0% unanswered on 100 sentences). Numbered Gemini slots 1–9 passed; base key received HTTP 429 on gemini-3.5-flash-lite, while fallback and six live turns succeeded. Median total turn time was 1,654 ms, slowest 6,544 ms.
+GitHub Actions run `50152816263` deployed version 0.7.6 from commit `c7eed6036d6ceb0a2fbd63fa33aa1d7c914c5b2b`; all four jobs passed. App checks included 71 unit tests, 27 Chromium E2E tests, Node 24, dependency audit and Wrangler dry-run. Live quality: 98% seeded-error detection, 0% false alarms and 0% unanswered on 100 sentences. Numbered Gemini slots 1–9 passed; base key received HTTP 429 for gemini-3.5-flash-lite. Six production turns succeeded. Their corrected median is 1,578 ms (the old script reported 1,637 ms by choosing the upper middle value), slowest 2,635 ms. The post-deploy provider diagnostic is warning-only; the Worker smoke check passed.
 
 The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 primary is WEUR. See `docs/EXECUTION_STATE.md` and `docs/AUDIT_REPORT.md` for the full operational snapshot and follow-up priorities.
 
