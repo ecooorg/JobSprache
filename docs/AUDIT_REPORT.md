@@ -74,7 +74,7 @@ Shared readJson compares raw.length to maxBytes. JavaScript string length counts
 
 ### P2 — Copyright history must be cleaned before publication
 
-Moving third-party books/source material to the archive branch does not remove historical copies from main or its Git history. The repository is private at audit time. Do not publish it until rights are confirmed and history has been cleaned.
+Moving unused original books and the transcription tool to the archive branch does not remove historical copies from main or its Git history. In addition, two importer input files remain tracked under app/data/sources. Their licence/redistribution rights and all historical copies must be checked. The repository is private at audit time; do not publish it until rights are confirmed and history has been cleaned.
 
 ### P3 — Operational hardening
 
