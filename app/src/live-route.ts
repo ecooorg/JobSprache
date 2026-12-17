@@ -22,7 +22,7 @@ export function connectionFromProtocols(
   header: string | null,
 ): { ticket: string; resumeHandle: string | null; slot: string | null } | null {
   const protocols = (header ?? "").split(",").map((value) => value.trim()).filter(Boolean);
-  if (!protocols.includes(PROTOCOL)) return null;
+  if (protocols.filter((value) => value === PROTOCOL).length !== 1) return null;
   const unknown = protocols.filter((value) =>
     value !== PROTOCOL && !value.startsWith("ticket.") && !value.startsWith("resume.") && !value.startsWith("slot."),
   );
@@ -35,8 +35,8 @@ export function connectionFromProtocols(
   if (resumes.length && (!resumeHandle || resumeHandle.length > 4096)) return null;
   const slots = protocols.filter((value) => value.startsWith("slot."));
   if (slots.length > 1) return null;
-  const slot = slots[0]?.slice(5) ?? null;
-  if (slot && !/^key_[0-9]$/.test(slot)) return null;
+  const slot = slots.length ? slots[0].slice(5) : null;
+  if (slot !== null && !/^key_[0-9]$/.test(slot)) return null;
   return { ticket: tickets[0].slice(7), resumeHandle, slot };
 }
 export async function consumeLiveTicket(db: D1Database, ticket: string): Promise<boolean> {
