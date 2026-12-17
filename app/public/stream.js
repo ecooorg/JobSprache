@@ -318,7 +318,7 @@ async function init() {
     $("about").textContent = "Experimental full-duplex speech-to-speech. Audio is streamed to Gemini Live and is not stored by this app; transcribed turns are sent for feedback when you stop.";
     const scenarios = await (await fetch("/api/scenarios")).json();
     for (const scenario of [...scenarios].sort((a, b) => a.module - b.module)) {
-      $("scenario").append(new Option(scenario.module + ". " + scenario.title, scenario.id));
+      $("scenario").append(new Option(`${scenario.module}. ${scenario.title}`, scenario.id));
     }
     $("start").disabled = false;
     $("start").addEventListener("click", () => {
