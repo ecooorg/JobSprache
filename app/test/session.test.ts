@@ -53,6 +53,63 @@ describe("session", () => {
     expect(events).toContain("talk.reconnect");
     expect(states.at(-1)).toBe("listening");
   });
+  it("aborts a timed-out provider request before reconnecting and retrying", async () => {
+    let sends = 0;
+    let firstSignal: AbortSignal | undefined;
+    const transport = {
+      connect: async () => {},
+      send: async (input: string, options?: { signal?: AbortSignal }) => {
+        if (input === "") return scenario.opening;
+        sends++;
+        if (sends === 1) {
+          firstSignal = options?.signal;
+          return new Promise<string>((_resolve, reject) => {
+            options?.signal?.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
+          });
+        }
+        return "Weiter?";
+      },
+      close: () => {},
+    };
+    const session = createSession({
+      transport,
+      onState: () => {},
+      onMessage: () => {},
+      onEvent: () => {},
+      timeoutMs: 50,
+    });
+    await session.start();
+    const pending = session.say("Hallo");
+    await vi.advanceTimersByTimeAsync(50);
+    await pending;
+    expect(firstSignal?.aborted).toBe(true);
+    expect(sends).toBe(2);
+    expect(session.state).toBe("listening");
+  });
+  it("aborts an in-flight request when the learner stops the session", async () => {
+    let signal: AbortSignal | undefined;
+    let sends = 0;
+    const transport = {
+      connect: async () => {},
+      send: async (input: string, options?: { signal?: AbortSignal }) => {
+        if (input === "") return scenario.opening;
+        sends++;
+        signal = options?.signal;
+        return new Promise<string>((_resolve, reject) => {
+          options?.signal?.addEventListener("abort", () => reject(new Error("aborted")), { once: true });
+        });
+      },
+      close: () => {},
+    };
+    const { session } = setup(transport as Transport);
+    await run(session.start());
+    const pending = session.say("Hallo");
+    session.stop();
+    await pending;
+    expect(signal?.aborted).toBe(true);
+    expect(sends).toBe(1);
+    expect(session.state).toBe("ended");
+  });
   it("ends with an error when the retry also fails", async () => {
     const { session, events } = setup(createMockTransport(scenario, { delayMs: 10, failures: 2 }));
     await run(session.start());
