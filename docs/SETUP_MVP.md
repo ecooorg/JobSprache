@@ -11,16 +11,13 @@
 7. Name `CLOUDFLARE_API_TOKEN`, paste the token, **Add secret**.
 8. Open the **Actions** tab, select **KI-JobSprache GR CI**, **Run workflow**.
 
-Expected: all three jobs are green, and `/api/health` on https://jobsprache-mvp.ecooorg.workers.dev shows version `0.7.3` or later with `"ok":true`.
+Expected: structure/privacy/secret gates, app checks, live quality gate and deployment are green. The deployment smoke check verifies the commit and `/api/health`. Current deployed application version: `0.7.4`. Production URL: https://jobsprache-mvp.ecooorg.workers.dev
 
 **Error `Token has no D1 access` (code 7403):** open https://dash.cloudflare.com/profile/api-tokens, choose **Edit** in the token menu, add `Account` / `D1` / `Edit`, check that your account is listed under account resources, and save. The token value stays the same, so the GitHub secret does not change. Then open the failed run in **Actions** and choose **Re-run failed jobs**.
 
-If the deploy job fails for another reason, open its log. A failed check after deployment rolls back to the previous version automatically.
+If the deploy job fails after deployment, the smoke-check failure triggers an automatic rollback. The optional provider diagnostic step currently uses `continue-on-error`; inspect its warnings rather than assuming a provider-check failure would roll back the Worker.
 
-## Later (paid stage)
-Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Secrets**): `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `APP_PASSPHRASE`, `DIAG_KEY`. There are no application-level or per-learner API quotas. Provider billing controls, if used, are global and apply to the entire shared pool. Live mode starts when at least one shared Gemini key and `APP_PASSPHRASE` are configured.
-
-## Live dialogue (`FOR_NAVIGATOR`)
+## Live dialogue
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
 2. Configure any one or more of the ten slots: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. All ten learner profiles and the Owner share every configured key; no slot is reserved for the Owner or assigned to a learner. Any one of the ten slots can be the only configured key.
@@ -29,4 +26,25 @@ Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Se
 
 Learner codes: open `/learners.html`, enter your passphrase, and issue up to ten learner access codes. Codes identify learning profiles only; they do not select or reserve a Gemini key.
 
-The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner.
+The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner. The current production smoke log exercised the nine numbered slots; it did not show the base `GEMINI_API_KEY` slot, so check the configured secrets in GitHub before assuming all ten are active.
+
+## Local development
+
+From `app/`:
+
+```sh
+npm ci
+npm run check
+npm run test:e2e
+```
+
+CI uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24. Live model checks require the shared Gemini secrets and are separate from the deterministic local test suite.
+
+## Current operational limits
+
+- `STREAMING_VOICE_ENABLED=false` in production; the turn-by-turn path remains active.
+- The D1 primary is in Western Europe (WEUR), not Swiss-hosted.
+- The latest live smoke measured a 2,019 ms median across six turns; the project target is <1,000 ms.
+- Learner pilot is not authorised until legal/privacy review, native-speaker review, physical-device testing and Owner sign-off are complete.
+
+See `EXECUTION_STATE.md` and `AUDIT_REPORT.md` for the verified status.
