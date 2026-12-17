@@ -1,6 +1,7 @@
 // Learner access codes identify learning profiles only. Gemini credentials are never assigned
 // to learners: every authenticated learner shares the same global pool and provider quotas.
-export const LEARNER_COUNT = 10; // ten learner profiles, plus the Owner\nexport const GEMINI_KEY_SLOTS = 10; // one shared pool of ten configured secret slots
+export const LEARNER_COUNT = 10; // ten learner profiles, plus the Owner
+export const GEMINI_KEY_SLOTS = 10; // one shared pool of ten configured secret slots
 
 export const keyName = (learner: number) => (learner ? `GEMINI_API_KEY_${learner}` : "GEMINI_API_KEY");
 
