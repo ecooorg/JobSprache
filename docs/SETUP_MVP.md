@@ -11,7 +11,7 @@
 7. Name `CLOUDFLARE_API_TOKEN`, paste the token, **Add secret**.
 8. Open the **Actions** tab, select **KI-JobSprache GR CI**, **Run workflow**.
 
-Expected: structure/privacy/secret gates, app checks, live quality gate and deployment are green. The deployment smoke check verifies the commit and `/api/health`. Current deployed application version: `0.7.5`. Production URL: https://jobsprache-mvp.ecooorg.workers.dev
+Expected: structure/privacy/secret gates, app checks, live quality gate and deployment are green. The deployment smoke check verifies the commit and `/api/health`. Current deployed application version: `0.7.6`. Production URL: https://jobsprache-mvp.ecooorg.workers.dev
 
 **Error `Token has no D1 access` (code 7403):** open https://dash.cloudflare.com/profile/api-tokens, choose **Edit** in the token menu, add `Account` / `D1` / `Edit`, check that your account is listed under account resources, and save. The token value stays the same, so the GitHub secret does not change. Then open the failed run in **Actions** and choose **Re-run failed jobs**.
 
@@ -44,7 +44,7 @@ CI uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24. Live model checks re
 
 - `STREAMING_VOICE_ENABLED=false` in production; the turn-by-turn path remains active.
 - The D1 primary is in Western Europe (WEUR), not Swiss-hosted.
-- The 0.7.5 live smoke measured a 1,654 ms median across six turns (slowest 6,544 ms); the project target is <1,000 ms. This measures total turn time, not browser first-audio latency.
-- Learner pilot is not authorised until legal/privacy review, native-speaker review, physical-device testing and Owner sign-off are complete.
+- The 0.7.6 live smoke completed six turns. Correct median total turn time: 1,578 ms; slowest: 2,635 ms. The previous script reported the upper-middle observation as the median; this is fixed in the 0.7.7 candidate. The target is <1,000 ms. This measures total turn time, not browser first-audio latency.
+- The Owner is solely responsible for legal/privacy, native-speaker, licensing, participant and pilot-readiness decisions before external use; these are Owner prerequisites, not engineering tasks. Technical work continues independently.
 
 See `EXECUTION_STATE.md` and `AUDIT_REPORT.md` for the verified status.
