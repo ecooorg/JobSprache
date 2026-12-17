@@ -10,7 +10,7 @@ export function json(body: unknown, status = 200): Response {
   });
 }
 
-// Live only when both secrets exist and the passphrase is long enough.
+// Live mode requires any one shared Gemini key and the app passphrase; no key slot is privileged.
 export function isLive(env: Env): boolean {
   const hasKey = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => Boolean(env[keyName(slot) as keyof Env])).some(Boolean);
   return hasKey && (env.APP_PASSPHRASE?.length ?? 0) >= MIN_PASSPHRASE;
