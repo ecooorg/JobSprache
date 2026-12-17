@@ -43,7 +43,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
           insertEvent(env.DB as D1Database, {
             level: "info",
             kind: "analysis.model",
-            message: slot + "|" + model,
+            message: `${slot}|${model}`,
             value_ms: ms,
           }, version),
         ),
