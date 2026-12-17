@@ -1,6 +1,6 @@
 // Responses, the live-mode switch and caller identification shared by all routes.
 import { MIN_PASSPHRASE, sameSecret } from "./access";
-import { accessCode, LEARNER_COUNT } from "./learners";
+import { accessCode, GEMINI_KEY_SLOTS, keyName, LEARNER_COUNT } from "./learners";
 import type { Env } from "./worker";
 
 export function json(body: unknown, status = 200): Response {
@@ -12,7 +12,8 @@ export function json(body: unknown, status = 200): Response {
 
 // Live only when both secrets exist and the passphrase is long enough.
 export function isLive(env: Env): boolean {
-  return Boolean(env.GEMINI_API_KEY) && (env.APP_PASSPHRASE?.length ?? 0) >= MIN_PASSPHRASE;
+  const hasKey = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => Boolean(env[keyName(slot) as keyof Env])).some(Boolean);
+  return hasKey && (env.APP_PASSPHRASE?.length ?? 0) >= MIN_PASSPHRASE;
 }
 
 // The secret sent in a header, after the per-address rate limit. An error response when limited.
@@ -37,7 +38,7 @@ export async function learnerOf(request: Request, env: Env, supplied?: string): 
   const passphrase = env.APP_PASSPHRASE as string;
   if (await sameSecret(given, passphrase)) return 0;
   const learner = Number(/^(\d{1,2})-/.exec(given)?.[1]);
-  if (learner >= 1 && learner <= LEARNER_COUNT && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) {
+  if (learner >= 1 && learner <= LEARNER_COUNT && (await sameSecret(given, await accessCode(passphrase, learner)))) {
     return learner;
   }
   return json({ error: "unauthorized" }, 401);
