@@ -2,6 +2,23 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.7.3] - 2026-12-17
+### Change record
+Ten learner access codes are now supported in addition to the Owner. All ten learner profiles and the Owner share every configured Gemini key. No slot is privileged or assigned to a learner; any configured slot can activate live mode. Access codes derive from APP_PASSPHRASE, not from a provider key. There are no application-level per-learner API quotas or spending partitions, including for future paid keys. Learning data remains separated by learner.
+
+### Technical record
+- Added D1-backed atomic global key rotation, key/model success and failure statistics, median and p95 latency, and first-audio latency for streaming turns.
+- Removed per-learner daily API quotas. The CI quality gate now uses the same shared ten-slot key pool and enforces a 5% false-correction ceiling.
+- Added 20 fixed voice benchmark phrases and provider comparison documentation.
+- Added a Gemini Live 3.8 WebSocket prototype behind STREAMING_VOICE_ENABLED=false by default. It uses a server-side key pool, short-lived hashed one-time tickets, session resumption with key-slot affinity, audio streaming and post-session feedback.
+- Added desktop, Android viewport and iPhone viewport Chromium E2E projects.
+- Added Swiss privacy/legal checklist, learner pilot plan and pronunciation assessment validation plan.
+- Production activation of streaming voice is intentionally withheld until a real-key integration test and physical-device acceptance pass. Native-speaker reference recordings and legal sign-off remain external prerequisites.
+- The current D1 primary is WEUR with jurisdiction unset; the service is not Swiss-hosted.
+
+### Verification
+CI and deployment status recorded in docs/EXECUTION_STATE.md after the final workflow.
+
 ## [0.7.2] - 2026-12-17
 ### Change record
 All ten learners and the Owner now use one shared Gemini key pool. Keys are never assigned to learners, and per-learner API quotas and spending partitions have been removed. The same shared-pool rule applies to future paid keys; learning progress remains separate per learner.
