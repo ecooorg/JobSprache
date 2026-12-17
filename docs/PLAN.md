@@ -34,7 +34,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 | False corrections | <= 5% |
 | Unanswered evaluation items | <= 20% |
 
-The 0.7.5 production smoke measured a 1,654 ms median total turn time over six turns (slowest 6,544 ms), about 18% below the previous 2,019 ms median but still above the <1,000 ms target. This is not a first-audio measurement; browser speech-synthesis start is separately instrumented as talk.first_audio. Browser speech-synthesis start is now measured separately as talk.first_audio; collect enough production samples before claiming an improvement.
+The 0.7.5 production smoke measured a 1,654 ms median total turn time over six turns (slowest 6,544 ms), about 18% below the previous 2,019 ms median but still above the <1,000 ms target. This is not a first-audio measurement; browser speech-synthesis start is separately instrumented as talk.first_audio and needs a larger sample.
 
 ## Known risks and constraints
 
