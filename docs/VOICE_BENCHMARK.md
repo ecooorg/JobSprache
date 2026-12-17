@@ -13,7 +13,8 @@ Status: prepared; listening and native-speaker scoring are still pending. This d
 | Google Gemini Live `gemini-3.8-live` | Bidirectional WebSocket, native audio, interruption and transcription | Model Garden: $3 / 1M input audio tokens and $12 / 1M output audio tokens. At 25 tokens/sec, 60 seconds of input plus 60 seconds of output is about $0.0225 before accumulated context, text/transcription and other tokens. | German is supported; no published Churerdeutsch verification found. | Actual Chur dialect quality, context-window cost growth, latency from Switzerland |
 | OpenAI Realtime `gpt-realtime-2.1` | WebRTC or WebSocket speech-to-speech | $32 / 1M input audio tokens and $64 / 1M output audio tokens; token use depends on speech duration and session context. | No published Churerdeutsch verification found. | Chur dialect fidelity, total cost per 10-minute session |
 | OpenAI GPT-Live `gpt-live-1.1` | Managed live voice session | $0.05/min active and $0.02/min standby; backend model/tool charges are separate. | No published Churerdeutsch verification found. | Whether the managed session can meet strict coaching and dialect instructions |
-| Suisse Speech voice agent | Single bidirectional WebSocket; STT + reasoning/agent + TTS | CHF 0.33/min connected session. Separate streaming STT/TTS components are also available. | Supports Swiss German; Graubünden is listed as supported/best-effort, not among the hand-tuned verified dialects. | Actual Chur/Graubünden quality, vendor/data processing terms, technical vocabulary |
+| Suisse Speech voice agent | Single bidirectional WebSocket; STT + agent + TTS | CHF 0.33/min connected session. | The voice-agent dialect selector currently exposes standard, Zürich, Bern, Basel and Lucerne; Graubünden is not selectable in this voice-agent mode. | Actual Chur/Graubünden quality, vendor/data processing terms, technical vocabulary |
+| Suisse Speech streaming STT + TTS | Separate WebSocket STT and streaming TTS components; JobSprache would keep Gemini 3.1/3.5 as the dialogue model | STT from CHF 1.35/hour of audio; realtime TTS CHF 6.85/hour of generated audio (CHF 0.114/min). Add Gemini text-model costs. | TTS catalogue lists graubuenden as supported/best-effort; only Zürich, Bern, Basel and Lucerne are hand-tuned/verified. | End-to-end turn latency, how well the STT/TTS pair handles actual Churerdeutsch, reconnect and orchestration complexity |
 | Current browser speech synthesis | Browser/device TTS after Gemini text reply | No separate speech API charge | Depends on installed device voices; not a dialect reference | Large device-to-device variation; no true full-duplex conversation |
 
 Pricing and capability sources:
@@ -24,6 +25,8 @@ Pricing and capability sources:
 - OpenAI API pricing: https://developers.openai.com/api/docs/pricing
 - Suisse Speech docs: https://suisse-speech.ch/docs/
 - Suisse Speech voice agents: https://suisse-speech.ch/docs/voice-agents/
+- Suisse Speech streaming TTS dialect catalogue: https://suisse-speech.ch/docs/text-to-speech/
+- Suisse Speech streaming STT: https://suisse-speech.ch/docs/speech-to-text/
 - Suisse Speech pricing: https://suisse-speech.ch/
 
 **Important:** the per-minute estimates above are not directly comparable. Gemini and Realtime are token-metered and the session context can be billed repeatedly; GPT-Live and Suisse Speech list connected-session rates. A measured 10-minute session and the actual provider usage ledger are required before deciding.
@@ -43,4 +46,4 @@ Reference recordings must be recorded by a consenting native speaker, not genera
 
 ## Decision
 
-No provider is selected for production yet. The first technical spike should compare Gemini Live 3.8 and Suisse Speech voice agent, while retaining the current Gemini turn-by-turn path as the fallback. OpenAI Realtime remains a benchmark candidate. The final choice depends on the native-speaker listening test, privacy/legal review and measured total session cost.
+No provider is selected for production yet. The first technical spike should compare Gemini Live 3.8 against a composed Suisse Speech STT + Gemini 3.1/3.5 + Suisse Speech streaming TTS pipeline. The latter is more promising for Churerdeutsch because its TTS catalogue includes graubuenden (best-effort), while the Suisse Speech voice-agent endpoint itself does not expose that dialect. Retain the current turn-by-turn path as fallback; OpenAI Realtime remains a benchmark candidate. The final choice depends on native-speaker listening, privacy/legal review and measured end-to-end session cost.
