@@ -11,107 +11,107 @@ permissions:
   contents: read
 
 jobs:
-  governance-and-privacy-gates:
-    name: Docs, Structure & Zero-Biometrics Gate
+  gates:
+    name: Structure, privacy and secret gates
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Verify required governance files exist
+      - name: Required documents exist
         run: |
-          for f in README.md AGENTS.md CHANGELOG.md docs/ROADMAP.md docs/EXECUTION_STATE.md; do
-            if [ ! -f "$f" ]; then
-              echo "ERROR: Missing required file $f"
-              exit 1
-            fi
+          for f in README.md AGENTS.md CHANGELOG.md docs/PLAN.md docs/ROADMAP.md docs/EXECUTION_STATE.md; do
+            [ -f "$f" ] || { echo "ERROR: missing $f"; exit 1; }
           done
-          echo "All core governance documents present."
 
-      - name: Zero-Biometrics & Privacy Static Check (revDSG)
+      - name: Privacy gate (no camera or screen capture in the app)
         run: |
-          if [ -d "backend" ]; then
-            if grep -rnE "cv2\.VideoCapture|mediapipe|face_mesh|raw_video_frame" backend/; then
-              echo "SECURITY VIOLATION: Biometric video processing detected in backend! Must remain 100% client-side."
-              exit 1
-            fi
-          fi
-          echo "Zero-Biometrics backend boundary verified."
-
-  backend-offline-tests:
-    name: Backend Python Tests (Offline)
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Python 3.12
-        uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-
-      - name: Run backend tests if present
-        run: |
-          if [ -f "backend/requirements.txt" ]; then
-            pip install -r backend/requirements.txt pytest
-            pytest -q tests/backend
-          else
-            echo "Backend scaffold not yet initialized (Phase 1 P1-05 pending)."
+          if grep -rnwiE "video|mediapipe|face_mesh|getDisplayMedia" app/src app/public; then
+            echo "PRIVACY VIOLATION: the app must stay audio-only."
+            exit 1
           fi
 
-  frontend-offline-checks:
-    name: Frontend TypeScript & Build Check
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-
-      - name: Run frontend checks if present
+      - name: Secret scan (all tracked files, archive included)
         run: |
-          if [ -f "frontend/package.json" ]; then
-            cd frontend && npm ci && npm run build
-          else
-            echo "Frontend scaffold not yet initialized (Phase 1 P1-08 pending)."
+          if git grep -nIE "sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}" -- .; then
+            echo "SECRET LEAK: key pattern found."
+            exit 1
           fi
 
-  app-mvp-checks:
-    name: MVP app (Worker) typecheck, tests, privacy gate
+  app:
+    name: App lint, types, tests, browser tests
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: app
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Set up Node.js 22
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npx wrangler deploy --dry-run
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: browser-test-traces
+          path: app/test-results
+          retention-days: 7
+          if-no-files-found: ignore
 
-      - name: Install, typecheck and test (offline, no paid API calls)
+  deploy:
+    name: Deploy, verify, roll back on failure
+    needs: [gates, app]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: production
+      cancel-in-progress: false
+    defaults:
+      run:
         working-directory: app
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      APP_URL: https://jobsprache-mvp.ecooorg.workers.dev
+    steps:
+      - name: Check for the deploy token
+        id: token
         run: |
-          npm ci
-          npm run typecheck
-          npm test
-
-      - name: Privacy gate (no camera or video capture in app/)
-        run: |
-          if grep -rnEi "video: *true|video: *\{|mediapipe|face_mesh|getDisplayMedia" app/src app/public; then
-            echo "PRIVACY VIOLATION: camera/video capture found in app/. Must stay audio-only or fully local."
-            exit 1
+          if [ -n "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning title=NOT DEPLOYED::Secret CLOUDFLARE_API_TOKEN is missing, see docs/SETUP_MVP.md"
+            echo "**NOT DEPLOYED:** secret CLOUDFLARE_API_TOKEN is missing." >> "$GITHUB_STEP_SUMMARY"
           fi
-          echo "Audio-only privacy gate passed."
-
-      - name: Secret scan (simple patterns)
-        run: |
-          if grep -rnE "sk-[A-Za-z0-9_-]{20,}|sk-ant-[A-Za-z0-9_-]{20,}" --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=archive . ; then
-            echo "SECRET LEAK: API key pattern found in repository."
-            exit 1
-          fi
-          echo "No key patterns found."
+      - uses: actions/checkout@v4
+        if: steps.token.outputs.present == 'true'
+      - uses: actions/setup-node@v4
+        if: steps.token.outputs.present == 'true'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+        if: steps.token.outputs.present == 'true'
+      - name: Apply database migrations
+        if: steps.token.outputs.present == 'true'
+        run: npx wrangler d1 migrations apply jobsprache-db --remote
+      - name: Deploy
+        id: deploy
+        if: steps.token.outputs.present == 'true'
+        run: npx wrangler deploy --var "GIT_SHA:$GITHUB_SHA"
+      - name: Verify the deployment
+        if: steps.token.outputs.present == 'true'
+        run: node scripts/smoke.mjs "$APP_URL" "$GITHUB_SHA"
+      - name: Roll back
+        if: failure() && steps.deploy.outcome == 'success'
+        run: npx wrangler rollback --yes --message "Smoke check failed for $GITHUB_SHA"
