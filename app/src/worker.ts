@@ -104,7 +104,16 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
     const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
     const rotated = await withGeminiKeyFallback(
       keys,
-      (key) => askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS),
+      (key, slot) =>
+        askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS, (model, attemptMs, outcome) => {
+          const logged = insertEvent(env.DB as D1Database, {
+            level: outcome === "success" ? "info" : "warn",
+            kind: "turn.attempt",
+            message: `${slot}|${model}|${outcome}`,
+            value_ms: attemptMs,
+          }, VERSION).catch(() => false);
+          if (ctx) ctx.waitUntil(logged);
+        }),
       (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: `${slot}|${reason}`, value_ms: null }, VERSION),
     );
     const result = rotated.value;
