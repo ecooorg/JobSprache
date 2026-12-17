@@ -208,7 +208,7 @@ async function analyseConversation() {
   try {
     const response = await fetch("/api/analyze", {
       method: "POST",
-      headers: { ...codeHeader(passphrase), "content-type": "application/json" },
+      headers: { ...codeHeader($("passphrase")), "content-type": "application/json" },
       body: JSON.stringify({ sessionId, scenarioId, history }),
     });
     const result = await response.json();
@@ -277,7 +277,7 @@ async function connect() {
     await audioContext.resume();
     const ticketResponse = await fetch("/api/live-ticket", {
       method: "POST",
-      headers: codeHeader(passphrase),
+      headers: codeHeader($("passphrase")),
     });
     const ticketBody = await ticketResponse.json();
     if (!ticketResponse.ok) throw new Error(ticketBody.error ?? "ticket_failed");
