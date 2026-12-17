@@ -90,6 +90,8 @@ describe("live websocket subprotocols", () => {
     expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, ticket.${ticket}`)).toBeNull();
     expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, resume.%%%`)).toBeNull();
     expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, slot.key_10`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, slot.`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, jobsprache.v1, ticket.${ticket}`)).toBeNull();
     expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, extra.value`)).toBeNull();
   });
 });
