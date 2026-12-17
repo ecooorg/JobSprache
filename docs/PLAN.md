@@ -14,8 +14,8 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 
 | # | Stage | Current state | Remaining acceptance work |
 |---|---|---|---|
-| 0 | Order and automation | 0.7.5 deployed; Node 24, CI gates and rollback workflow verified. Extended provider-secret scan and monitor-handler tests also pass. | Keep release checks reproducible; strengthen automated operational verification. |
-| 1 | Diagnostics | Implemented: health/database checks, client error and latency log, report page, daily monitor, D1-backed global key rotation and per-key/model statistics. First browser speech-start timing is now instrumented. | Use production measurements to optimise first-audio and total-turn latency; add automated monitor/alert-path tests. |
+| 0 | Order and automation | 0.7.5 deployed; 0.7.6 per-model latency telemetry is in progress. Node 24, CI gates and rollback workflow verified. Extended provider-secret scan and monitor-handler tests also pass. | Complete 0.7.6 verification/deploy; keep release checks reproducible. |
+| 1 | Diagnostics | Implemented: health/database checks, client error and latency log, report page, daily monitor, D1-backed global key rotation, per-key/model statistics and browser first-audio timing. 0.7.6 adds per-attempt latency/outcome aggregation. | Use production measurements to optimise first-audio and total-turn latency; add automated monitor/alert-path tests. |
 | 2 | Language base | 538 sourced records, 10 scenarios, lessons and native-speaker review page. Data validation is automated. | Technical data-integrity and regression coverage are engineering work. Native-speaker approval of linguistic content is Owner-owned pre-use work. |
 | 3 | Voice selection | Provider benchmark harness and 20 fixed phrases prepared. | Improve repeatable technical latency/availability measurements. Native-speaker recordings/listening and provider choice or paid-provider approval are Owner-owned. |
 | 4 | Voice dialogue | Turn-by-turn Gemini path deployed; Gemini Live WebSocket proxy, one-time tickets and session-resumption code implemented behind a disabled flag. | Continue deterministic automated tests for reconnect, interruption, expiry, fallback and error handling. Real-key/paid-provider and physical-device acceptance are Owner-coordinated; keep the flag off. |
@@ -55,8 +55,8 @@ The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 prim
 
 ## Technical backlog — execute without waiting on Owner-owned prerequisites
 
-1. Keep the 0.7.5 production release green; current main has passed app tests and extended security checks.
-2. Use the new talk.first_audio metric and existing model/turn timings to profile latency; optimise the request and speech-start path without weakening quality thresholds or silently increasing paid parallel calls.
+1. Complete CI, live quality and deployment verification for 0.7.6 per-model attempt telemetry.
+2. Use talk.first_audio, talk.reply, turn.model and new turn.attempt metrics to profile each model/key path; optimise latency without weakening quality thresholds or silently increasing paid parallel calls.
 3. Complete and extend tests for D1 atomic analysis claims, concurrent review deduplication and UTF-8 body limits.
 4. Harden Gemini Live protocol handling with deterministic mocked tests for reconnect, interruption, ticket expiry, session resumption and fallback; keep production flag off until Owner-coordinated acceptance.
 5. Improve quality-evaluation coverage for speech-recognition noise, technical safety language and valid regional variants without weakening thresholds.
