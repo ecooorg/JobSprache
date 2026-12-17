@@ -62,7 +62,8 @@ describe("/api/turn", () => {
 
   it("is closed without secrets, with a short passphrase or a wrong one", async () => {
     expect((await post(env({ GEMINI_API_KEY: undefined }), turn)).status).toBe(503);
-    expect((await post(env({ APP_PASSPHRASE: "short" }), turn)).status).toBe(503);
+    expect((await post(env({ APP_PASSPHRASE: "123456789" }), turn)).status).toBe(503);
+    expect((await post(env({ APP_PASSPHRASE: "1234567890" }), turn, "wrong")).status).toBe(401);
     expect((await post(env(), turn, "wrong passphrase")).status).toBe(401);
     const limited = env({ AUTH_LIMIT: { limit: async () => ({ success: false }) } });
     expect((await post(limited, turn)).status).toBe(429);
@@ -79,10 +80,10 @@ describe("/api/turn", () => {
   it("spends only the caller's own key", async () => {
     const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer("Gut?"));
     const e = env({ GEMINI_API_KEY_3: "key-of-three" });
-    const code = await accessCode(live.APP_PASSPHRASE, 3);
+    const code = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 3);
     expect((await post(e, turn, code)).status).toBe(200);
     expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
-    expect((await post(e, turn, await accessCode(live.APP_PASSPHRASE, 4))).status).toBe(503);
+    expect((await post(e, turn, await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 4))).status).toBe(503);
     expect((await post(e, turn, code.replace("3-", "4-"))).status).toBe(401);
     expect(upstream).toHaveBeenCalledTimes(1);
     upstream.mockRestore();

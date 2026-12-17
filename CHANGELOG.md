@@ -2,6 +2,13 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.2.2] - 2026-12-17
+### Change record
+`APP_PASSPHRASE` may now be 10 characters or longer (Owner request). Learner codes changed once: reissue them from `/learners.html`.
+### Technical record
+- Access codes are keyed with the passphrase and the Owner's `GEMINI_API_KEY`, so a code cannot be used to guess the passphrase offline; replacing either secret replaces all codes.
+- CI run 50058908630 failed on an incomplete commit (3282bc3); nothing was deployed from it.
+
 ## [0.2.1] - 2026-12-17
 ### Change record
 Up to ten learners: each uses their own Gemini key through a personal access code (the Owner sees the codes on `/learners.html`). Every deployment now checks all keys and runs a typed and a spoken turn in production.
