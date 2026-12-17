@@ -10,7 +10,7 @@ Feedback analysis is stricter about distinguishing genuine German errors from st
 - Tightened the primary analysis and second-examiner prompts with explicit examples from the live quality regression.
 - Added a unit regression test that protects the no-style-rewrite rule.
 - Preserved the live quality thresholds: at least 80% seeded-error detection, no more than 5% false alarms, and no more than 20% unanswered.
-- Verification: GitHub Actions run 50127149938 PASS on production commit e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa; live quality 100% detection / 0% false alarms / 0% unanswered, 62 unit tests and 27 Chromium E2E tests PASS, dependency audit 0 vulnerabilities, deployment smoke PASS. A subsequent CI maintenance change moved the workflow to Node 24 to satisfy ts-fsrs@6.0.1's declared engine; see docs/EXECUTION_STATE.md for the follow-up CI status.
+- Verification: GitHub Actions run 50127149938 PASS on application source commit e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa; live quality 100% detection / 0% false alarms / 0% unanswered, 62 unit tests and 27 Chromium E2E tests PASS, dependency audit 0 vulnerabilities, deployment smoke PASS. A subsequent CI maintenance change moved the workflow to Node 24 to satisfy ts-fsrs@6.0.1's declared engine; see docs/EXECUTION_STATE.md for the follow-up CI status.
 
 ## [0.7.3] - 2026-12-17
 ### Change record
