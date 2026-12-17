@@ -13,4 +13,5 @@
 - None (`0` blockers).
 
 ## Next Concrete Action
-1. Implement `P1-03` & `P1-04`: Add production `docker-compose.yml`, `livekit/livekit.yaml`, `caddy/Caddyfile`, and `database/init.sql` (`pgvector` schema) and verify via CI.
+0. Owner reviews `docs/PLAN_MVP.md` (3 open questions in section 5); then start step 1 of the plan (app skeleton + first deploy).
+1. (Superseded by the MVP plan, pending approval) Implement `P1-03` & `P1-04`: Add production `docker-compose.yml`, `livekit/livekit.yaml`, `caddy/Caddyfile`, and `database/init.sql` (`pgvector` schema) and verify via CI.
