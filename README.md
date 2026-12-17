@@ -20,7 +20,7 @@ A private learning app for technical German and Churerdeutsch in technical workp
 - Swiss privacy/legal review and an explicit pilot sign-off.
 - Validated pronunciation assessment. No pronunciation score is currently shown to learners.
 
-See [the development plan](docs/PLAN.md), [the roadmap](docs/ROADMAP.md), [the execution state](docs/EXECUTION_STATE.md) and [the streaming design](docs/STREAMING_DESIGN.md).
+See [the development plan](docs/PLAN.md), [the roadmap](docs/ROADMAP.md), [the execution state](docs/EXECUTION_STATE.md), [the full project audit](docs/AUDIT_REPORT.md) and [the streaming design](docs/STREAMING_DESIGN.md).
 
 ## Development
 In app/: npm ci, npm run check, npm run test:e2e. A push to main deploys after all checks pass. One-time setup: [docs/SETUP_MVP.md](docs/SETUP_MVP.md).
