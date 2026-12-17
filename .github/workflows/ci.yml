@@ -141,8 +141,8 @@ jobs:
               echo "::warning title=LIVE MODE OFF::GitHub secret $name is missing, see docs/SETUP_MVP.md"
             fi
           done
-          if [ -n "$APP_PASSPHRASE" ] && [ "${#APP_PASSPHRASE}" -lt 12 ]; then
-            echo "::warning title=LIVE MODE OFF::APP_PASSPHRASE needs at least 12 characters"
+          if [ -n "$APP_PASSPHRASE" ] && [ "${#APP_PASSPHRASE}" -lt 10 ]; then
+            echo "::warning title=LIVE MODE OFF::APP_PASSPHRASE needs at least 10 characters"
           fi
       - name: Verify the deployment
         if: steps.token.outputs.present == 'true'

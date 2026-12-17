@@ -24,7 +24,7 @@ Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Se
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
 2. `GEMINI_API_KEY` (yours) and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9` (one per learner, already added).
-3. `APP_PASSPHRASE`: your own password, at least 12 characters. You type it on the Practice page.
+3. `APP_PASSPHRASE`: your own password, at least 10 characters. You type it on the Practice page.
 4. Actions → KI-JobSprache GR CI → Run workflow.
 
 Learner codes: open `/learners.html`, enter your passphrase, give each person the code for their key.
