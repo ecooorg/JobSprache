@@ -1,5 +1,5 @@
 // Passphrase check and daily caps for everything that spends API quota.
-export const MIN_PASSPHRASE = 12;
+export const MIN_PASSPHRASE = 10;
 export const DAILY_TURN_CAP = 300;
 
 export async function sameSecret(a: string, b: string): Promise<boolean> {
