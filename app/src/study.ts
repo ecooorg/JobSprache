@@ -59,25 +59,23 @@ export async function review(
     .prepare("SELECT card, due FROM cards WHERE learner = ?1 AND item = ?2")
     .bind(learner, input.item)
     .first<{ card: string; due: string }>();
-  const seen = await db.prepare("SELECT 1 AS x FROM reviews WHERE id = ?1").bind(input.id).first();
-  if (seen) return { due: old?.due ?? now.toISOString() };
   const card = old ? (JSON.parse(old.card) as Card) : createEmptyCard(now);
   const next = scheduler.next(card, now, input.rating as Grade).card;
   const due = next.due.toISOString();
-  await db.batch([
-    db
-      .prepare("INSERT OR IGNORE INTO reviews (id, learner, item, rating, ts) VALUES (?1, ?2, ?3, ?4, ?5)")
+  const results = await db.batch([
+    db.prepare("INSERT OR IGNORE INTO reviews (id, learner, item, rating, ts) VALUES (?1, ?2, ?3, ?4, ?5)")
       .bind(input.id, learner, input.item, input.rating, now.toISOString()),
-    db
-      .prepare(
-        `INSERT INTO cards (learner, item, card, due, added_day) VALUES (?1, ?2, ?3, ?4, ?5)
-         ON CONFLICT (learner, item) DO UPDATE SET card = ?3, due = ?4`,
-      )
+    // Only the request that inserted the unique review may mutate the FSRS card.
+    db.prepare(`INSERT INTO cards (learner, item, card, due, added_day)
+      SELECT ?1, ?2, ?3, ?4, ?5 WHERE changes() = 1
+      ON CONFLICT (learner, item) DO UPDATE SET card = excluded.card, due = excluded.due`)
       .bind(learner, input.item, JSON.stringify(next), due, day(now)),
   ]);
-  return { due };
+  if (results[0]?.meta.changes === 1) return { due };
+  const current = await db.prepare("SELECT due FROM cards WHERE learner = ?1 AND item = ?2")
+    .bind(learner, input.item).first<{ due: string }>();
+  return { due: current?.due ?? now.toISOString() };
 }
-
 export async function progress(db: D1Database, learner: number, now = new Date()) {
   const cards = await cardsOf(db, learner);
   const all = [...items, ...(await mistakeItems(db, learner))];
@@ -102,7 +100,7 @@ export async function progress(db: D1Database, learner: number, now = new Date()
 }
 
 export async function forget(db: D1Database, learner: number): Promise<void> {
-  await db.batch(["cards", "reviews", "sessions", "mistakes"].map((t) => db.prepare(`DELETE FROM ${t} WHERE learner = ?1`).bind(learner)));
+  await db.batch(["analysis_claims", "cards", "reviews", "sessions", "mistakes"].map((t) => db.prepare(`DELETE FROM ${t} WHERE learner = ?1`).bind(learner)));
 }
 
 export const MISTAKE_TOPIC = "my-mistakes";
@@ -123,48 +121,58 @@ async function itemId(said: string, better: string): Promise<string> {
 }
 
 export async function storedSession(db: D1Database, learner: number, id: string): Promise<Analysis | null> {
-  const row = await db
-    .prepare("SELECT result FROM sessions WHERE learner = ?1 AND id = ?2")
-    .bind(learner, id)
-    .first<{ result: string }>();
+  const row = await db.prepare("SELECT result FROM sessions WHERE learner = ?1 AND id = ?2")
+    .bind(learner, id).first<{ result: string }>();
   return row ? (JSON.parse(row.result) as Analysis) : null;
 }
 
-// Stores the result and makes every mistake due at once; a repeated mistake is due again.
-export async function saveSession(
-  db: D1Database,
-  learner: number,
-  id: string,
-  scenario: string,
-  result: Analysis,
-  now = new Date(),
-): Promise<void> {
+const ANALYSIS_CLAIM_MS = 5 * 60_000;
+
+// Reserve a conversation id in D1 before calling Gemini; this works across Worker isolates.
+export async function claimSession(db: D1Database, learner: number, id: string, now = new Date()): Promise<string | null> {
+  const token = crypto.randomUUID();
   const ts = now.toISOString();
+  const expires = new Date(now.getTime() + ANALYSIS_CLAIM_MS).toISOString();
+  await db.prepare(`INSERT INTO analysis_claims (learner, id, token, expires_at) VALUES (?1, ?2, ?3, ?4)
+    ON CONFLICT (learner, id) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at
+    WHERE analysis_claims.expires_at <= ?5`).bind(learner, id, token, expires, ts).run();
+  const row = await db.prepare("SELECT token FROM analysis_claims WHERE learner = ?1 AND id = ?2")
+    .bind(learner, id).first<{ token: string }>();
+  return row?.token === token ? token : null;
+}
+
+export async function releaseSessionClaim(db: D1Database, learner: number, id: string, token: string): Promise<void> {
+  await db.prepare("DELETE FROM analysis_claims WHERE learner = ?1 AND id = ?2 AND token = ?3").bind(learner, id, token).run();
+}
+
+// Persist the result and derived learning records only while this request owns the claim.
+export async function saveSession(
+  db: D1Database, learner: number, id: string, scenario: string, result: Analysis, token: string, now = new Date(),
+): Promise<boolean> {
+  const ts = now.toISOString();
+  const ownsClaim = "EXISTS (SELECT 1 FROM analysis_claims WHERE learner = ?1 AND id = ?2 AND token = ?3)";
   const statements = [
-    db
-      .prepare("INSERT OR IGNORE INTO sessions (learner, id, scenario, ts, used, result) VALUES (?1, ?2, ?3, ?4, ?5, ?6)")
-      .bind(learner, id, scenario, ts, result.used.length, JSON.stringify(result)),
+    db.prepare(`INSERT OR IGNORE INTO sessions (learner, id, scenario, ts, used, result)
+      SELECT ?1, ?2, ?4, ?5, ?6, ?7 WHERE ${ownsClaim}`)
+      .bind(learner, id, token, scenario, ts, result.used.length, JSON.stringify(result)),
   ];
   for (const m of result.mistakes) {
     const item = await itemId(m.said, m.better);
     statements.push(
-      db
-        .prepare(
-          `INSERT INTO mistakes (learner, item, said, better, why, count) VALUES (?1, ?2, ?3, ?4, ?5, 1)
-           ON CONFLICT (learner, item) DO UPDATE SET count = count + 1, why = ?5`,
-        )
-        .bind(learner, item, m.said, m.better, m.why),
-      db
-        .prepare(
-          `INSERT INTO cards (learner, item, card, due, added_day) VALUES (?1, ?2, ?3, ?4, '')
-           ON CONFLICT (learner, item) DO UPDATE SET due = ?4`,
-        )
-        .bind(learner, item, JSON.stringify(createEmptyCard(now)), ts),
+      db.prepare(`INSERT INTO mistakes (learner, item, said, better, why, count)
+        SELECT ?1, ?4, ?5, ?6, ?7, 1 WHERE ${ownsClaim}
+        ON CONFLICT (learner, item) DO UPDATE SET count = count + 1, why = excluded.why`)
+        .bind(learner, id, token, item, m.said, m.better, m.why),
+      db.prepare(`INSERT INTO cards (learner, item, card, due, added_day)
+        SELECT ?1, ?4, ?5, ?6, '' WHERE ${ownsClaim}
+        ON CONFLICT (learner, item) DO UPDATE SET due = excluded.due`)
+        .bind(learner, id, token, item, JSON.stringify(createEmptyCard(now)), ts),
     );
   }
-  await db.batch(statements);
+  statements.push(db.prepare("DELETE FROM analysis_claims WHERE learner = ?1 AND id = ?2 AND token = ?3").bind(learner, id, token));
+  const results = await db.batch(statements);
+  return results[0]?.meta.changes === 1;
 }
-
 // A scenario never practised comes first, then the one with the weakest and oldest last result.
 export async function nextScenario(db: D1Database, learner: number): Promise<string> {
   const { results } = await db
