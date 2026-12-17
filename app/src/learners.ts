@@ -3,7 +3,7 @@
 export const LEARNER_COUNT = 10; // ten learner profiles, plus the Owner
 export const GEMINI_KEY_SLOTS = 10; // one shared pool of ten configured secret slots
 
-export const keyName = (learner: number) => (learner ? `GEMINI_API_KEY_${learner}` : "GEMINI_API_KEY");
+export const keyName = (slot: number) => (slot ? `GEMINI_API_KEY_${slot}` : "GEMINI_API_KEY");
 
 export async function accessCode(passphrase: string, ownerKey: string, learner: number): Promise<string> {
   const encoder = new TextEncoder();
