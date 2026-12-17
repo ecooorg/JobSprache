@@ -3,7 +3,7 @@ import pkg from "../package.json";
 import { sameSecret } from "./access";
 import { analyzeRoute } from "./analysis-route";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
-import { liveRoute } from "./live-route";
+import { liveRoute, liveTicketRoute } from "./live-route";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
@@ -53,7 +53,7 @@ async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT 1 FROM key_rotation LIMIT 1").all();
+      await env.DB.prepare("SELECT 1 FROM live_tickets LIMIT 1").all();
       database = "ok";
     } catch {
       database = "error";
@@ -126,6 +126,7 @@ export default {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
+      if (url.pathname === "/api/live-ticket") return await liveTicketRoute(request, env, url);
       if (url.pathname === "/api/live") return await liveRoute(request, env, url, VERSION);
       if (url.pathname === "/api/health") {
         const report = await health(env);
