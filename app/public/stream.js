@@ -9,6 +9,7 @@ let source = null;
 let mutedGain = null;
 let sessionId = null;
 let scenarioId = null;
+let scenarioOpening = "";
 let passphrase = "";
 let history = [];
 let currentInput = "";
@@ -70,11 +71,11 @@ function pcm16(samples) {
 
 function flushTranscript() {
   if (currentInput.trim()) {
-    history.push({ role: "user", text: currentInput.trim() });
+    history.push({ role: "user", text: currentInput.trim().slice(0, 1000) });
     addLine("You: " + currentInput.trim());
   }
   if (currentOutput.trim()) {
-    history.push({ role: "model", text: currentOutput.trim() });
+    history.push({ role: "model", text: currentOutput.trim().slice(0, 1000) });
     addLine("Coach: " + currentOutput.trim());
   }
   currentInput = "";
@@ -203,7 +204,7 @@ async function analyseConversation() {
     const response = await fetch("/api/analyze", {
       method: "POST",
       headers: { ...codeHeader(passphrase), "content-type": "application/json" },
-      body: JSON.stringify({ sessionId, scenarioId, history: [{ role: "model", text: "Start the practice." }, ...history] }),
+      body: JSON.stringify({ sessionId, scenarioId, history }),
     });
     const result = await response.json();
     if (!response.ok) throw new Error(result.error ?? "analysis_failed");
@@ -243,7 +244,7 @@ async function connect() {
   $("feedback").hidden = true;
   $("mistakes").replaceChildren();
   $("terms").textContent = "";
-  history = [];
+  history = scenarioOpening ? [{ role: "model", text: scenarioOpening }] : [];
   currentInput = "";
   currentOutput = "";
   sessionId = crypto.randomUUID();
@@ -290,7 +291,10 @@ async function init() {
       $("scenario").append(new Option(scenario.module + ". " + scenario.title, scenario.id));
     }
     $("start").disabled = false;
-    $("start").addEventListener("click", connect);
+    $("start").addEventListener("click", () => {
+      scenarioOpening = scenarios.find((scenario) => scenario.id === $("scenario").value)?.opening ?? "";
+      connect();
+    });
     $("stop").addEventListener("click", stopSession);
     $("mic").addEventListener("click", () => stream ? stopMicrophone() : startMicrophone());
   } catch {
