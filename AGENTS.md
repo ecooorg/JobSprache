@@ -54,9 +54,10 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 1. **Audio first:** never block audio playback on text, database or analysis work. Targets (not measurements): median time to first reply audio below 1000 ms, later below 550 ms.
 2. **Voice data and shared provider pool:** in live mode one spoken sentence is sent to Google Gemini for that turn; the app stores no audio and no full transcript. Feedback and learning progress remain separated by learner and can be deleted by that learner. All ten learners and the Owner share one global pool containing every configured `GEMINI_API_KEY` and `GEMINI_API_KEY_1`…`_9`; no key is assigned to a learner, and there are no per-learner API quotas, budgets, spending partitions or key-isolation rules. On provider errors or quota exhaustion, the next key in the global pool is tried. This shared-pool policy also applies to future paid keys. The global rotation cursor is stored atomically in D1. Provider billing, terms and legal obligations still apply; verify the relevant paid-service requirements before other people use the app. What counts for the terms is where a learner is, not their citizenship.
 3. **No camera data:** the app is audio-only. Any future face tracking must run entirely in the browser and needs an explicit Owner decision.
-4. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred and must be revisited, with a legal review, before any pilot with other people.
+4. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred. The Owner owns all legal, privacy, contractual, data-residency, linguistic/native-speaker, participant-consent, rights-clearance and pilot-authorization decisions. The Owner will resolve them before use by other people; they are not blockers for ongoing technical development.
 5. **Dialect fidelity:** the technical dialect means technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar. Never invent dialect words. Glossary label D is never taught; label C only when marked as a hypothesis. Technical and industrial topics make up 80% of the content.
 6. **Claims match reality:** README and status documents describe only what exists and was verified.
+7. **Owner responsibility boundary:** all non-technical readiness matters (including native-speaker validation, legal/privacy review, processor contracts, participant notices/consent, data-location acceptability, copyright/licensing decisions and permission to start a learner pilot) are owned and resolved by the Owner before external use. The assistant must record this boundary, must not present those items as pending engineering work, and must continue all independent technical work without waiting for them. Ask the Owner only when a technical implementation genuinely requires a new product, billing or destructive-data decision.
 
 ---
 
@@ -115,7 +116,8 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 5. **Failure Recovery:**
    - If a test or CI workflow fails, inspect the complete error log, diagnose the root cause, apply the smallest safe fix, and re-verify on the new commit SHA. Never delete, weaken or skip a check to force a green badge.
 6. **Genuine Blockers Only:**
-   - Stop and ask the Owner only when facing missing credentials/secrets, billing authorization, destructive data operations, or an ambiguous product decision that cannot be resolved from the specification. State what is blocked, what was already completed, and the minimum action needed from the Owner.
+   - Stop and ask the Owner only when facing missing credentials/secrets, billing authorization, destructive data operations, or an ambiguous product decision that cannot be resolved from the specification.
+   - Do not pause technical delivery for Owner-owned legal, linguistic, privacy, consent, licensing or pilot-readiness work; those are prerequisites the Owner will complete before external use. State what is blocked, what was already completed, and the minimum action needed from the Owner.
 
 ---
 
