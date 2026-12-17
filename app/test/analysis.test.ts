@@ -87,6 +87,34 @@ describe("mistakes and the next scenario", () => {
 });
 
 describe("/api/analyze", () => {
+  it("prevents concurrent duplicate analysis calls for the same session", async () => {
+    const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async (_url, init) => {
+      const checking = String(init?.body).includes("PROPOSALS:");
+      const value = checking ? { keep: [1] } : reply;
+      await Promise.resolve();
+      return Response.json({ candidates: [{ content: { parts: [{ text: JSON.stringify(value) }] } }] });
+    });
+    const { db } = testDb();
+    const env: Env = {
+      ASSETS: { fetch: async () => new Response() },
+      DB: db,
+      GEMINI_API_KEY: "k",
+      APP_PASSPHRASE: "1234567890",
+      MODEL_CASCADE_STRONG: "m",
+    };
+    const body = { sessionId: "session-race-001", scenarioId: scenario.id, history };
+    const post = () => worker.fetch(new Request("https://x.test/api/analyze", {
+      method: "POST",
+      headers: { "x-passphrase": "1234567890" },
+      body: JSON.stringify(body),
+    }), env);
+    const responses = await Promise.all([post(), post()]);
+    expect(responses.map((response) => response.status).sort()).toEqual([200, 409]);
+    expect(upstream).toHaveBeenCalledTimes(2);
+    expect((await post()).status).toBe(200);
+    expect(upstream).toHaveBeenCalledTimes(2);
+    upstream.mockRestore();
+  });
   it("calls the model once per conversation and stores no transcript", async () => {
     const upstream = vi
       .spyOn(globalThis, "fetch")
