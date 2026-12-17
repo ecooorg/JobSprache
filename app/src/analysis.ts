@@ -130,7 +130,7 @@ export async function analyse(
   history: Turn[],
   send?: typeof fetch,
   hedgeMs = 0,
-  onModel?: (model: string, ms: number) => void | Promise<unknown>,
+  onModel?: (model: string, ms: number) => unknown,
 ): Promise<Analysis> {
   const parse = (data: unknown) => parseAnalysis(data, scenario, history);
   const draftStarted = Date.now();
