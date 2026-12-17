@@ -44,7 +44,7 @@ CI uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24. Live model checks re
 
 - `STREAMING_VOICE_ENABLED=false` in production; the turn-by-turn path remains active.
 - The D1 primary is in Western Europe (WEUR), not Swiss-hosted.
-- The latest live smoke measured a 2,019 ms median across six turns; the project target is <1,000 ms.
+- The 0.7.5 live smoke measured a 1,654 ms median across six turns (slowest 6,544 ms); the project target is <1,000 ms. This measures total turn time, not browser first-audio latency.
 - Learner pilot is not authorised until legal/privacy review, native-speaker review, physical-device testing and Owner sign-off are complete.
 
 See `EXECUTION_STATE.md` and `AUDIT_REPORT.md` for the verified status.
