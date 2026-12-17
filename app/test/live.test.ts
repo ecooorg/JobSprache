@@ -84,6 +84,13 @@ describe("streaming voice feature flag", () => {
       APP_PASSPHRASE: "zäme schaffe 2026",
     });
     expect(off.status).toBe(404);
+    const ticketOff = await worker.fetch(new Request("https://x.test/api/live-ticket", { method: "POST" }), {
+      ASSETS: { fetch: async () => new Response() },
+      DB: testDb().db,
+      GEMINI_API_KEY: "test-key",
+      APP_PASSPHRASE: "zäme schaffe 2026",
+    });
+    expect(ticketOff.status).toBe(404);
     const on = await worker.fetch(new Request("https://x.test/api/live"), {
       ASSETS: { fetch: async () => new Response() },
       DB: testDb().db,
@@ -92,6 +99,31 @@ describe("streaming voice feature flag", () => {
       STREAMING_VOICE_ENABLED: "true",
     });
     expect(on.status).toBe(426);
+  });
+});
+
+describe("/api/live-ticket", () => {
+  it("issues a short-lived ticket and stores only its hash", async () => {
+    const db = testDb().db;
+    const response = await worker.fetch(new Request("https://x.test/api/live-ticket", {
+      method: "POST",
+      headers: {
+        origin: "https://x.test",
+        "x-passphrase": encodeURIComponent(live.APP_PASSPHRASE),
+      },
+    }), {
+      ASSETS: { fetch: async () => new Response() },
+      DB: db,
+      GEMINI_API_KEY: live.GEMINI_API_KEY,
+      APP_PASSPHRASE: live.APP_PASSPHRASE,
+      STREAMING_VOICE_ENABLED: "true",
+    });
+    expect(response.status).toBe(200);
+    const { ticket, expiresIn } = await response.json() as { ticket: string; expiresIn: number };
+    expect(ticket).toMatch(/^[0-9a-f]{64}$/);
+    expect(expiresIn).toBe(60);
+    const stored = await db.prepare("SELECT token_hash FROM live_tickets").first<{ token_hash: string }>();
+    expect(stored?.token_hash).not.toBe(ticket);
   });
 });
 
