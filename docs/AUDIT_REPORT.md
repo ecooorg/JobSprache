@@ -6,7 +6,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ## Executive summary
 
-**Version 0.7.5 is deployed and its verified release pipeline passed.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The previous false-correction regression remains fixed: the latest live quality run on 100 sentences (50 seeded errors, 50 clean) reported 100% detection, 0% false alarms and 0% unanswered.
+**Version 0.7.5 is deployed and its verified release pipeline passed. Version 0.7.6 is in progress, adding per-model attempt timing and outcome telemetry; its CI verification is pending.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The previous false-correction regression remains fixed: the latest live quality run on 100 sentences (50 seeded errors, 50 clean) reported 100% detection, 0% false alarms and 0% unanswered.
 
 ### Verified release
 
@@ -100,7 +100,7 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 ## Prioritised technical work remaining
 
-1. Use talk.first_audio, talk.reply and turn.model measurements to reduce median total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
+1. Complete 0.7.6 CI/quality/deployment verification, then use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce median total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
 2. Continue deterministic Gemini Live reconnect/session-resumption, interruption and fallback tests; keep production streaming disabled pending Owner-coordinated acceptance.
 3. Observe the production monitor's issue create/comment/recovery path in a controlled failure/recovery event.
 4. Continue health/migration and secret-scanning hardening; consider branch protection when repository permissions allow.
