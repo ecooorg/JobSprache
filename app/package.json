@@ -1,6 +1,6 @@
 {
   "name": "jobsprache-mvp",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,7 @@
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
     "lint": "biome lint src test e2e public scripts",
+    "eval": "vitest run --config vitest.eval.config.ts",
     "gemini:check": "node --experimental-strip-types scripts/check-gemini.ts",
     "test:e2e": "playwright test",
     "check": "npm run lint && npm run typecheck && npm run data:check && npm test",
