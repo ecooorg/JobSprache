@@ -15,7 +15,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 ## Verified production snapshot (17 December 2026)
 
-- Version 0.7.4 deployed from commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`; GitHub Actions run `50127149938` passed all jobs, including deploy and smoke verification.
+- Application version 0.7.4 was first released from source commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`; GitHub Actions run `50127149938` passed all jobs, including deploy and smoke verification. Later documentation-only deploys may advance the runtime SHA without changing the app version.
 - Automated tests: 62 unit tests and 27 Chromium E2E tests passed; dependency audit reported 0 vulnerabilities.
 - Live quality evaluation: 100% seeded-error detection, 0% false alarms, 0% unanswered.
 - Production smoke exercised nine numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`); the base slot was not shown in the log. Do not infer that all ten slots are configured.
