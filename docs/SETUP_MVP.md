@@ -44,7 +44,7 @@ CI uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24. Live model checks re
 
 - `STREAMING_VOICE_ENABLED=false` in production; the turn-by-turn path remains active.
 - The D1 primary is in Western Europe (WEUR), not Swiss-hosted.
-- The 0.7.6 live smoke completed six turns. Correct median total turn time: 1,578 ms; slowest: 2,635 ms. The previous script reported the upper-middle observation as the median; this is fixed in the 0.7.7 candidate. The target is <1,000 ms. This measures total turn time, not browser first-audio latency.
+- The 0.7.6 live smoke completed six turns. Correct median total turn time: 1,578 ms; slowest: 2,635 ms. The previous script reported the upper-middle observation as the median; this is fixed in the 0.7.7 candidate. The <1,000 ms target applies to first-audio latency, not total-turn round-trip time. The current six-turn total-time sample does not determine whether the first-audio target is met.
 - The Owner is solely responsible for legal/privacy, native-speaker, licensing, participant and pilot-readiness decisions before external use; these are Owner prerequisites, not engineering tasks. Technical work continues independently.
 
 See `EXECUTION_STATE.md` and `AUDIT_REPORT.md` for the verified status.
