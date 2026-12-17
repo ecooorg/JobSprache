@@ -24,8 +24,8 @@ for (const model of models) {
   }
 }
 
-for (let learner = 0; learner < GEMINI_KEY_SLOTS; learner++) {
-  const name = keyName(learner);
+for (let slot = 0; slot < GEMINI_KEY_SLOTS; slot++) {
+  const name = keyName(slot);
   const key = process.env[name];
   if (!key) continue;
   try {
