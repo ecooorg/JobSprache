@@ -135,7 +135,7 @@ export async function analyse(
   const parse = (data: unknown) => parseAnalysis(data, scenario, history);
   const draftStarted = Date.now();
   const draftResult = await askModels(key, models, analysisBody(history), parse, send, hedgeMs);
-  await onModel?.(draftResult.model, Date.now() - draftStarted);
+  try { await onModel?.(draftResult.model, Date.now() - draftStarted); } catch { /* Diagnostics must not trigger duplicate model calls. */ }
   const draft = draftResult.value;
   if (!draft.mistakes.length) return draft;
   const keep = (data: unknown) => {
@@ -144,7 +144,7 @@ export async function analyse(
   };
   const checkStarted = Date.now();
   const checkResult = await askModels(key, models, checkBody(history, draft.mistakes), keep, send, hedgeMs);
-  await onModel?.(checkResult.model, Date.now() - checkStarted);
+  try { await onModel?.(checkResult.model, Date.now() - checkStarted); } catch { /* Diagnostics must not trigger duplicate model calls. */ }
   const approved = checkResult.value;
   return { ...draft, mistakes: draft.mistakes.filter((_, i) => approved.has(i + 1)) };
 }
