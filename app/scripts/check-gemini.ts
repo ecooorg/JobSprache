@@ -3,6 +3,7 @@
 import { askGemini, cascade } from "../src/gemini.ts";
 import { keyName, GEMINI_KEY_SLOTS } from "../src/learners.ts";
 import { encodeWav } from "../public/wav.js";
+import { median } from "../src/stats.ts";
 
 const models = cascade(process.env.MODELS);
 const request = { system: "Reply with one short German word.", history: [], input: { text: "Hallo" } };
@@ -67,9 +68,9 @@ if (APP_URL && APP_PASSPHRASE) {
   if (spoken !== null) times.push(spoken);
   times.sort((a, b) => a - b);
   if (times.length) {
-    const median = times[Math.floor(times.length / 2)];
-    console.log(`::notice title=Turn latency::median ${median} ms, slowest ${times[times.length - 1]} ms, ${times.length} turns`);
-    if (median > 5000) problem(`median turn latency ${median} ms`);
+    const medianMs = median(times);
+    console.log(`::notice title=Turn latency::median ${medianMs} ms, slowest ${times[times.length - 1]} ms, ${times.length} turns`);
+    if (medianMs !== null && medianMs > 5000) problem(`median turn latency ${medianMs} ms`);
   }
 }
 process.exit(failed ? 1 : 0);
