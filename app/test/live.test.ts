@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { acceptableReply, parseTurn } from "../src/dialogue";
 import { accessCode } from "../src/learners";
-import { consumeLiveTicket } from "../src/live-route";
+import { connectionFromProtocols, consumeLiveTicket } from "../src/live-route";
 import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
 import { createLiveTransport } from "../public/live-transport.js";
 import { createSession } from "../public/session.js";
@@ -73,6 +73,24 @@ describe("turn input", () => {
     expect(parseTurn({ ...turn, history: [{ role: "system", text: "x" }] })).toBeNull();
     expect(parseTurn({ ...turn, text: " " })).toBeNull();
     expect(acceptableReply("Gut. Wo ist der Not-Halt?")).toBe(true);
+  });
+});
+
+describe("live websocket subprotocols", () => {
+  const ticket = "a".repeat(64);
+  it("accepts exactly one valid ticket and a bounded session-resume handle", () => {
+    const resume = btoa("resume-handle").replace(/\\+/g, "-").replace(/\\//g, "_").replace(/=+$/g, "");
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, resume.${resume}, slot.key_3`)).toEqual({
+      ticket, resumeHandle: "resume-handle", slot: "key_3",
+    });
+  });
+  it("rejects malformed, duplicate or unknown protocol values", () => {
+    expect(connectionFromProtocols(null)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket.toUpperCase()}`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, ticket.${ticket}`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, resume.%%%`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, slot.key_10`)).toBeNull();
+    expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, extra.value`)).toBeNull();
   });
 });
 
