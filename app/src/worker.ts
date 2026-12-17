@@ -62,7 +62,7 @@ async function learnerOf(request: Request, env: Env): Promise<number | Response>
   const passphrase = env.APP_PASSPHRASE as string;
   if (await sameSecret(given, passphrase)) return 0;
   const learner = Number(/^([1-9])-/.exec(given)?.[1]);
-  if (learner && (await sameSecret(given, await accessCode(passphrase, learner)))) return learner;
+  if (learner && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) return learner;
   return json({ error: "unauthorized" }, 401);
 }
 
@@ -73,7 +73,7 @@ async function getLearners(request: Request, env: Env): Promise<Response> {
   if (learner !== 0) return json({ error: "unauthorized" }, 401);
   const list = [];
   for (let n = 1; n < LEARNERS; n++) {
-    const code = await accessCode(env.APP_PASSPHRASE as string, n);
+    const code = await accessCode(env.APP_PASSPHRASE as string, env.GEMINI_API_KEY as string, n);
     list.push({ learner: n, code, key: keyName(n), configured: Boolean(env[keyName(n) as keyof Env]) });
   }
   return json(list);
