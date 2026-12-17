@@ -1,6 +1,6 @@
 // Responses, the live-mode switch and caller identification shared by all routes.
 import { MIN_PASSPHRASE, sameSecret } from "./access";
-import { accessCode } from "./learners";
+import { accessCode, LEARNER_COUNT } from "./learners";
 import type { Env } from "./worker";
 
 export function json(body: unknown, status = 200): Response {
@@ -30,14 +30,14 @@ export async function givenSecret(request: Request, env: Env, header: string): P
   }
 }
 
-// Which learner is calling: 0 for the Owner's passphrase, 1-9 for an access code.
+// Which learner is calling: 0 for the Owner, 1-10 for learner access codes.
 export async function learnerOf(request: Request, env: Env): Promise<number | Response> {
   const given = await givenSecret(request, env, "x-passphrase");
   if (given instanceof Response) return given;
   const passphrase = env.APP_PASSPHRASE as string;
   if (await sameSecret(given, passphrase)) return 0;
-  const learner = Number(/^([1-9])-/.exec(given)?.[1]);
-  if (learner && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) {
+  const learner = Number(/^(\\d{1,2})-/.exec(given)?.[1]);
+  if (learner >= 1 && learner <= LEARNER_COUNT && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) {
     return learner;
   }
   return json({ error: "unauthorized" }, 401);
