@@ -38,7 +38,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ### P1 — Performance target is not met
 
-The 0.7.6 production smoke had six observations with a corrected median of 1,578 ms (target <1,000 ms). The sample is small and measures total turn completion, not first audio. The old smoke script used the upper-middle element for even sample sizes; 0.7.7 corrects this. Per-model attempt timings are now available in diagnostics. Collect a larger sample and profile request, model and TTS phases; optimise without weakening quality or silently increasing parallel provider spend.
+The 0.7.6 production smoke had six total-turn round-trip observations with a corrected median of 1,578 ms. This is not first-audio latency and cannot be compared directly with the <1,000 ms first-audio target. The old smoke script used the upper-middle element for even sample sizes; 0.7.7 corrects this. Per-model attempt timings are now available in diagnostics. Collect a larger `talk.first_audio` sample and profile request, model and TTS phases; optimise without weakening quality or silently increasing parallel provider spend.
 
 ### Technical implementation / Owner-coordinated acceptance — Streaming and physical devices
 
