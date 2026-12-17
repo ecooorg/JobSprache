@@ -216,13 +216,16 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   const pair = new WebSocketPair();
   const [client, server] = Object.values(pair);
   bridge(server, upstream);
+  server.send(JSON.stringify({ jobsprache: { slot } }));
   server.send(setupMessage);
-  upstream.send(JSON.stringify({
-    clientContent: {
-      turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
-      turnComplete: true,
-    },
-  }));
+  if (!auth.resumeHandle) {
+    upstream.send(JSON.stringify({
+      clientContent: {
+        turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
+        turnComplete: true,
+      },
+    }));
+  }
   for (const message of pending) server.send(message);
   return new Response(null, {
     status: 101,
