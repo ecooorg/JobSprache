@@ -19,7 +19,7 @@ Added per-model dialogue attempt telemetry so production latency and fallback be
 - Record per-model attempt duration and outcome (success, HTTP status, timeout, cancellation, rejected reply or error) as D1 diagnostic events; never log credentials or user text.
 - Aggregate attempt counts, median and p95 by shared-pool key slot, model and outcome in the diagnostics report.
 - Added regression tests for attempt callback outcomes and telemetry aggregation.
-- Verification: CI_PENDING. Version 0.7.5 remains the deployed production version until 0.7.6 passes quality, app tests and deployment verification.
+- Verification: GitHub Actions run `50152816263` PASS; deployed 0.7.6 from commit `c7eed6036d6ceb0a2fbd63fa33aa1d7c914c5b2b`. All four jobs passed: structure/privacy/secret gates, lint, typecheck, data validation, 71 unit tests, 27 Chromium E2E tests, dependency audit, Wrangler dry-run, live quality (98% detection / 0% false alarms / 0% unanswered on 100 sentences), migration, deploy and Worker smoke. Numbered Gemini slots 1–9 passed; base key/model returned HTTP 429 and was warned by the optional provider diagnostic. Six live turns succeeded; corrected median 1,578 ms, slowest 2,635 ms. Streaming remains disabled.
 
 ## [0.7.5] - 2026-12-17
 ### Change record
