@@ -14,7 +14,7 @@ case "$mode" in
     if [[ -n "$log_file" && -f "$log_file" ]]; then
       log_tail="$(tail -c 3000 "$log_file")"
     fi
-    body="$(printf 'Run: %s\n\n\`\`\`\n%s\n\`\`\`\n' "$run_url" "$log_tail")"
+    body="$(printf 'Run: %s\n\n%s\n' "$run_url" "$log_tail")"
     if [[ -n "$issue" ]]; then
       gh issue comment "$issue" --body "$body"
     else
