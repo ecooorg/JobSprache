@@ -49,10 +49,33 @@ export async function readJson(request: Request, url: URL, maxBytes: number): Pr
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const origin = request.headers.get("origin");
   if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
-  if (Number(request.headers.get("content-length") ?? 0) > maxBytes) return json({ error: "too_large" }, 413);
-  const raw = await request.text();
-  if (raw.length > maxBytes) return json({ error: "too_large" }, 413);
+  const declaredLength = request.headers.get("content-length");
+  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+    return json({ error: "too_large" }, 413);
+  }
+  const reader = request.body?.getReader();
+  const chunks: Uint8Array[] = [];
+  let totalBytes = 0;
+  if (reader) {
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      totalBytes += value.byteLength;
+      if (totalBytes > maxBytes) {
+        await reader.cancel();
+        return json({ error: "too_large" }, 413);
+      }
+      chunks.push(value);
+    }
+  }
+  const bytes = new Uint8Array(totalBytes);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
   try {
+    const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     return JSON.parse(raw) ?? {};
   } catch {
     return json({ error: "bad_request" }, 400);
