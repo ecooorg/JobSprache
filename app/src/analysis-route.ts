@@ -5,7 +5,7 @@ import { insertEvent } from "./diag";
 import { cascade, type Turn, withRetry } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
 import { nextGeminiKeys, withGeminiKeyFallback } from "./learners";
-import { saveSession, storedSession } from "./study";
+import { claimSession, releaseSessionClaim, saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
 
 const MAX_BYTES = 150_000; // 60 turns of 1000 characters, non-Latin text included
@@ -30,6 +30,11 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (!env.DB) return json({ error: "no_database" }, 503);
   const stored = await storedSession(env.DB, learner, sessionId);
   if (stored) return json(stored);
+  const claim = await claimSession(env.DB, learner, sessionId);
+  if (!claim) {
+    const completed = await storedSession(env.DB, learner, sessionId);
+    return completed ? json(completed) : json({ error: "analysis_in_progress" }, 409);
+  }
   const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return json({ error: "no_key" }, 503);
   const configured = cascade(env.MODEL_CASCADE_STRONG);
@@ -56,11 +61,17 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
         }, version),
     );
     result = rotated.value;
+    const saved = await saveSession(env.DB, learner, sessionId, scenario.id, result, claim);
+    if (!saved) {
+      const completed = await storedSession(env.DB, learner, sessionId);
+      return completed ? json(completed) : json({ error: "analysis_in_progress" }, 409);
+    }
+    return json(result);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown";
     await insertEvent(env.DB, { level: "error", kind: "analysis.upstream", message: reason, value_ms: null }, version);
     return json({ error: "upstream" }, 502);
+  } finally {
+    await releaseSessionClaim(env.DB, learner, sessionId, claim).catch(() => undefined);
   }
-  await saveSession(env.DB, learner, sessionId, scenario.id, result);
-  return json(result);
 }
