@@ -25,7 +25,7 @@ name = "AUTH_LIMIT"
 namespace_id = "1001"
 simple = { limit = 240, period = 60 }
 
-# Live mode starts when the secrets GEMINI_API_KEY and APP_PASSPHRASE exist.
+# Live mode starts when any shared Gemini key slot and APP_PASSPHRASE are configured.
 # All configured GEMINI_API_KEY[_1.._9] secrets are shared and rotated across learners.
 [vars]
 STREAMING_VOICE_ENABLED = "false"
