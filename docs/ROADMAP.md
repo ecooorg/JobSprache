@@ -4,7 +4,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 | Stage | Status |
 |---|---|
-| 0 Order and automation | 0.7.4 deployed; 0.7.5 technical hardening is in progress. CI uses Node 24; verify 0.7.5 workflow. |
+| 0 Order and automation | 0.7.5 deployed from commit `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`; CI uses Node 24; all release gates passed. |
 | 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success and failure counts; median/p95 latency; daily monitor. |
 | 2 Language base | Built: 538 sourced records and 10 scenarios; data checks automated. Linguistic/native-speaker review is Owner-owned before external use. |
 | 3 Voice selection | Technical benchmark harness and 20-phrase set prepared. Repeatable performance measurement is engineering work; reference recordings/listening and provider selection are Owner-owned. |
@@ -19,7 +19,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 - Automated tests: 62 unit tests and 27 Chromium E2E tests passed; dependency audit reported 0 vulnerabilities.
 - Live quality evaluation: 100% seeded-error detection, 0% false alarms, 0% unanswered.
 - Production smoke exercised nine numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`); the base slot was not shown in the log. Do not infer that all ten slots are configured.
-- Six live turns passed; median total turn time was 2,019 ms, above the <1,000 ms target.
+- Six live turns passed; median total turn time was 1,654 ms, about 18% below the previous 2,019 ms median but still above the <1,000 ms target.
 - Streaming voice remains disabled by default. D1 placement is WEUR, not Switzerland.
 
 ## Shared Gemini pool policy
