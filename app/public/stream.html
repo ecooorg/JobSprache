@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Streaming Practice – JobSprache GR</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg">
+  <meta name="theme-color" content="#14365c">
+</head>
+<body>
+  <h1>Streaming Practice (experimental)</h1>
+  <p id="about" aria-live="polite">Checking feature flag …</p>
+  <p id="login">
+    <label for="passphrase">Passphrase or access code</label>
+    <input id="passphrase" type="password" autocomplete="current-password">
+  </p>
+  <p><label for="scenario">Scenario</label> <select id="scenario"></select></p>
+  <p>
+    <button id="start" type="button" disabled>Connect</button>
+    <button id="stop" type="button" disabled>Stop and analyse</button>
+    <button id="mic" type="button" disabled>Use microphone</button>
+  </p>
+  <p>State: <b id="state" aria-live="polite">idle</b></p>
+  <ul id="log" aria-live="polite"></ul>
+  <section id="feedback" hidden aria-live="polite">
+    <h2>Feedback</h2>
+    <p id="summary"></p>
+    <ul id="mistakes"></ul>
+    <p id="terms"></p>
+  </section>
+  <p><strong>Fallback:</strong> <a href="/talk.html">Turn-by-turn Practice</a></p>
+  <p><a href="/">Back</a></p>
+  <script type="module" src="/stream.js"></script>
+</body>
+</html>
