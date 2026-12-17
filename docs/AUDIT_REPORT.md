@@ -6,13 +6,13 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ## Executive summary
 
-**Version 0.7.5 is deployed and its verified release pipeline passed. Version 0.7.6 is in progress, adding per-model attempt timing and outcome telemetry; its CI verification is pending.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The previous false-correction regression remains fixed: the latest live quality run on 100 sentences (50 seeded errors, 50 clean) reported 100% detection, 0% false alarms and 0% unanswered.
+**Version 0.7.6 is deployed and all four CI jobs passed. Version 0.7.7 is in progress: cancellation of timed-out/stopped dialogue requests and statistically correct latency reporting.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The live quality run on 100 sentences (50 seeded errors, 50 clean) reported 98% detection, 0% false alarms and 0% unanswered.
 
 ### Verified release
 
-- Version 0.7.5 release commit: cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb; GitHub Actions run 50148545013 passed all four jobs. Later operations/documentation-only commits do not change application version 0.7.5.
-- GitHub Actions run: 50148545013; all four jobs passed, including deploy and production smoke check. Rollback was skipped.
-- 70 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
+- Version 0.7.6 release commit: `c7eed6036d6ceb0a2fbd63fa33aa1d7c914c5b2b`; GitHub Actions run `50152816263` passed all four jobs. The previous 0.7.5 release is recorded in CHANGELOG.md.
+- GitHub Actions run: `50152816263`; all four jobs passed, including deployment and production smoke. The Worker smoke passed; the optional provider diagnostic was warning-only.
+- 71 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
 - Dependency audit: 0 vulnerabilities.
 - Numbered Gemini slots GEMINI_API_KEY_1 through GEMINI_API_KEY_9 passed. The base GEMINI_API_KEY returned HTTP 429 for gemini-3.5-flash-lite; global fallback remained available and all six live turns succeeded. Treat this as a per-key/model rate-limit warning, not a deployment failure.
 - Six live turns passed (five typed, one spoken). Median total turn latency was 1,654 ms; slowest 6,544 ms. This is about 18% below the previous 2,019 ms median but still above the <1,000 ms target. The sample is small and measures total turn time, not first-audio latency. Browser speech-synthesis start is now separately instrumented as talk.first_audio.
@@ -38,11 +38,11 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ### P1 — Performance target is not met
 
-The 0.7.5 production smoke median is 1,654 ms against a target below 1,000 ms (previous baseline: 2,019 ms). The six-turn sample is small and measures total turn completion, not first audio. The application now records browser speech-synthesis start separately (`talk.first_audio`). Next, collect a larger sample and profile request, model and TTS phases; optimise without weakening quality or silently increasing parallel provider spend.
+The 0.7.6 production smoke had six observations with a corrected median of 1,578 ms (target <1,000 ms). The sample is small and measures total turn completion, not first audio. The old smoke script used the upper-middle element for even sample sizes; 0.7.7 corrects this. Per-model attempt timings are now available in diagnostics. Collect a larger sample and profile request, model and TTS phases; optimise without weakening quality or silently increasing parallel provider spend.
 
 ### Technical implementation / Owner-coordinated acceptance — Streaming and physical devices
 
-The Gemini Live proxy exists behind `STREAMING_VOICE_ENABLED=false`. 0.7.5 adds strict subprotocol validation and deterministic ticket-expiry/resume-token tests. Remaining engineering work is additional mocked reconnect/interruption/fallback coverage. Real-provider session acceptance and physical Android/iOS microphone, Bluetooth, backgrounding and network tests require Owner-coordinated credentials/devices. Keep turn-by-turn fallback and do not enable streaming until acceptance.
+The Gemini Live proxy exists behind `STREAMING_VOICE_ENABLED=false`. Strict subprotocol validation, ticket-expiry and resume-token parsing tests are implemented. The turn-by-turn session now cancels timed-out/stopped HTTP requests before retry; additional streaming-protocol reconnect/interruption/fallback coverage remains engineering work. Real-provider session acceptance and physical Android/iOS microphone, Bluetooth, backgrounding and network tests require Owner-coordinated credentials/devices. Keep turn-by-turn fallback and do not enable streaming until acceptance.
 
 ### Owner-owned pre-use prerequisite — Privacy/legal and pilot readiness
 
@@ -100,7 +100,7 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 ## Prioritised technical work remaining
 
-1. Complete 0.7.6 CI/quality/deployment verification, then use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce median total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
+1. Complete 0.7.7 CI/quality/deployment verification. Use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
 2. Continue deterministic Gemini Live reconnect/session-resumption, interruption and fallback tests; keep production streaming disabled pending Owner-coordinated acceptance.
 3. Observe the production monitor's issue create/comment/recovery path in a controlled failure/recovery event.
 4. Continue health/migration and secret-scanning hardening; consider branch protection when repository permissions allow.
@@ -109,4 +109,4 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 ## Conclusion
 
-Version 0.7.5 is deployed and all release-blocking checks passed. The median total-turn time improved by about 18% but remains above target. Remaining engineering priorities are latency, additional protocol resilience tests and operational monitoring. The Owner handles legal, linguistic, rights and participant-readiness items before external use; they do not block development.
+Version 0.7.6 is deployed and all four release jobs passed; live quality was 98% detection, 0% false alarms and 0% unanswered. The six-turn corrected median was 1,578 ms and remains above target. Version 0.7.7 adds request cancellation and correct median reporting; remaining engineering priorities are latency, streaming protocol resilience and operational monitoring. The Owner handles legal, linguistic, rights and participant-readiness items before external use; they do not block development.
