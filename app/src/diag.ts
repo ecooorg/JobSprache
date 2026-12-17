@@ -75,7 +75,7 @@ export async function summary(db: D1Database) {
          SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
                 substr(message, instr(message, '|') + 1) AS model, value_ms
          FROM events
-         WHERE kind IN ('turn.model', 'analysis.model', 'live.model') AND instr(message, '|') > 0 AND ${LAST_DAY}
+         WHERE kind IN ('turn.model', 'analysis.model', 'live.model', 'live.turn') AND instr(message, '|') > 0 AND ${LAST_DAY}
        ), ranked AS (
          SELECT kind, slot, model, value_ms,
                 ROW_NUMBER() OVER (PARTITION BY kind, slot, model ORDER BY value_ms) AS rn,
