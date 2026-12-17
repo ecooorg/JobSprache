@@ -11,7 +11,7 @@
 7. Name `CLOUDFLARE_API_TOKEN`, paste the token, **Add secret**.
 8. Open the **Actions** tab, select **KI-JobSprache GR CI**, **Run workflow**.
 
-Expected: structure/privacy/secret gates, app checks, live quality gate and deployment are green. The deployment smoke check verifies the commit and `/api/health`. Current deployed application version: `0.7.4`. Production URL: https://jobsprache-mvp.ecooorg.workers.dev
+Expected: structure/privacy/secret gates, app checks, live quality gate and deployment are green. The deployment smoke check verifies the commit and `/api/health`. Current deployed application version: `0.7.5`. Production URL: https://jobsprache-mvp.ecooorg.workers.dev
 
 **Error `Token has no D1 access` (code 7403):** open https://dash.cloudflare.com/profile/api-tokens, choose **Edit** in the token menu, add `Account` / `D1` / `Edit`, check that your account is listed under account resources, and save. The token value stays the same, so the GitHub secret does not change. Then open the failed run in **Actions** and choose **Re-run failed jobs**.
 
