@@ -1,6 +1,6 @@
 // Learner access codes identify learning profiles only. Gemini credentials are never assigned
 // to learners: every authenticated learner shares the same global pool and provider quotas.
-export const LEARNERS = 10;
+export const LEARNER_COUNT = 10; // ten learner profiles, plus the Owner\nexport const GEMINI_KEY_SLOTS = 10; // one shared pool of ten configured secret slots
 
 export const keyName = (learner: number) => (learner ? `GEMINI_API_KEY_${learner}` : "GEMINI_API_KEY");
 
@@ -21,7 +21,7 @@ export async function nextGeminiKeys(
   db: D1Database,
   read: (name: string) => string | undefined,
 ): Promise<GeminiKey[]> {
-  const names = ["GEMINI_API_KEY", ...Array.from({ length: LEARNERS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
+  const names = ["GEMINI_API_KEY", ...Array.from({ length: GEMINI_KEY_SLOTS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
   const configured = names.flatMap((name, index) => {
     const key = read(name);
     return key ? [{ slot: `key_${index}`, key }] : [];
