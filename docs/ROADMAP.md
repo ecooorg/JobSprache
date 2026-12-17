@@ -4,7 +4,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 | Stage | Status |
 |---|---|
-| 0 Order and automation | Implemented; 0.7.4 deployed. CI Node runtime is being aligned to the Node >=24 engine requirement of ts-fsrs. |
+| 0 Order and automation | Implemented; 0.7.4 deployed. CI workflow updated to Node 24 to satisfy ts-fsrs; follow-up workflow validation is pending. |
 | 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success and failure counts; median/p95 latency; daily monitor. |
 | 2 Language base | Built: 538 sourced records, 10 scenarios; 217 dialect records approved; 321 Standard German records still have review status `none`; 103 dialect-only records have no Standard German equivalent. Native-speaker review remains necessary. |
 | 3 Voice selection | Benchmark and 20-phrase set prepared; no provider selected. Native-speaker recordings, listening scores and measured cost/latency comparison remain open. |
