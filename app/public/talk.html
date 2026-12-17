@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Practice – JobSprache GR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Practice (simulator)</h1>
+  <p>Replies are scripted and speech is not recognised yet. This page tests the flow before a paid voice service is connected.</p>
+  <label for="scenario">Scenario</label> <select id="scenario"></select>
+  <p>
+    <button id="start" type="button" disabled>Start</button>
+    <button id="stop" type="button" disabled>Stop</button>
+    <button id="mic" type="button" disabled>Use microphone</button>
+  </p>
+  <p>State: <b id="state">idle</b></p>
+  <ul id="log" aria-live="polite"></ul>
+  <form id="form">
+    <input id="text" type="text" autocomplete="off" aria-label="Your answer" placeholder="Type an answer in German">
+    <button id="send" type="submit" disabled>Send</button>
+  </form>
+  <p><a href="/">Back</a></p>
+  <script type="module" src="/talk.js"></script>
+</body>
+</html>

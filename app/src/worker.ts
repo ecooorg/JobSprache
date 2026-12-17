@@ -1,3 +1,4 @@
+import scenarios from "../data/scenarios.json";
 import pkg from "../package.json";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 
@@ -68,6 +69,7 @@ export default {
         const report = await health(env);
         return json(report, report.ok ? 200 : 503);
       }
+      if (url.pathname === "/api/scenarios") return json(scenarios);
       if (url.pathname === "/api/log") return await postLog(request, env, url);
       if (url.pathname === "/api/diag") {
         if (!mayReadDiag(request, env)) return json({ error: "unauthorized" }, 401);
