@@ -1,5 +1,15 @@
 # Changelog
 
+## [0.7.6] - 2026-12-17
+### Change record
+Added per-model dialogue attempt telemetry so production latency and fallback behaviour can be diagnosed by key slot, model and outcome rather than only by final successful turn.
+
+### Technical record
+- Record per-model attempt duration and outcome (success, HTTP status, timeout, cancellation, rejected reply or error) as D1 diagnostic events; never log credentials or user text.
+- Aggregate attempt counts, median and p95 by shared-pool key slot, model and outcome in the diagnostics report.
+- Added regression tests for attempt callback outcomes and telemetry aggregation.
+- Verification: CI_PENDING. Version 0.7.5 remains the deployed production version until 0.7.6 passes quality, app tests and deployment verification.
+
 ## [0.7.5] - 2026-12-17
 ### Change record
 Technical reliability and latency work: concurrent analysis/review requests are idempotent, JSON limits are enforced in UTF-8 bytes, dialogue output is bounded more tightly, and first browser speech-start latency is measured separately.
