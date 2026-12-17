@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { forget, items, lesson, NEW_PER_DAY, progress, review } from "../src/study";
+import { claimSession, forget, items, lesson, NEW_PER_DAY, progress, releaseSessionClaim, review, saveSession, storedSession } from "../src/study";
 import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
 
@@ -37,6 +37,46 @@ describe("lessons and repetition", () => {
     expect(await review(db, 0, answer(1, items[0].item), later(1))).toEqual(once);
     expect(sqlite.prepare("SELECT COUNT(*) AS n FROM reviews").get()).toEqual({ n: 1 });
     expect(await review(db, 0, answer(2, "nope"), day1)).toBeNull();
+  });
+  it("does not apply a duplicate review twice when requests race", async () => {
+    const { db, sqlite } = testDb();
+    const item = items[0].item;
+    const [first, second] = await Promise.all([
+      review(db, 0, { id: "same-review-race", item, rating: 1 }, day1),
+      review(db, 0, { id: "same-review-race", item, rating: 4 }, later(1)),
+    ]);
+    expect(sqlite.prepare("SELECT COUNT(*) AS n FROM reviews WHERE id = 'same-review-race'").get()).toEqual({ n: 1 });
+    const card = sqlite.prepare("SELECT due FROM cards WHERE learner = 0 AND item = ?").get(item) as { due: string };
+    expect(first?.due).toBe(second?.due);
+    expect(card.due).toBe(first?.due);
+  });
+  it("claims an analysis once and commits mistakes only for the claim owner", async () => {
+    const { db, sqlite } = testDb();
+    const id = "session-12345678";
+    const token = await claimSession(db, 1, id, day1);
+    expect(token).toBeTruthy();
+    expect(await claimSession(db, 1, id, day1)).toBeNull();
+    const result = {
+      mistakes: [{ said: "ich gehen", better: "ich gehe", why: "Спряжение." }],
+      summary: "Хорошо.",
+      used: [],
+      missed: [],
+    };
+    expect(await saveSession(db, 1, id, "scenario", result, token as string, day1)).toBe(true);
+    expect(await storedSession(db, 1, id)).toEqual(result);
+    expect(sqlite.prepare("SELECT count FROM mistakes WHERE learner = 1").get()).toEqual({ count: 1 });
+    expect(await claimSession(db, 1, id, later(1))).toBeNull();
+  });
+  it("reclaims an expired analysis claim and cannot save with the old token", async () => {
+    const { db } = testDb();
+    const id = "session-expired-123";
+    const old = await claimSession(db, 1, id, day1);
+    const fresh = await claimSession(db, 1, id, later(6));
+    expect(fresh).toBeTruthy();
+    expect(fresh).not.toBe(old);
+    const result = { mistakes: [], summary: "ok", used: [], missed: [] };
+    expect(await saveSession(db, 1, id, "scenario", result, old as string, later(6))).toBe(false);
+    await releaseSessionClaim(db, 1, id, fresh as string);
   });
   it("keeps learners apart and deletes one learner's data only", async () => {
     const { db } = testDb();
