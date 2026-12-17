@@ -133,6 +133,7 @@ export async function claimSession(db: D1Database, learner: number, id: string, 
   const token = crypto.randomUUID();
   const ts = now.toISOString();
   const expires = new Date(now.getTime() + ANALYSIS_CLAIM_MS).toISOString();
+  await db.prepare("DELETE FROM analysis_claims WHERE expires_at <= ?1").bind(ts).run();
   await db.prepare(`INSERT INTO analysis_claims (learner, id, token, expires_at)
     SELECT ?1, ?2, ?3, ?4 WHERE NOT EXISTS (SELECT 1 FROM sessions WHERE learner = ?1 AND id = ?2)
     ON CONFLICT (learner, id) DO UPDATE SET token = excluded.token, expires_at = excluded.expires_at
