@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 import { acceptableReply, parseTurn } from "../src/dialogue";
 import { accessCode } from "../src/learners";
+import { consumeLiveTicket } from "../src/live-route";
 import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
 import { createLiveTransport } from "../public/live-transport.js";
 import { createSession } from "../public/session.js";
@@ -124,6 +125,8 @@ describe("/api/live-ticket", () => {
     expect(expiresIn).toBe(60);
     const stored = await db.prepare("SELECT token_hash FROM live_tickets").first<{ token_hash: string }>();
     expect(stored?.token_hash).not.toBe(ticket);
+    expect(await consumeLiveTicket(db, ticket)).toBe(true);
+    expect(await consumeLiveTicket(db, ticket)).toBe(false);
   });
 });
 
