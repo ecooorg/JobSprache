@@ -5,15 +5,18 @@ export const GEMINI_KEY_SLOTS = 10; // one shared pool of ten configured secret 
 
 export const keyName = (slot: number) => (slot ? `GEMINI_API_KEY_${slot}` : "GEMINI_API_KEY");
 
-export async function accessCode(passphrase: string, ownerKey: string, learner: number): Promise<string> {
+export async function accessCode(passphrase: string, learner: number): Promise<string> {
   const encoder = new TextEncoder();
-  const key = await crypto.subtle.importKey("raw", encoder.encode(`${ownerKey}\n${passphrase}`), { name: "HMAC", hash: "SHA-256" }, false, [
-    "sign",
-  ]);
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(`jobsprache-access-v1\n${passphrase}`),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(`learner:${learner}`)));
   return `${learner}-${Array.from(mac.slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("")}`;
 }
-
 export interface GeminiKey { slot: string; key: string }
 
 // Atomically advances one shared cursor in D1. This coordinates every Worker isolate and all
