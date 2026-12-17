@@ -13,3 +13,20 @@ export async function accessCode(passphrase: string, ownerKey: string, learner: 
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", key, encoder.encode(`learner:${learner}`)));
   return `${learner}-${Array.from(mac.slice(0, 8), (b) => b.toString(16).padStart(2, "0")).join("")}`;
 }
+
+
+// All configured credentials form one shared pool. Rotation is process-local (Cloudflare isolates
+// keep a warm isolate between requests); no secret is exposed to diagnostics.
+let rotationCursor = 0;
+export interface GeminiKey { slot: string; key: string }
+export function nextGeminiKeys(read: (name: string) => string | undefined): GeminiKey[] {
+  const names = ["GEMINI_API_KEY", ...Array.from({ length: LEARNERS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
+  const configured = names.flatMap((name, index) => {
+    const key = read(name);
+    return key ? [{ slot: index === 0 ? "owner" : `learner_${index}`, key }] : [];
+  });
+  if (!configured.length) return [];
+  const start = rotationCursor % configured.length;
+  rotationCursor = (rotationCursor + 1) % configured.length;
+  return [...configured.slice(start), ...configured.slice(0, start)];
+}
