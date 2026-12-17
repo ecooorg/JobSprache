@@ -1,17 +1,17 @@
 # Roadmap
 
-Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and outstanding risks: `AUDIT_REPORT.md`.
+Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and technical backlog: `AUDIT_REPORT.md`. Legal, privacy, native-speaker and pilot-readiness items are owned by the Owner and are not engineering blockers.
 
 | Stage | Status |
 |---|---|
-| 0 Order and automation | Implemented; 0.7.4 deployed. CI workflow updated to Node 24 to satisfy ts-fsrs; follow-up workflow validation is pending. |
+| 0 Order and automation | 0.7.4 deployed; 0.7.5 technical hardening is in progress. CI uses Node 24; verify 0.7.5 workflow. |
 | 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success and failure counts; median/p95 latency; daily monitor. |
-| 2 Language base | Built: 538 sourced records, 10 scenarios; 217 dialect records approved; 321 Standard German records still have review status `none`; 103 dialect-only records have no Standard German equivalent. Native-speaker review remains necessary. |
-| 3 Voice selection | Benchmark and 20-phrase set prepared; no provider selected. Native-speaker recordings, listening scores and measured cost/latency comparison remain open. |
-| 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live WebSocket proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; real-key session-resumption/reconnect and physical-device acceptance remain open. |
-| 5 Learning algorithms | Core implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection by term coverage. Proficiency-level placement/adaptation remains unimplemented. |
+| 2 Language base | Built: 538 sourced records and 10 scenarios; data checks automated. Linguistic/native-speaker review is Owner-owned before external use. |
+| 3 Voice selection | Technical benchmark harness and 20-phrase set prepared. Repeatable performance measurement is engineering work; reference recordings/listening and provider selection are Owner-owned. |
+| 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; deterministic protocol tests are engineering work. Real-key and physical-device acceptance are Owner-coordinated. |
+| 5 Learning algorithms | Core implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection by term coverage. Proficiency-level adaptation is deferred pending a product definition, not a current technical blocker. |
 | 6 Quality control | Implemented: 100-sentence live gate. Latest verified result: 100% detection, 0% false alarms, 0% unanswered. Thresholds remain >=80% detection, <=5% false alarms, <=20% unanswered. |
-| 7 Extension | Partially implemented: desktop and Android/iPhone Chromium viewport tests. Physical-device acceptance, pronunciation validation, Swiss privacy/legal review and learner pilot remain gated. |
+| 7 Extension | PWA and desktop/mobile viewport tests implemented. Physical-device and pronunciation acceptance, legal/privacy readiness and pilot go/no-go are Owner-owned pre-use prerequisites. |
 
 ## Verified production snapshot (17 December 2026)
 
@@ -26,4 +26,4 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 
 All ten learner profiles and the Owner share every configured Gemini key. No slot is reserved or assigned to a learner. There are no per-learner API quotas, spending partitions or key-isolation rules, including for future paid keys. The same global pool and provider billing are shared. Learner progress and correction records remain separated by learner. Access codes derive from `APP_PASSPHRASE`, not a Gemini key.
 
-The pilot remains unauthorised until the legal, privacy, native-speaker, device and Owner approval gates in `LEGAL_REVIEW_CHECKLIST.md`, `PILOT_PLAN.md` and `PRONUNCIATION_EVALUATION.md` are complete.
+Before external use, the Owner completes and signs off the legal/privacy, native-speaker, participant notice/consent, data-location, rights and pilot go/no-go items documented in `LEGAL_REVIEW_CHECKLIST.md`, `PILOT_PLAN.md` and `PRONUNCIATION_EVALUATION.md`. These items do not pause technical development.
