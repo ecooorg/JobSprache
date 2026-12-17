@@ -1,0 +1,3499 @@
+   RU: Выражения, которые
+
+A01 Mein Spezialgebiet ist ...
+   RU: Моя специализация...
+
+A02 Können Sie mir etwas Genaueres über die Projektplanung sagen?
+   RU: Вы можете дать мне более точную информацию о планировании проекта?
+
+A03 Können Sie mir bitte die technischen Unterlagen geben?
+   RU: Вы не могли бы дать мне техническую документацию?
+
+A04 Welche Aufgaben stehen jetzt an?
+   RU: Какие задания должны быть выполнены сейчас?
+
+A05 Das ist eine komplexe Aufgabe. Der Zeitrahmen ist nicht wirklich realistisch.
+   RU: Это сложная задача. Временные рамки не вполне реалистичны.
+
+A06 Ich habe hier ein technisches Problem. Wen frage ich da am besten?
+   RU: У меня возникла техническая проблема. К кому мне лучше всего обратиться?
+
+A07 Wir haben derzeit keine freien Kapazitäten in der Abteilung.
+   RU: В настоящее время в нашем отделе нет свободных ресурсов.
+
+A08 Welches Projekt hat Priorität?
+   RU: Какой проект имеет приоритет?
+
+A09 Ich denke, das wird kaum machbar sein.
+   RU: Я думаю, что это вряд ли выполнимо.
+
+A10 Ich glaube, das wird möglich sein.
+   RU: Я полагаю, что это будет возможно.
+
+A11 Selbstverständlich, ich kümmere mich darum.
+   RU: Разумеется, я займусь этим.
+
+A12 Das kann ich gerne tun. Bis wann brauchen Sie die Ergebnisse?
+   RU: С удовольствием сделаю это. Когда Вам нужны результаты?
+
+A13 Würden Sie mir bitte den Vorgang noch einmal erklären?
+   RU: Вы не могли бы ещё раз объяснить мне процесс?
+
+A14 Wie funktioniert das?
+   RU: Как это работает?
+
+A15 Danke, jetzt habe ich alles verstanden.
+   RU: Спасибо, теперь я всё понял/-а.
+
+A16 Auf eine gute Zusammenarbeit!
+   RU: За плодотворное сотрудничество!
+   RU: Введение
+   RU: Собеседование при
+   RU: Приветствие
+
+B01 Guten Tag, mein Name ist Artur Malikowski. Ich möchte bitte zu Frau Steiner. Ich habe ein Vorstellungsgespräch.
+   RU: Добрый день, меня зовут Artur Malikowski. Мне нужно к г-же Steiner. У меня назначено собеседование.
+
+B02 Guten Tag. Frau Steiner kommt gleich. Warten Sie bitte kurz hier.
+   RU: Добрый день. Г-жа Steiner сейчас придёт. Подождите, пожалуйста, здесь.
+
+B03 Guten Tag, ich bin Susanne Steiner. Sind Sie Herr Malikowski?
+   RU: Добрый день, я Susanne Steiner. Вы г-н Malikowski?
+
+B04 Ja, genau. Schön, dass ich zu einem persönlichen Gespräch eingela- den wurde.
+   RU: Да, это я. Я рад, что был приглашён на личное собеседование.
+
+B05 Schön, dass Sie kommen konnten.
+   RU: Прекрасно, что Вы смогли прийти.
+
+B06 Hatten Sie eine gute Anreise?
+   RU: Вы хорошо доехали?
+
+B07 Haben Sie uns gleich gefunden?
+   RU: Вы быстро нас нашли?
+
+B08 Die Anfahrt war völlig problemlos dank der guten Beschreibung.
+   RU: Благодаря хорошему описанию, никаких проблем в пути не было.
+
+B09 Bitte nehmen Sie doch Platz.
+   RU: Присаживайтесь, пожалуйста.
+
+B10 Gerne, vielen Dank.
+   RU: Большое спасибо, с удовольствием.
+   RU: Обмен первичной
+
+B11 Warum haben Sie sich auf diese Stelle beworben?
+   RU: Почему Вы подали заявление на это место?
+
+B12 Nach fünf Jahren in derselben Firma möchte ich mich nun gern verändern.
+   RU: После пяти лет работы в одной фирме мне хочется перемен.
+
+B13 Die Stelle scheint genau auf mein Profil zu passen.
+   RU: Похоже, что это место с точностью подходит к моему профилю.
+
+B14 Ich möchte gerne in einem größeren Unternehmen mit internationa- len Beziehungen arbeiten.
+   RU: Мне хотелось бы работать в более крупной компании с международными связями.
+
+B15 Wir sind an einer Zusammenarbeit mit einem erfahrenen Maschinen- bauingenieur interessiert.
+   RU: Мы заинтересованы в сотрудничестве с опытным инженером-механиком.
+
+B16 Das ist mein Fachgebiet. Ich denke, dass ich den Aufgaben gewachsen bin.
+   RU: Это моя специальность. Я думаю, что эти задачи мне по плечу.
+
+B17 Ihr beruflicher Werdegang sieht interessant aus. Können Sie ein wenig darüber erzählen?
+   RU: У Вас интересный профессиональный путь. Вы не могли бы немного рассказать о нём?
+
+B18 Selbstverständlich. Meine beruflichen Qualifikationen habe ich in Polen erworben.
+   RU: Разумеется. Профессиональную квалификацию я получил/-а в Польше.
+
+B19 Ich spreche drei Fremdsprachen: Englisch, Deutsch und Spanisch.
+   RU: Я владею тремя иностранными языками: английским, немецким и испанским.
+
+B20 Wie schätzen Sie sich ein?
+   RU: Как Вы сами себя оцениваете?
+
+B21 Ich denke, ich bin zuverlässig, kontaktfreudig und kreativ.
+   RU: Я думаю, я надёжен/-на, общителен/-льна и креативен/-на.
+
+B22 Wie flexibel sind Sie?
+   RU: Насколько Вы гибки?
+
+B23 Neue Orte, Menschen oder wechselnde Herausforderungen sind kein Problem für mich.
+   RU: Новые места, люди или меняющиеся задания не представляют для меня проблемы.
+
+B24 Arbeiten Sie lieber alleine oder im Team?
+   RU: Вы больше любите работать самостоятельно или в команде?
+
+B25 Ich arbeite lieber im Team.
+   RU: Я больше люблю работать в команде.
+
+B26 Könnten Sie sich vorstellen, weitgehend eigenständig zu arbeiten?
+   RU: Как Вы считаете, Вы могли бы работать главным образом самостоятельно?
+
+B27 Ich kann auch gut eigenständig arbeiten.
+   RU: Самостоятельно я тоже могу хорошо работать.
+
+B28 Bevorzugen Sie bestimmte Arbeitszeiten?
+   RU: Вы хотели бы работать в какие-то определённые часы?
+
+B29 Nein, da habe ich keine festen Vorstellungen.
+   RU: Нет, в этом отношении у меня нет никаких чётких представлений.
+
+B30 Können Sie sich vorstellen, zweimal im Jahr im Ausland tätig zu sein?
+   RU: Как Вы считаете, Вы могли бы два раза в год работать за границей?
+
+B31 Ja, das kann ich mir sehr gut vorstellen.
+   RU: Да, это для меня возможно.
+   RU: Обучение
+
+C01 An welcher Universität haben Sie studiert?
+   RU: В каком университете Вы учились?
+
+C02 Ich habe an der Technischen Universität in Breslau studiert.
+   RU: Я учился/-ась в Техническом университете во Вроцлаве.
+
+C03 Haben Sie während Ihrer Studienzeit Zeit im Ausland verbracht?
+   RU: Вы выезжали в период учёбы за границу?
+
+C04 Ja, ich habe zwei Semester an der Technischen Universität Valencia studiert.
+   RU: Да, я провёл/-ела два семестра в Техническом университете Валенсии.
+
+C05 Welche Fachrichtung des Ingenieurwesens haben Sie belegt?
+   RU: В какой области инженерного дела Вы специализировались?
+
+C06 Meine Fachrichtung war Maschinenbau.
+   RU: Я специализировался/-ась на машиностроении.
+
+C07 Welche Vertiefungsrichtung haben Sie gewählt?
+   RU: По какому направлению Вы проходили углублённое обучение?
+
+C08 Meine Vertiefungsrichtung war Metallurgie.
+   RU: Углублённо я изучал/-а металлургию.
+
+C09 War Ihr Studium eher theoretisch oder eher praktisch ausgerichtet?
+   RU: Ваше обучение имело скорее теоретическую или практическую направленность?
+
+C10 Die meisten Fächer waren eher praxisorientiert.
+   RU: Большинство дисциплин были скорее ориентированы на практику.
+
+C11 Wo lagen Ihre Schwerpunkte im Studium?
+   RU: На какие направления в обучении делался упор?
+
+C12 Die Schwerpunkte meines Studienfachs waren Verfahrens- und Umwelttechnik.
+   RU: Упор в моей специализации делался на технологии производства и защиты окружающей среды.
+
+C13 Wären Sie bereit, sich innerhalb eines Jahres Kenntnisse in Franzö- sisch anzueignen?
+   RU: Было бы для Вас возможным в течение одного года выучить французский?
+
+C14 Das wäre kein Problem für mich.
+   RU: Для меня это не проблема.
+
+C15 Denken Sie, dass Ihre fachlichen Schwerpunkte dem Anforderungs- profil der ausgeschriebenen Stelle gut entsprechen?
+   RU: Вы думаете, что направления Вашей специализации соответствуют требованиям к вакантному месту?
+
+C16 Ja, denn ich glaube, dass meine Studienschwerpunkte sehr gut passen.
+   RU: Да, я думаю, что главные направления моего обучения подходят очень хорошо.
+
+C17 Welches sind Ihre stärksten Fächer, welches Ihre schwächsten?
+   RU: Какими дисциплинами Вы владеете лучше всего, а какими хуже всего?
+
+C18 Meine Stärken liegen auf dem Gebiet der Metallurgie.
+   RU: Самые лучшие знания у меня в области металлургии.
+
+C19 Auf dem Gebiet der Spitzentechnologie müsste ich mich noch weiterbilden.
+   RU: В области высоких технологий мне нужно ещё пройти повышение квалификации.
+
+C20 Nicht so gut war ich in technischer Mechanik.
+   RU: Не такие хорошие результаты у меня были по технической механике.
+
+C21 Würden Sie eine firmeninterne Fortbildung mitmachen?
+   RU: Вы хотели бы пройти внутрифирменные курсы повышения квалификации?
+
+C22 Ich bin gerne bereit, einen Fortbildungslehrgang zu machen.
+   RU: Я готов/-а пройти курсы повышения квалификации.
+
+C23 Ich habe gesehen, dass Sie auch in Deutschland studiert haben.
+   RU: Я прочитал/-а, что Вы также учились в Германии.
+
+C24 Das ist richtig. Durch ein Kooperationsprogramm habe ich zwei Semester an der Technischen Universität Darmstadt studiert.
+   RU: Да, это так. В рамках программы сотрудничества я провёл/-ела два семестра в Техническом университете Дармштадта.
+
+C25 Ich würde gerne etwas mehr über Ihr Hauptfach Computer- architektur erfahren.
+   RU: Я хотел/-а бы побольше узнать о Вашей основной дисциплине «Компьютерная архитектура».
+
+C26 Gerne. In meinem Studium habe ich mich hauptsächlich mit der anwendungsbezogenen Realisierung von Computersystemen beschäftigt.
+   RU: Да, конечно. В рамках обучения я в основном занимался/-ась реализацией прикладных компьютерных систем.
+
+C27 Ich habe vor allem an praxisrelevanten Problemen und deren Lösungen gearbeitet.
+   RU: Главным образом я работал/-а над практическими проблемами и их решениями.
+
+C28 Der Schwerpunkt meines Studiums lag auf Kommunikations- systemen.
+   RU: Главным направлением моего обучения были системы коммуникации.
+
+C29 Ihr Studienabschluss liegt einige Jahre zurück. Was haben Sie in den letzten drei Jahren gemacht?
+   RU: Вы закончили обучение несколько лет назад. Чем Вы занимались в течение последних трёх лет?
+
+C30 Ich habe mich seitdem kontinuierlich auf meinem Fachgebiet fortge-
+   RU: С тех пор я постоянно занимался/-ась повышением квалификации по моей специализации.
+
+C31 Ich habe Kurse für Maschinen- und Fahrzeugakustik besucht und
+   RU: Я посещал/-а курсы по акустике станков и транспортных средств и сдал/-а по ним экзамен.
+   RU: Практика
+
+D01 Haben Sie schon einmal ein Praktikum auf einer Baustelle
+   RU: Вы уже проходили практику на стройке?
+
+D02 Während meines Studiums habe ich zwei Praktika in einem Garten-
+   RU: Во время обучения я два раза проходил/-а практику на предприятии по садово-ландшафтному строительству.
+
+D03 Wie lange dauerte denn das Praktikum?
+   RU: Как долго продолжалась практика?
+
+D04 Das erste Praktikum dauerte 6 Wochen, das zweite 4 Wochen.
+   RU: Первая практика продолжалась 6 недель, вторая – 4 недели.
+
+D05 Durch das Praktikum habe ich Wissen über Anwendung von Nano-
+   RU: В рамках практики я получил/-а знания по применению нанотехнологии.
+
+D06 In meinem Praktikum habe ich viel über Praxisanwendungen von ...
+   RU: Во время практики я много узнал/-а о практическом применении...
+
+D07 Während des Praktikums konnte ich einen Einblick in ... gewinnen.
+   RU: Во время практики я смог/ -ла познакомиться с...
+
+D08 Sie suchen einen Praktikanten für den Bereich Software- entwicklung?
+   RU: Вы ищете практиканта в области разработки программного обеспечения?
+
+D09 Ja, das ist richtig.
+   RU: Да, это так.
+
+D10 Wären Sie an einem Auslandaufenthalt interessiert?
+   RU: Вы заинтересованы в пребывании за границей?
+
+D11 Ja, daran wäre ich sehr interessiert.
+   RU: Да, в этом я очень заинтересован/-а.
+
+D12 Wir können Ihnen eine Praktikumsstelle für drei Monate in China anbieten. Haben Sie Interesse?
+   RU: Мы можем предложить Вам трёхмесячную практику в Китае. Вам это интересно?
+
+D13 Ja, das interessiert mich sehr. Wo genau soll das Praktikum denn stattfinden?
+   RU: Да, мне это очень интересно. А где точно будет проходить практика?
+
+D14 In Wuhan – dort würden Sie auch an einem Schulungsprogramm für Bauschutztechnik teilnehmen können.
+   RU: В Ухане – там Вы также сможете принять участие в программе обучения по методам защиты в строительстве.
+
+D15 Das klingt sehr interessant. Ich würde gerne an einem solchen Programm teilnehmen.
+   RU: Звучит очень интересно. Я хотел/-а бы принять участие в такой программе.
+   RU: Опыт работы
+
+E01   Wo haben Sie Ihre ersten beruflichen Erfahrungen gesammelt?
+   RU: Где Вы получили первый опыт работы?
+
+E02   Meine ersten Berufserfahrungen konnte ich in einem internationa- len Unternehmen machen.
+   RU: Первый опыт работы я получил/-а на одном международном предприятии.
+
+E03   Ich war vor allem für die Qualitätsplanung zuständig.
+   RU: Прежде всего я отвечал/-а за планирование качества.
+
+E04   Haben Sie bereits in Produktionsstätten gearbeitet?
+   RU: Вы уже работали на производстве?
+
+E05   Nein, bisher hatte ich leider keine Gelegenheit dazu.
+   RU: Нет, до сих пор мне не предоставлялась такая возможность.
+
+E06   Ja, ich habe sechs Monate in einer Firma für Aluminiumbearbeitung gearbeitet.
+   RU: Да, я шесть месяцев проработал/-а в фирме по обработке алюминия.
+
+E07   Wir möchten gerne mehr über Ihre Berufserfahrung wissen.
+   RU: Мы хотели бы побольше узнать о Вашем опыте работы.
+
+E08   Ich habe schon in den Bereichen Marketing und Entwicklung gearbeitet.
+   RU: Я уже работал/-а в области маркетинга и разработок.
+
+E09   In der Firma Novelto habe ich im Konstruktionsbüro mitgearbeitet.
+   RU: В фирме Novelto я работал/-а в конструкторском бюро.
+
+E10   Ich habe langjährige Erfahrung im Fachgebiet Tunnelbau.
+   RU: У меня многолетний опыт работы в области туннелестроения.
+
+E11   Haben Sie bereits in leitender Funktion gearbeitet?
+   RU: Вы уже работали на руководящей должности?
+
+E12   Ja, ich habe die Gruppe für Infrastruktur geleitet.
+   RU: Да, я руководил/-а группой по развитию инфраструктуры.
+
+E13   Nein, bisher noch nicht.
+   RU: Нет, до сих пор ещё нет.
+
+E14   In welcher Funktion sind Sie derzeit tätig?
+   RU: На какой должности Вы работаете в настоящее время?
+
+E15   Zurzeit arbeite ich als Projektkoordinator.
+   RU: В настоящее время я работаю в качестве координатора проектов.
+
+E16   Ich bin gegenwärtig als ... bei der Firma HammerGuss, einer Eisen- gießerei, beschäftigt.
+   RU: В настоящее время я работаю в качестве ... на чугунолитейном производстве, в фирме HammerGuss.
+
+E17   Ich arbeite im Bereich der Softwareentwicklung bei der Firma Darwin-Engineering.
+   RU: Я работаю в области разработки программного обеспечения в фирме Darwin-Engineering.
+
+E18   Haben Sie bereits an größeren Projekten mitgearbeitet?
+   RU: Вы уже участвовали в более крупных проектах?
+
+E19   Nein, bisher noch nicht.
+   RU: Нет, до сих пор ещё нет.
+
+E20   Ich war in diverse Großprojekte eingebunden und konnte so Erfahrungen in Projektmanagement sammeln.
+   RU: Я участвовал/-а в различных крупных проектах и таким образом получил/-а опыт работы в проектном менеджменте.
+
+E21   Ich habe bereits Applikationen für Produktionsanlagen konzipiert.
+   RU: Я уже разрабатывал/-а прикладные программы для производственного оборудования.
+
+E22   Was hat Ihnen besonders gut an der Arbeitsstelle gefallen?
+   RU: Что Вам больше всего нравилось на этом месте работы?
+
+E23   Mir gefiel die gut aufgebaute Struktur der Firma sehr gut.
+   RU: Мне очень нравилась хорошо сформированная структура фирмы.
+
+E24   Die Arbeit war sehr abwechslungsreich.
+   RU: Работа была очень разнообразной.
+
+E25   Was hat Ihnen an Ihrem bisherigen Arbeitsplatz weniger gut gefallen?
+   RU: Что Вам не очень нравилось на прежнем месте работы?
+
+E26   Es gab keine Möglichkeit für mich, mehr Verantwortung zu über- nehmen.
+   RU: У меня не было возможности взять на себя больше ответственности.
+   RU: Акцентирование
+
+F01   Für unser Projekt benötigen wir jemanden, der sich mit der Mon- tage von Kälteanlagen auskennt.
+   RU: Для нашего проекта нам нужен кто-то, кто разбирается в монтаже холодильного оборудования.
+
+F02   Ich kenne mich da nicht so gut aus, würde aber gerne meine Kennt- nisse auf dem Gebiet vertiefen.
+   RU: В этом я не очень хорошо разбираюсь, но был/-а бы рада углубить знания в этой области.
+
+F03   Ich verfüge über besondere Kenntnisse in Metallbearbeitung.
+   RU: Я владею особыми знаниями в области металлообработки.
+
+F04   Haben Sie schon bei Montagen von Maschinenanlagen mit- gearbeitet?
+   RU: Вы уже участвовали в работах по монтажу машинных установок?
+
+F05   Ja, ich war für den Austausch von Komponenten zuständig.
+   RU: Да, я отвечал/-а за замену деталей.
+
+F06   Inwieweit sind Sie mit Kinematikanalysen vertraut?
+   RU: Насколько хорошо Вы владеете кинематическим анализом?
+
+F07   Durch meine zweijährige Beschäftigung in einer Automobilzuliefer- firma habe ich spezifische Kenntnisse in der Neuentwicklung von innovativen Modulen erworben.
+   RU: Во время моей двухлетней работы в фирме по поставке комплектующих для автомобильной промышленности я получил/-а специальные знания в области разработки инновационных модулей.
+
+F08   Wir brauchen einen Mitarbeiter, der sich gut mit Baustellenleitung im Tiefbau auskennt.
+   RU: Нам нужен сотрудник, который хорошо разбирается в управлении подземным строительством.
+
+F09   Mein Vertiefungsgebiet war Baugrundvorbereitung und Wasserhal- tung. Würde das passen?
+   RU: Областью углублённого изучения у меня была подготовка строительных площадок и водоотлив. Это подходит?
+
+F10   Ich hätte in Ihrem Unternehmen die Chance, meine Spezialkennt- nisse in Kältetechnik einzubringen.
+   RU: На Вашем предприятии я имел/-а бы возможность применить мои специальные знания по холодильной технике.
+
+F11   Wie sieht es mit Ihren Kenntnissen in den Bereichen Sicherheit und Entsorgung aus?
+   RU: Есть ли у Вас знания в области безопасности и устранения отходов?
+
+F12   Ich denke, da habe ich sehr gute Kenntnisse.
+   RU: Я думаю, что обладаю очень хорошими знаниями в этой области.
+
+F13   Ich habe einige Grundkenntnisse, allerdings müsste ich mich noch auf diesem Gebiet weiterbilden.
+   RU: У меня есть некоторые базовые знания, однако в этой области мне нужно было бы пройти дополнительное обучение.
+
+F14   Wir müssen manchmal ausgefallene Kundenwünsche berücksichti- gen, trauen Sie sich zu, diese Kunden zufriedenzustellen?
+   RU: Иногда нам приходится учитывать необычные желания клиентов. Как Вы думаете, Вы смогли бы удовлетворить таких клиентов?
+
+F15   Ich hoffe es, denn ich kenne mich gut mit der Konstruktion und Herstellung der Produkte nach internationalen Regelwerken aus.
+   RU: Надеюсь, что могу, поскольку я хорошо разбираюсь в проектировании и производстве продуктов согласно международным нормам.
+
+F16   Unsere Firma strebt an, energieeffiziente Maschinen zu produzie- ren. Könnten Sie Ihr Wissen hier einbringen?
+   RU: Наша фирма стремится к производству энергоэффективных станков. Вы могли бы применить в этом Ваши знания?
+
+F17   Ich könnte mir durchaus vorstellen, bei der Konstruktion solcher Maschinen mitzuwirken.
+   RU: Я вполне могу представить себе участие в конструировании таких станков.
+
+F18   Wie könnten die Maschinen verbessert werden?
+   RU: Каким образом можно было бы усовершенствовать станки?
+
+F19   In erster Linie müsste man kleinere Motoren entwickeln, die den Energieverbrauch senken.
+   RU: В первую очередь нужно разработать небольшие моторы, снижающие потребление энергии.
+
+F20   Ich denke, durch eine bessere Dimensionierung kann einiges opti- miert werden.
+   RU: Я думаю, что посредством улучшения размеров можно оптимировать некоторые параметры.
+
+F21   Wo liegen Ihrer Meinung nach Ihre besonderen fachlichen Stärken?
+   RU: В чём, по Вашему мнению, у Вас особые профессиональные знания?
+
+F22   Mein besonderes Interesse gilt der Installation und Sicherung der Anlagenperipherie auf Baustellen.
+   RU: Особый интерес для меня представляют установка и обеспечение безопасности периферийного оборудования на стройках.
+
+F23   Ich würde die Bereiche Maschinen- und Anlagenbau als meine besonderen Stärken bezeichnen.
+   RU: Особенно хорошими знаниями я обладаю в строительстве станков и оборудования.
+
+F24   Haben Sie an Projekten im Bereich industrielle Anlagen mit- gearbeitet?
+   RU: Вы участвовали в проектах по производственному оборудованию?
+
+F25   Ja, das war genau der Schwerpunkt meiner vorherigen Arbeit.
+   RU: Да, как раз это было основным направлением в моей прежней работе.
+
+F26   Zum Teil, ja. Ich habe mich mit Einsatzmöglichkeiten der Mikro- systemtechnik in der Energietechnik beschäftigt.
+   RU: Отчасти да. Я занимался/-ась возможностями применения микросистемной техники в области энергетической инженерии.
+
+F27   Nein, leider habe ich da keine Erfahrung.
+   RU: Нет, к сожалению, в этом у меня опыта нет.
+
+F28   Haben Sie sich schon einmal intensiv mit serviceorientierten Infor- mationssystemen beschäftigt?
+   RU: Вам уже приходилось активно заниматься информационными системами, ориентированными на сервис?
+
+F29   Nicht direkt, aber ich habe mich mit der Planung von Informations- systemen für Arztpraxen beschäftigt.
+   RU: Непосредственно – нет, но я занимался/-ась планированием информационных систем для врачебных кабинетов.
+
+F30   Könnten Sie unser Team bei der Umsetzung komplexer IT-Struktu- ren beraten?
+   RU: Вы могли бы консультировать наш коллектив при реализации сложных структур ИТ?
+
+F31   Das würde ich gerne tun. Hier könnte auch mein Wissen über Archi- vierungslösungen helfen.
+   RU: С удовольствием. В этом могут также помочь мои знания в области решений по архивированию.
+   RU: Обсуждение направлений
+
+G01 Auf welchem Gebiet haben Sie besondere Kenntnisse?
+   RU: В какой области Вы обладаете специальными знаниями?
+
+G02 Besondere Kenntnisse habe ich mir in Bezug auf ... angeeignet.
+   RU: Специальные знания я получил/-а в области...
+
+G03 Was ist Ihr Spezialgebiet?
+   RU: Какая у Вас специализация?
+
+G04 Mein Spezialgebiet ist ...
+   RU: Моя специализация...
+
+G05 Ich habe mich schwerpunktmäßig mit ... beschäftigt.
+   RU: В качестве основного направления я занимался/-ась...
+
+G06 Ich bin Experte für ...
+   RU: Я эксперт по...
+
+G07 Interessieren Sie sich auch für ...?
+   RU: Вы интересуетесь также...?
+
+G08 Ich habe ein besonderes Interesse an ...
+   RU: Я особенно интересуюсь...
+
+G09 Ich habe eine Spezialausbildung für ...
+   RU: У меня специальное образование по...
+
+G10 Auf diesem Gebiet bin ich Experte/Expertin.
+   RU: В этой области я эксперт.
+   RU: Вопросы к
+
+G11 Haben Sie noch Fragen an uns?
+   RU: У Вас есть к нам ещё вопросы?
+
+G12 Ja. Wie viele Mitarbeiter sind denn in der Abteilung beschäftigt?
+   RU: Да. Сколько сотрудников занято в отделе?
+
+G13 Insgesamt sind es 35 Mitarbeiter und Mitarbeiterinnen.
+   RU: Всего 35 сотрудников и сотрудниц.
+
+G14 Welche Aufgabenbereiche kämen im Einzelnen auf mich zu?
+   RU: Какие задачи конкретно мне нужно будет выполнять?
+
+G15 Schwerpunktmäßig handelt es sich um folgende Aufgaben: ...
+   RU: Основными являются следущие задачи:...
+
+G16 Bekomme ich Unterstützung bei der Einarbeitung?
+   RU: Мне будет оказываться поддержка при введении в должность?
+
+G17 Wir werden Ihnen in der Einarbeitungszeit einen Mitarbeiter als Ansprechpartner zuweisen.
+   RU: На период введения в должность мы прикрепим к Вам сотрудника в качестве консультанта.
+
+G18 Das ist sehr gut.
+   RU: Очень хорошо.
+
+G19 Könnte ich einen Blick in die Abteilung werfen?
+   RU: Я могу заглянуть в отдел?
+
+G20 Bieten Sie Weiterbildungsmöglichkeiten an?
+   RU: Вы предлагаете возможности повышения квалификации?
+
+G21 Ja, unsere Firma legt großen Wert auf Weiterbildung.
+   RU: Да, наша фирма придаёт большое значение повышению квалификации.
+
+G22 Das finde ich gut!
+   RU: Это хорошо!
+
+G23 Haben Sie noch weitere Fragen?
+   RU: У Вас есть ещё вопросы?
+
+G24 Ich würde gerne wissen, ob Sie Firmensprachkurse anbieten.
+   RU: Я хотел/-а бы знать, предлагаете ли Вы сотрудникам языковые курсы.
+
+G25 Unsere Mitarbeiter haben die Möglichkeit, regelmäßig In-House- Kurse zu besuchen.
+   RU: У наших сотрудников есть возможность регулярно посещать внутрифирменные курсы.
+   RU: Прощание
+
+G26 Momentan hätten wir keine weiteren Fragen. Möchten Sie noch irgendetwas wissen?
+   RU: В данный момент вопросов у нас больше нет. Вы хотели бы узнать ещё что-нибудь?
+
+G27 Im Moment nicht. Dürfte ich mich eventuell telefonisch melden, falls sich noch eine Frage ergibt?
+   RU: В данный момент нет. Я могу позвонить Вам, если у меня возникнет ещё какой-то вопрос?
+
+G28 Sehr gerne. Vielen Dank für Ihr Kommen und das interessante Gespräch.
+   RU: Да, конечно. Большое спасибо за то, что пришли, и за интересную беседу.
+
+G29 Ich bedanke mich ebenfalls. Ich hoffe, ich habe Sie von meinen Fähigkeiten überzeugen können.
+   RU: Я тоже благодарю Вас. Надеюсь, что смог/-ла убедить Вас в моих навыках.
+
+G30 Wir werden uns in den nächsten Tagen mit Ihnen in Verbindung setzen.
+   RU: Мы свяжемся с Вами в ближайшие дни.
+
+G31 Vielen Dank. Auf Wiedersehen, Frau Steiner.
+   RU: Большое спасибо. До свидания, госпожа Steiner.
+   RU: Инженерные специальности
+   RU: Строительная
+
+H01 Verwenden Sie in Ihrer Firma bei Bauplanungen eine gängige Soft-
+   RU: Ваша фирма использует обычные компьютерные программы для планирования строительства?
+
+H02 Mit unserer CAD-Software können wir 3-D-Ansichten von Bau-
+   RU: С помощью программы CAD мы можем создавать трёхмерные изображения проектируемых строений.
+
+H03 Wir müssen eine Simulation der Eingangsinformationen und der
+   RU: Нам нужно провести симуляцию входной информации и механики.
+
+H04 Mit dieser Werkstoffprüfmaschine vom Typ AIT können Zug- und
+   RU: С помощью этого прибора для испытания материалов типа AIT можно проводить тесты тяги и давления.
+
+H05 Unser Unternehmen bezieht Umweltfragen stark bei der Bau- planung mit ein.
+   RU: При планировании строительства наше предприятие уделяет большое внимание вопросам окружающей среды.
+
+H06 Das trifft sich gut, da ich mich schon länger mit dem Thema Nach- haltigkeit beschäftige.
+   RU: Это хорошо, поскольку я уже долгое время занимаюсь темой устойчивого развития.
+
+H07 Kennen Sie sich mit Materialdisposition, Baubesprechung, Abnahme und Abrechnung aus?
+   RU: У Вас есть знания в области учёта материалов, проведения совещаний по строительству, сдачи-приёмки и расчётов?
+
+H08 Ja, damit kenne ich mich ein wenig aus.
+   RU: Да, я немного разбираюсь в этом.
+
+H09 Welche Tests können wir durchführen, um die Homogenität der Bau- stoffe zu prüfen?
+   RU: Какие испытания мы можем провести, чтобы проверить однородность строительных материалов?
+
+H10 Ich denke, hier können wir eine Doppelsummenanalyse machen.
+   RU: Я думаю, для этого мы можем провести анализ с помощью двойных измерений.
+
+H11 Wir sollten unbedingt mechanische und bauphysikalische Prüfungen durchführen.
+   RU: Нам непременно нужно провести механические и строительно-физические испытания.
+
+H12 Was muss zur Überprüfung des Brückenbaus Ihrer Meinung nach besonders beachtet werden?
+   RU: На что, по Вашему мнению, необходимо обращать особое внимание при проверке строительства мостов?
+
+H13 Zur Brückenüberprüfung müssen unter anderem Tragfähigkeit,
+   RU: При проверке мостов в числе прочего необходимо обращать внимание на несущую способность, гидроизоляцию, водоотвод, деформации и устойчивость против коррозии.
+
+H14 Welche Fertigungsverfahren werden angewendet?
+   RU: Какие технологические методы применяются?
+
+H15 Wir bevorzugen maschinelle Fertigungsverfahren.
+   RU: Мы отдаём предпочтение механическим технологиям производства.
+
+H16 Können wir für die Baustoffe Garantien geben?
+   RU: Мы можем давать гарантии на строительные материалы?
+
+H17 Ja, aber die Beständigkeit der Baustoffe muss geprüft werden.
+   RU: Да, но стойкость строительных материалов должна подвергаться проверке.
+
+H18 Durch den Baustoff wird ein gutes Klima erreicht.
+   RU: Этот строительный материал позволяет создать хорошие климатические условия.
+
+H19 Die Verwendung des Betons garantiert eine lange Lebensdauer des Bauwerks.
+   RU: Использование бетона гарантирует долгий срок службы строения.
+
+H20 Haben Sie die Länge des Tunnels berechnet?
+   RU: Вы рассчитали длину туннеля?
+
+H21 Die Gesamtlänge des Tunnels mit Rampen beträgt 688 m.
+   RU: Общая длина туннеля, включая рампы, составляет 688 м.
+
+H22 Können Sie mir etwas Genaueres über die Projektplanung sagen?
+   RU: Вы можете дать мне более точную информацию о планировании проекта?
+
+H23 Das Projekt gliedert sich in zwei Teile: Entwicklung eines Entwurf- modells und Ausarbeitung eines Prognosemodells.
+   RU: Проект состоит из двух частей: создание проектной модели и разработка прогнозной модели.
+
+H24 Bei der Fertigungsplanung müssen geeignete Materialien, Verfahren und Verfahrensparameter ausgewählt werden.
+   RU: При планировании производства необходимо выбирать соответствующие материалы, технологии и технологические параметры.
+
+H25 Bei der Einrichtung der Maschinenanlage müssen die Kosten sorg- fältig geprüft werden.
+   RU: При наладке машинной установки необходимо тщательно проверять расходы.
+
+H26 Welche Rohmaterialien können wir hier verwenden?
+   RU: Какое сырьё мы можем использовать здесь?
+
+H27 Als Rohmaterial eignet sich am besten gesintertes Metall.
+   RU: В качестве сырья лучше всего подходит спечённый металл.
+
+H28 Was sind denn Gesteinskörnungen?
+   RU: Что такое зернистый заполнитель?
+
+H29 Das ist ein neuer Begriff. Früher gab es unterschiedliche Bezeich- nungen, wie Zuschlagstoffe oder Zuschläge.
+   RU: Это новое понятие. Раньше использовались разные названия, например, заполнители или добавки.
+
+H30 Was sind die Vorteile, wenn Kies verwendet wird?
+   RU: В чём приемущество использования гравия?
+
+H31 Der Kies saugt kein Wasser, dadurch ist der Wasseranspruch geringer.
+   RU: Гравий не впитывает воду, благодаря чему снижается потребность в воде.
+
+H32 Welche Stahlfasertypen eignen sich besonders zur Vermeidung von Rissen und Verformungen im Beton?
+   RU: Какие типы стального волокна особенно хорошо подходят для предотвращения трещин и деформаций в бетоне?
+
+H33 Ich schlage Drahtfasern als Material vor, so kann die Betonmatrix besser verankert werden.
+   RU: В качестве материала я предлагаю проволочные волокна: так можно лучше закрепить бетон-матрицу.
+
+H34 Wir nutzen bewährte Verfahren zur Prüfung der Zuverlässigkeit von tragfähigem Baumaterial.
+   RU: Мы применяем оправдавшие себя методы проверки надёжности несущего строительного материала.
+
+H35 Wo finde ich Informationen für den Entwickler von Maschinen und Anlagen?
+   RU: Где я могу найти информацию для разработчиков машин и установок?
+
+H36 Sie finden die Informationen in der VDI/VDE-Richtlinie 3850.
+   RU: Информацию Вы найдёте в директиве 3850 Союза немецких инженеров и Союза немецких электротехников.
+
+H37 Die neuen Technologien erfordern übersichtliche Bediensysteme für Maschinen.
+   RU: Новые технологии требуют простых и понятных систем управления для машин.
+
+H38 Ist der Einsatz von Fertigteilen beim Bau des neuen Hochhauses sinnvoll?
+   RU: Целесообразно ли использование готовых элементов в строительстве нового высотного дома?
+
+H39 Sicher. Wenn wir Fertigteile verwenden, kommt der Bau schneller voran.
+   RU: Конечно. Если использовать готовые элементы, строительство будет продвигаться быстрее.
+   RU: Электротехника
+
+I01   Können Sie mir bitte die technischen Unterlagen geben?
+   RU: Вы не могли бы дать мне техническую документацию?
+
+I02   Kann ich Ihnen die Dokumente als Anhang mailen oder möchten Sie einen Ausdruck?
+   RU: Я могу выслать Вам документы по электронной почте в виде приложения или Вам нужна распечатка?
+
+I03   Wie können wir die technischen Abläufe verbessern?
+   RU: Как мы можем улучшить технические процессы?
+
+I04   Das sollte durch den Einsatz einer geeigneten Hard- und Software zur Unterstützung systemspezifischer Abläufe möglich sein.
+   RU: Это должно быть возможным путём использования соответствующего аппаратного и программного обеспечения по поддержке специальных системных процессов.
+
+I05   Könnten Sie die Testdurchläufe überwachen? Wir benötigen jemanden, der Testergebnisse systematisch prüft.
+   RU: Вы могли бы вести наблюдение за испытаниями? Нам нужен кто-то, кто систематически проверял бы результаты тестов.
+
+I06   Ja, ich kann diese Aufgabe übernehmen.
+   RU: Да, это задание я могу взять на себя.
+
+I07   Ich bin mir nicht ganz sicher, ob ich das machen kann.
+   RU: Я не вполне уверен/-а, могу ли я это.
+
+I08   Könnten Sie bis nächste Woche ein Konzept für elektrische Funktionsprüfungen erstellen?
+   RU: Вы могли бы до следующей недели разработать концепцию испытаний функционирования электрики?
+
+I09   Das könnte schwierig werden, da ich noch ein anderes Projekt abschließen muss.
+   RU: Это, наверное, будет сложно, так как я должен/-на ещё завершить другой проект.
+
+I10   Ja, das müsste ich hinbekommen.
+   RU: Да, я должен/-на справиться с этим.
+
+I11   Wie erstellen Sie Ihre Messberichte über Emissionen?
+   RU: Как Вы составляете протоколы измерений по выбросам?
+
+I12   Wir erstellen sie durch Messungen, Kalibrierungen sowie Funktions- prüfungen.
+   RU: Мы составляем их посредством измерений, калибровок, а также функциональных испытаний.
+
+I13   Wurde die Zuverlässigkeit der Elektroinstallation geprüft?
+   RU: Проводилась ли проверка надёжности электромонтажа?
+
+I14   Ja, wir haben bereits Tests dazu durchgeführt.
+   RU: Да, мы уже провели соответствующие испытания.
+
+I15   Wir sind noch dabei, die Schwachstellen der Elektroinstallation herauszufinden.
+   RU: Мы ещё занимаемся выявлением недостатков в электромонтаже.
+
+I16   Mit dem System On-Board-Diagnose können Leistungsdaten gespei- chert werden.
+   RU: Встроенная система диагностирования позволяет сохранять мощностные показатели.
+
+I17   Unsere Techniker haben uns mitgeteilt, dass es Probleme mit der Spannung gibt.
+   RU: Наши техники сообщили нам, что есть проблемы с напряжением.
+
+I18   Können Sie mir bitte ein Spannungsmessgerät besorgen? Ich muss etwas überprüfen.
+   RU: Вы не могли бы найти для меня вольтметр? Мне нужно кое-что проверить.
+
+I19   Natürlich. Bitte warten Sie einen Moment.
+   RU: Конечно. Подождите секунду.
+
+I20   Welcher Energieversorgung geben wir den Vorrang?
+   RU: Какому виду энергоснабжения мы отдаём приоритет?
+
+I21   Wir ziehen die elektrische Energieversorgung der konventionell erzeugten Energie vor.
+   RU: Мы предпочитаем электроэнергетику традиционным методам получения энергии.
+
+I22   Welches Potenzial haben Pumpspeicherkraftwerke?
+   RU: Каким потенциалом обладают насосные гидроаккумулирующие станции?
+
+I23   Aufgrund der geologischen Bedingungen ist das Potenzial begrenzt.
+   RU: На основании геологических условий потенциал ограничен.
+
+I24   Welche Aufgaben stehen jetzt an?
+   RU: Какие задания должны быть выполнены сейчас?
+
+I25   Wir müssen eine Wirtschaftlichkeitsberechnung zu regenerativen Energien erstellen.
+   RU: Мы должны составить расчёт экономической эффективности возобновляемых источников энергии.
+
+I26   Wer ist zuständig für die Gestaltung von Hochfrequenzschaltungen?
+   RU: Кто отвечает за конструктивное оформление высокочастотных цепей?
+
+I27   Dafür ist Frau Adamow zuständig.
+   RU: За это отвечает госпожа Adamow.
+
+I28   Frau Adamow, das ist doch in Ordnung für Sie?
+   RU: Госпожа Adamow, Вы же согласны с этим?
+
+I29   Ja. Ich übernehme den Auftrag gerne.
+   RU: Да. Я буду рада выполнить это задание.
+
+I30   Bei der Simulation ist ein Fehler aufgetreten.
+   RU: Во время симуляции была установлена ошибка.
+
+I31   Das ist nicht gut. Was ist passiert?
+   RU: Это нехорошо. Что случилось?
+
+I32   Die Kabel wurden beschädigt.
+   RU: Были повреждены кабели.
+
+I33   Die elektrischen Verbindungen waren fehlerhaft.
+   RU: Были ошибки в электрических соединениях.
+
+I34   Was können wir machen, um die Zuverlässigkeit der Steuergeräte zu erhöhen?
+   RU: Что мы можем сделать, чтобы повысить надёжность приборов управления?
+
+I35   Wir sollten eine umfangreiche Diagnosesoftware einsetzen.
+   RU: Нам следует использовать комплексную диагностическую программу.
+
+I36   Wie schätzen Sie das neue Verfahren ein, Frau Vlado?
+   RU: Как Вы оцениваете новую технологию, госпожа Vlado?
+
+I37   Ich denke, das Verfahren zur Fertigungssteuerung ist bis jetzt zuverlässig.
+   RU: Я думаю, что до сих пор технология управления производством была надёжна.
+
+I38   Im Hinblick auf die Zuverlässigkeit müssten wir noch einige Tests durchführen.
+   RU: В отношении надёжности нам следовало бы провести ещё некоторые испытания.
+
+I39   Die Anwendungsgebiete für das neue Diagnosesystem sind vielfältig.
+   RU: Области применения новой диагностической системы разнообразны.
+
+I40   Der Frequenzbereich ist stabil.
+   RU: Частотный диапазон стабилен.
+
+I41   Die Leistungssteigerung basiert auf einem zusätzlichen Druck- unterschied.
+   RU: Увеличение мощности основывается на дополнительном перепаде давления.
+
+I42   Der Sekundärwiderstand wird am Hochspannungsausgang gemessen.
+   RU: Вторичное сопротивление измеряется по выходу высокого напряжения.
+
+I43   Die Betriebsbedingungen sind momentan optimal, nicht wahr, Herr Canto?
+   RU: Условия эксплуатации в настоящий момент оптимальны, не так ли, господин, Canto?
+
+I44   Ja, wir konnten sie durch eine Verbesserung der Mikroelektronik optimieren.
+   RU: Да, мы смогли оптимировать их посредством улучшения микроэлектроники.
+
+I45   Wir benötigen noch Elektroinstallationsmaterial: Schalter, Steck- dosen, Leitungen und Kabel.
+   RU: Нам нужен ещё материал для электромонтажа: переключатели, розетки, провода и кабель.
+
+I46   Brauchen wir nicht auch noch Verteiler?
+   RU: А распределители нам, наверное, тоже ещё нужны?
+
+I47   Oh, die hatte ich vergessen, natürlich brauchen wir die auch.
+   RU: О, я про них забыл/-а, конечно, они нам тоже нужны.
+
+I48   Bitte überprüfen Sie die Spannung vor Inbetriebnahme.
+   RU: Пожалуйста, перед вводом в эксплуатацию проверьте напряжение.
+
+I49   Wann soll die Erstellung der Schaltpläne fertig sein?
+   RU: Когда будут готовы электрические схемы?
+
+I50   Ich denke, nächste Woche sollte in Ordnung sein.
+   RU: Я думаю, на следующей неделе.
+
+I51   Die Erstellung von Prüfsequenzen ist durchgeführt.
+   RU: Построение тестовой последовательности проведено.
+
+I52   Wir arbeiten an intelligenten Verbindungen zwischen Hard- und Software.
+   RU: Мы работаем над интеллектуальными связями между аппаратным и программным обеспечением.
+
+I53   Können wir eine Simulation durchführen?
+   RU: Мы можем провести симуляцию?
+
+I54   Derzeit leider nicht, wir haben noch nicht alles vorbereitet.
+   RU: В настоящий момент, к сожалению, нет. Мы ещё не всё подготовили.
+   RU: Машиностроение
+
+J01   Herr Mouskuri, könnten Sie bitte noch die Simulation für den Fertigungsprozess durchführen?
+   RU: Господин Mouskuri, Вы не могли бы ещё провести симуляцию производственного процесса?
+
+J02   Das kann ich gerne tun. Bis wann brauchen Sie die Ergebnisse?
+   RU: С удовольствием. Когда Вам нужны результаты?
+
+J03   Es reicht, wenn ich den Bericht nächste Woche vorliegen habe.
+   RU: Будет достаточно, если я получу отчёт на следующей неделе.
+
+J04   Frau Jablonski, könnten Sie bitte die Entwürfe für neue mechani- sche Komponenten schicken?
+   RU: Госпожа Jablonski, Вы не могли бы выслать чертежи новых механических компонентов?
+
+J05   Wird sofort erledigt, Herr Zimmermann.
+   RU: Сейчас, господин Zimmermann.
+
+J06   Wir sollten den Wirkungsgrad unserer Maschinen verbessern. Was könnten wir tun?
+   RU: Нам следует улучшить степень эффективности наших машин. Что мы можем сделать?
+
+J07   Am besten wäre es, wenn wir Konstruktionen aus Edelstahl anfertigen würden.
+   RU: Лучше всего было бы изготовить конструкции из благородной стали.
+
+J08   Edelstahl wäre als Komponente günstiger als Aluminium, dessen Produktion sehr viel Energie benötigt.
+   RU: В качестве компонента благородная сталь дешевле алюминия, производство которого требует больших затрат энергии.
+
+J09   Wo stellen wir unsere neuen Werkzeugmaschinen aus?
+   RU: Где мы выставим наши новые станки?
+
+J10   Unsere separate Maschinenhalle eignet sich gut dafür.
+   RU: Для этого хорошо подходит наш отдельный машинный зал.
+
+J11   Unsere Firma legt Wert darauf, dass Maschinentechnik und -systeme keine ungünstigen Kostenentwicklungen haben.
+   RU: Наша фирма придаёт важное значение тому, чтобы у машинной техники и систем не было отрицательной динамики затрат.
+
+J12   Können Sie die Kostenentwicklung für die letzten zwei Quartale abschätzen?
+   RU: Мы можем спрогнозировать динамику расходов на следующие два квартала?
+
+J13   Da müsste ich noch einmal genauer nachschauen.
+   RU: Мне нужно ещё раз поточнее проверить.
+
+J14   In den letzten beiden Quartalen verlief die Kostenentwicklung etwas günstiger als im Vergleichszeitraum des letzten Jahres.
+   RU: За последние два квартала динамика расходов была немного лучше, чем за аналогичный период прошлого года.
+
+J15   Ich denke, wir müssen auch die Zuverlässigkeit und Belastbarkeit berücksichtigen.
+   RU: Я думаю, нам также нужно учитывать надёжность и допускаемую нагрузку.
+
+J16   Wir sollten neue Technologien berücksichtigen und die Bauteile mit Mikrozerspanung anfertigen.
+   RU: Нам следует принять во внимание новые технологии и изготавливать элементы с помощью микрорезания.
+
+J17   Der Kunde wünscht einen Bagger, dessen Motor mit biologisch abbaubaren Hydraulikölen betrieben wird.
+   RU: Клиент желает экскаватор с мотором, работающим с биоразлагаемыми гидравлическими маслами.
+
+J18   Unsere 22-Tonnen-Bagger erfüllen alle Anforderungen, außerdem sind sie nahezu unverwüstlich.
+   RU: Наши 22-тонные экскаваторы отвечают всем требованиям, кроме этого они могут служить почти вечно.
+
+J19   Derzeit haben wir solche Bagger leider nicht zur Verfügung.
+   RU: К сожалению, сейчас таких экскаваторов у нас в наличии нет.
+
+J20   Wir haben die technischen Änderungen an den Maschinen nun durchgeführt.
+   RU: Мы произвели технические изменения в станках.
+
+J21   Sollten wir nicht einen Testlauf durchführen?
+   RU: Нам, наверное, нужно провести испытание?
+
+J22   Könnten Sie bitte sicherstellen, dass der Testlauf gewissenhaft durchgeführt wird?
+   RU: Вы можете проследить, чтобы испытание было проведено добросовестно?
+
+J23   Selbstverständlich, ich kümmere mich darum.
+   RU: Разумеется, я займусь этим.
+
+J24   Wie verläuft der Testlauf der neuen Maschinenanlage?
+   RU: Как проходит испытание новой машинной установки?
+
+J25   Morgen beginnt die letzte Testphase.
+   RU: Завтра начинается последняя фаза испытания.
+
+J26   Das ist gut, wir liegen im Zeitplan.
+   RU: Это хорошо, мы идём по графику.
+
+J27   Die Maschinennutzungszeit wird am Montag gemessen.
+   RU: Измерение срока эксплуатации машины будет проведено завтра.
+
+J28   Was wird noch für die Realisierung des neuen Projekts benötigt?
+   RU: Что ещё необходимо для реализации нового проекта?
+
+J29   Wir brauchen Sondermaschinen für das Tiefbohrverfahren.
+   RU: Нам нужны специальные машины для метода глубокого бурения.
+
+J30   Für das neue Bohrverfahren verwenden wir keine alten Maschinen.
+   RU: Для нового метода бурения старые машины мы не используем.
+
+J31   Wir müssen darauf achten, dass die Turbinen des Kraftwerks keine Barrieren für Fische bilden.
+   RU: Нам нужно следить за тем, чтобы турбины электростанции не создавали барьеров для рыб.
+
+J32   Zum Schutz der Fische werden Fischtreppen eingebaut.
+   RU: Для защиты рыб будут установлены лестничные рыбоходы.
+
+J33   Die Pelton-Turbinen eignen sich gut für kleine Wassermengen.
+   RU: Турбины Пельтона хорошо подходят для небольших объёмов воды.
+
+J34   Wir müssen abschließend noch den Ist-Zustand ermitteln und den Soll-Zustand beschreiben.
+   RU: В завершение нам нужно ещё определить фактическое состояние и описать заданное состояние.
+
+J35   Was ist aus den Plänen für die neue automatisierte Produktionslinie geworden?
+   RU: Что получилось из схем новой автоматизированной производственной линии?
+
+J36   Daraus ist leider noch nichts geworden. Wir müssen erst noch die Einsatzmöglichkeiten prüfen.
+   RU: Пока, к сожалению, ничего. Нам нужно сначала проверить возможности применения.
+
+J37   Was denken Sie, sollten wir in unser Angebot auch Leasing- maschinen aufnehmen?
+   RU: Как Вы думаете, нам следует включить в наше предложение машины, сдаваемые в лизинг?
+
+J38   Ich denke, das ist eine gute Alternative zum Gerätekauf.
+   RU: Я думаю, это хорошая альтернатива покупке приборов.
+
+J39   Bei der Materialauswahl und der Fertigungsgenauigkeit sollten wir Experten hinzuziehen.
+   RU: Для выбора материала и для точности изготовления нам следует привлечь экспертов.
+
+J40   Bei der Herstellung der Handbücher für unsere Maschinen dürfen wir die technischen Unterlagen nicht vergessen.
+   RU: При составлении руководств по нашим машинам нельзя забывать о технической документации.
+
+J41   Wie können wir das Korrosionsproblem bei unseren Gasturbinen beheben?
+   RU: Как мы можем устранить проблему коррозии газовых турбин?
+
+J42   Wir sollten die Beschichtung der Schaufeln ersetzen.
+   RU: Нам следует заменить покрытие ковшей.
+   RU: Информатика
+
+K01 Unsere Abteilung hat den Auftrag, Softwarebausteine für eine Robotersimulation zu entwickeln.
+   RU: Наш отдел получил задание разработать элементы программного обеспечения для симуляции робота.
+
+K02 Das ist ein interessanter Auftrag. Welche Aufgabe soll ich dabei übernehmen?
+   RU: Это интересное задание. Какую задачу должен/-на выполнить я?
+
+K03 Sie könnten zunächst einmal ein Fachkonzept erstellen und fest- legen, welche Operationen der Roboter ausführen soll.
+   RU: Сначала Вы можете разработать специальную концепцию и задать операции, которые должен выполнять робот.
+
+K04 Gut, ich werde eine Planungsskizze anfertigen.
+   RU: Хорошо, я подготовлю набросок проекта.
+
+K05 Welchen Fenstermanager halten Sie für geeignet?
+   RU: Как Вы считаете, какой менеджер окон подходит?
+
+K06 Ich denke, dass der Fenstermanager BoxOpen gut geeignet ist.
+   RU: Я думаю, что хорошо подходит менеджер окон BoxOpen.
+
+K07 Sehen Sie Vorteile in grafischen Benutzeroberflächen?
+   RU: Вы видите приемущества в графическом интерфейсе пользователя?
+
+K08 Ja, durchaus. Grafische Benutzeroberflächen sind übersichtlich aufgebaut.
+   RU: Да, вполне. Графические интерфейсы выстроены наглядно.
+
+K09 Die Einführung von Touchscreen-Monitoren erleichtert die intuitive Bedienung.
+   RU: Введение сенсорных мониторов облегчает интуитивную понятность.
+
+K10 Sollten wir neben der zentralen Benutzerverwaltung auch abteilungsspezifische Gruppen einrichten?
+   RU: Следует ли нам наряду с центральным управлением пользователями также создать специальные группы по отделам?
+
+K11 Ja, das wäre für unsere Administration eine Erleichterung, da wir über 100 Benutzer haben.
+   RU: Да, это облегчило бы работу нашей администрации, так как у нас более 100 пользователей.
+
+K12 Standardeinstellungen tragen zur Vereinheitlichung bei.
+   RU: Стандартные настройки способствуют унификации.
+
+K13 Woran arbeiten Sie gerade genau, Frau Jakobowski?
+   RU: Над чем Вы сейчас работаете, госпожа Jakobowski?
+
+K14 Ich bin mit der Entwicklung eines hochmodernen Sensornetzes beauftragt und habe alles genau dokumentiert.
+   RU: Мне была поручена разработка сверхсовременной сенсорной сети, и я всё с точностью задокументировала.
+
+K15 Haben Sie sich schon Gedanken über die Gestaltung unserer Webseite gemacht?
+   RU: Вы уже подумали о дизайне нашего интернет-сайта?
+
+K16 Die Struktur und Gestaltung der Webseite sollte nutzerfreundlich sein.
+   RU: Структура и дизайн нашего интернет-сайта должны быть удобными для пользователя.
+
+K17 Webapplikationen werden in die Prozesse unseres Unternehmens eingebunden.
+   RU: Веб-приложения будут интегрированы в процессы нашего предприятия.
+
+K18 Wie kann die Webapplikation bei der Problemlösung helfen?
+   RU: Каким образом веб-приложения могут помочь в решении проблем?
+
+K19 Unsere Firma verwendet Cloud Computing für eine flexible Daten- verarbeitung.
+   RU: Наша фирма использует облачную систему для более гибкой обработки данных.
+
+K20 Welche Methode des Softwareengineering setzen Sie ein?
+   RU: Какую методологию разработки программного обеспечения Вы применяете?
+
+K21 Wir verwenden die agile Methode Scrum.
+   RU: Мы применяем гибкую методологию Scrum.
+
+K22 Können wir bei dem Projekt auf Standardsoftware zurückgreifen?
+   RU: Можем ли мы в этом проекте пользоваться стандартной программой?
+
+K23 Ja, das geht, aber wir müssen die Software für unsere Anforderun- gen konfigurieren.
+   RU: Да, это возможно, но нам нужно сконфигурировать программу в соответствии с нашими критериями.
+   RU: На новом месте работы
+   RU: Приветствие коллег
+
+L01   Im Namen unseres Unternehmens darf ich Sie herzlich begrüßen, Herr Radu.
+   RU: Позвольте от имени нашего предприятия сердечно поприветствовать Вас, господин Radu.
+
+L02   Vielen Dank für den netten Empfang, Frau Steiner.
+   RU: Большое спасибо за радушный приём, госпожа Steiner.
+
+L03   Sie sind Herr Radu, nicht wahr? Schön, dass Sie unser Team verstärken.
+   RU: Вы господин Radu, не так ли? Прекрасно, что Вы присоединились к нашему коллективу.
+
+L04   Ich freue mich auch sehr darüber.
+   RU: Я тоже очень этому рад.
+
+L05   Auf eine gute Zusammenarbeit!
+   RU: За плодотворное сотрудничество!
+
+L06   Herzlichen Dank für den freundlichen Empfang!
+   RU: Большое спасибо за любезный приём!
+   RU: Трудности при
+
+L07   Darf ich hier noch einmal nachfragen?
+   RU: Можно мне ещё раз спросить?
+
+L08   Würden Sie mir bitte den Vorgang noch einmal erklären?
+   RU: Вы не могли бы ещё раз объяснить мне процесс?
+
+L09   Ja, natürlich.
+   RU: Да, конечно.
+
+L10   Bitte noch einmal von vorne, ich habe das nicht verstanden.
+   RU: Пожалуйста, ещё раз с начала, я не понял/-а.
+
+L11   Kein Problem, wir gehen alles noch mal durch.
+   RU: Без проблем, мы ещё раз всё пройдём.
+
+L12   Tut mir leid, diesen Begriff höre ich heute zum ersten Mal. Was ist das?
+   RU: Мне очень жаль, это понятие я слышу сегодня в первый раз. Что это?
+
+L13   Könnten Sie das bitte buchstabieren?
+   RU: Вы не могли бы продиктовать это по буквам?
+
+L14   Wie spricht man das aus?
+   RU: Как это произносится?
+
+L15   Können Sie mir folgen?
+   RU: Вы меня понимаете?
+
+L16   Danke, jetzt habe ich alles verstanden.
+   RU: Спасибо, теперь я всё понял/-а.
+
+L17   Gut, dann habe ich das also richtig verstanden.
+   RU: Хорошо, значит, я это правильно понял/-а.
+
+L18   Welche Arbeitsaufgaben umfasst mein Tätigkeitsgebiet?
+   RU: Какие задачи включает в себя моя сфера деятельности?
+
+L19   Ihr Aufgabenbereich umfasst vor allem die Projektierung technischer Systeme.
+   RU: Ваша сфера деятельности включает в себя, прежде всего, проектирование систем.
+   RU: Компетенции и
+
+L20   Wer ist für ... zuständig?
+   RU: Кто отвечает за...?
+
+L21   Sie können sich an einen Mitarbeiter der Abteilung M088 wenden.
+   RU: Вы можете обратиться к сотруднику отдела М088.
+
+L22   Können Sie mir einen Ansprechpartner für ... nennen?
+   RU: Вы можете назвать мне ответственного сотрудника по...?
+
+L23   An wen kann ich mich wenden, wenn das Internet nicht funktio- niert?
+   RU: К кому мне обращаться, если не работает Интернет?
+
+L24   Frau Alfaro ist verantwortlich für das Netzwerk.
+   RU: За сеть отвечает госпожа Alfaro.
+
+L25   Sie können sich an Frau Alfaro wenden.
+   RU: Вы можете обратиться к госпоже Alfaro.
+
+L26   Ich habe hier ein technisches Problem. Wen frage ich da am besten?
+   RU: У меня возникла техническая проблема. Кого мне лучше всего спросить?
+
+L27   Die Lösung technischer Probleme übernehmen die Mitarbeiter in der Abteilung T08.
+   RU: Решениями технических проблем занимаются сотрудники отдела Т08.
+
+L28   Wer stellt den Kontakt zu den Zulieferern her?
+   RU: Кто устанавливает контакт с поставщиками?
+
+L29   Am besten fragen Sie in unserem Hauptbüro nach.
+   RU: Лучше всего спросить в нашем головном офисе.
+
+L30   Wer ist Ansprechpartner für die technischen Sicherheitssysteme?
+   RU: Кто является ответственным сотрудником по техническим системам безопасности?
+
+L31   Hierfür sind die Mitarbeiter der Abteilung TeSi zuständig.
+   RU: За это отвечают сотрудники отдела технической поддержки и безопасности.
+
+L32   Für juristische Fragen ist unser Hausjurist, Herr Wollmann, zuständig.
+   RU: За юридические вопросы отвечает наш юрист, господин Wollmann.
+
+L33   Welche Abteilung führt Analysen zum Verkauf durch?
+   RU: Какой отдел ведёт анализ продаж?
+
+L34   Welche Aufgabenbereiche werden von der IT-Abteilung übernommen?
+   RU: Какие задачи выполняет ИТотдел?
+
+L35   Die IT übernimmt folgende Aufgaben: ...
+   RU: ИТ-отдел выполняет следующие задачи:...
+   RU: Где находится...?
+
+M01 Die Küche befindet sich im Erdgeschoss.
+   RU: Кухня находится на первом этаже.
+
+M02 Gibt es in der Küche einen Kaffeeautomaten?
+   RU: Есть ли на кухне кофейный автомат?
+
+M03 Ja, ich zeige Ihnen, wie man ihn bedient.
+   RU: Да, я покажу Вам, как им пользоваться.
+
+M04 Sie finden die Kantine in dem Anbau aus Glas, gleich neben dem Eingangsbereich.
+   RU: Столовую Вы найдёте в пристройке из стекла прямо у входа.
+
+M05 Wann hat die Kantine geöffnet?
+   RU: В какие часы работает столовая?
+
+M06 Es gibt auch noch eine Cafeteria.
+   RU: Кроме этого есть ещё кафетерий.
+
+M07 Wo finden die wöchentlichen Besprechungen statt?
+   RU: Где проводятся еженедельные совещания?
+
+M08 Unsere Besprechungen finden in Raum 232 statt.
+   RU: Наши совещания проходят в зале 232.
+
+M09 Wo ist der Kopierraum?
+   RU: Где копировальное помещение?
+
+M10 Im ersten Stock, am Ende des Korridors.
+   RU: На втором этаже, в конце коридора.
+
+M11 In welche Abteilung möchten Sie?
+   RU: В какой отдел Вам нужно?
+
+M12 Ich möchte zur Personalabteilung.
+   RU: Мне нужно в отдел кадров.
+
+M13 Wo befindet sich die Instandhaltungswerkstatt?
+   RU: Где находится мастерская по техническому обслуживанию?
+
+M14 Sie finden sie im Seitenbau dieses Gebäudes in der 11. Etage, Raum 1118.
+   RU: Вы найдёте её в боковой пристройке этого здания на 12 этаже, комната 1118.
+   RU: Вопросы по оснащению
+
+M15 Ihren Mantel könnten Sie im Eingangsbereich aufhängen.
+   RU: Пальто Вы можете повесить в вестибюле.
+
+M16 Gibt es hier Schränke für persönliche Dinge?
+   RU: Есть ли здесь шкафы для личных вещей?
+
+M17 Nein, Schränke stehen unseren Mitarbeitern nicht zur Verfügung, Sie können aber ein Schließfach beantragen.
+   RU: Нет, нашим сотрудникам шкафы не предоставляются, но Вы можете подать заявление на ячейку.
+
+M18 Die Schließfächer sind im Erdgeschoss. Einen Schlüssel können Sie beim Hausmeister bekommen.
+   RU: Ячейки находятся на первом этаже. Ключ Вы можете взять у завхоза.
+
+M19 Im Erdgeschoss gibt es auch einen Duschraum für Mitarbeiter.
+   RU: На первом этаже также есть душевая для сотрудников.
+
+M20 Wie sieht es mit der IT-Ausstattung in der Firma aus?
+   RU: Насколько хорошо фирма оснащена ИТ?
+
+M21 Welche Software steht mir zur Verfügung?
+   RU: Какой программой я буду пользоваться?
+
+M22 Unseren Mitarbeitern wird eine aktuelle IT-Arbeitsumgebung zur Verfügung gestellt.
+   RU: Нашим сотрудникам предоставляется рабочая среда, оснащённая актуальными ИТ.
+
+M23 Bekomme ich auch ein Tablet oder Laptop für die Arbeit unter- wegs?
+   RU: Мне выдадут также планшет или лэптоп для работы в дороге?
+
+M24 Erhalten Mitarbeiter ein Firmenmobilfunkgerät?
+   RU: Фирма предоставляет сотрудникам приборы сотовой связи?
+
+M25 Ja, wir stellen Mobilfunkgeräte und Tablets zur Verfügung.
+   RU: Да, мы предоставляем приборы сотовой связи и планшеты.
+
+M26 Wenn Sie Büromöbel bestellen wollen, müssen Sie mit Ihrem
+   RU: Если Вы захотите заказать офисную мебель, Вам нужно обсудить это с Вашим начальником.
+   RU: Вопросы и предоставление информации по специальному оборудованию
+
+N01 Gibt es hier Spezialeinrichtungen zum Testen der Turbinen?
+   RU: Здесь есть специальные устройства для испытания турбин?
+
+N02 Nein, die Turbinen werden an einem anderen Standort getestet.
+   RU: Нет, испытания турбин проходят на другой производственной площадке.
+
+N03 Wo werden die Montagen durchgeführt?
+   RU: Где проводятся монтажные работы?
+
+N04 Auf unserem Firmengelände befinden sich zwei große Montage- hallen.
+   RU: На территории фирмы расположено два больших монтажных цеха.
+
+N05 Wie viele Transformatoren befinden sich in der Hochspannungs- halle?
+   RU: Сколько трансформаторов находится в помещении для аппаратуры высокого напряжения?
+
+N06 Dort gibt es vier Transformatoren.
+   RU: Там есть четыре трансформатора.
+
+N07 Verfügt Ihre Firma über Standardprüfstände?
+   RU: В Вашей фирме есть стандартные испытательные стенды?
+
+N08 Ja, neben vielen anderen Spezialeinrichtungen haben wir auch Standardprüfstände.
+   RU: Да, наряду с большим количеством прочего специального оборудования у нас также есть стандартные испытательные стенды.
+
+N09 Gibt es hier Versuchseinrichtungen für elektrochemische Energie- technik?
+   RU: Здесь есть испытательные установки для электрохимической энергетики?
+
+N10 Ja, natürlich. Obendrein haben wir noch Versuchseinrichtungen an Standorten in anderen europäischen Ländern.
+   RU: Да, конечно. Кроме этого у нас есть испытательные установки на площадках в других европейских странах.
+
+N11 Gibt es in Ihrer Firma eine Einrichtung für Biotechnologie?
+   RU: Есть ли в Вашей фирме прибор для биотехнологии?
+
+N12 Ja, selbstverständlich, wir haben sogar modernste Geräte, etwa einen Genetic Analyser 3880.
+   RU: Да, разумеется, у нас есть даже самые современные приборы, например, генетический анализатор 3880.
+
+N13 Besitzt Ihr Institut einen betriebseigenen Röntgengenerator?
+   RU: У Вашего института есть собственный рентгеновский генератор?
+
+N14 Derzeit leider noch nicht, aber wir wollen in absehbarer Zeit einen bestellen.
+   RU: Сейчас, к сожалению, нет, но в обозримом будущем мы планируем заказать один.
+
+N15 Wo werden die verbrauchten Materialien entsorgt?
+   RU: Где ликвидируются использованные материалы.
+
+N16 Die Entsorgung übernimmt eine Spezialfirma.
+   RU: Устранением занимается специальная фирма.
+
+N17 Wie alt sind die Laboreinrichtungen im Durchschnitt?
+   RU: Какой средний возраст у лабораторного оборудования?
+
+N18 Die Laboreinrichtungen sind bei uns immer auf dem modernsten Stand.
+   RU: Наше лабораторное оборудование всегда находится на самом современном уровне.
+
+N19 Entsprechen die technischen Einrichtungen den Anforderungen von Maschinenrichtlinien?
+   RU: Отвечает ли техническое оборудование требованиям директив по машиностроению?
+
+N20 Voll und ganz.
+   RU: Целиком и полностью.
+
+N21 Haben Sie einen Sicherheitsbeauftragten? – Ja, das ist Herr Molnar.
+   RU: Есть ли у Вас уполномоченный по технике безопасности? – Да, это господин Molnar.
+   RU: Процессы в фирме
+
+N22 In welchen Abständen können Bestellungen für Materialien und
+   RU: С какими интервалами можно заказывать материалы и приборы?
+
+N23 Zweimal im Jahr können Sie angeben, was Sie an Materialien und
+   RU: Два раза в год Вы можете указывать, какие материалы и приборы Вам нужны.
+
+N24 Die Mitarbeiter können Bestellungen direkt von ihrem Computer
+   RU: Сотрудники могут делать заказы непосредственно со своих компьютеров.
+
+N25 Wohin werden die Bestellungen geliefert?
+   RU: Куда доставляются заказы?
+
+N26 Die Materialien oder Waren werden direkt in die Abteilung geliefert.
+   RU: Материалы или товары доставляются прямо в отдел.
+
+N27 Wo können die Mitarbeiter die Protokolle von Sitzungen finden?
+   RU: Где сотрудники могут найти протоколы заседаний?
+
+N28 Die Protokolle werden nach den Sitzungen per E-Mail verschickt.
+   RU: Протоколы высылаются после заседаний по электронной почте.
+
+N29 Protokolle finden Sie im Austauschordner Ihrer Abteilung.
+   RU: Протоколы Вы найдёте в файле для обмена информацией Вашего отдела.
+
+N30 Wer koordiniert die Laborbelegung?
+   RU: Кто координирует количество сотрудников в лаборатории?
+
+N31 Die Koordination wird vom Büro für Raumplanung vorgenommen.
+   RU: Координация выполняется офисом по распределению помещений.
+
+N32 Wer ist für die Organisation der Laborversuche zuständig?
+   RU: Кто отвечает за организацию лабораторных опытов?
+
+N33 Bitte wenden Sie sich an die Laborleiterin.
+   RU: Обратитесь, пожалуйста, к руководителю лаборатории.
+
+N34 Finden regelmäßig Tagungen mit dem Außendienst statt?
+   RU: Заседания с выездной службой проводятся регулярно?
+
+N35 Außendiensttagungen finden zweimal im Jahr statt, immer im Februar und im November.
+   RU: Заседания с выездной службой проходят два раза в год, всегда в феврале и в ноябре.
+
+N36 Der Vertrieb organisiert die Tagungen in Abstimmung mit den Produktmanagern.
+   RU: Заседания организовывает отдел сбыта по согласованию с менеджерами по продукции.
+
+N37 Gibt es in Ihrer Firma jemanden, der den Internetauftritt pflegt und aktualisiert?
+   RU: В Вашей фирме есть кто-то, кто занимался бы обслуживанием и обновлением интернет-сайта?
+
+N38 Ja, wir beschäftigen ein Team von Grafikern und Layoutern.
+   RU: Да, у нас работает команда художников-графиков и верстальщиков.
+
+N39 Die Pflege der Webseite wurde an einen externen Dienstleister ausgelagert.
+   RU: Обслуживание интернетсайта было передано сторонней сервисной компании.
+   RU: Полезное для рабочих будней
+   RU: Описание конструкции приборов, машин и установок
+
+O01 Wie ist die Verkabelung der Router angelegt?
+   RU: Как проложена кабельная проводка роутеров?
+
+O02 Die Verkabelung der Netzwerkrouter erfolgt mit Multischalter.
+   RU: Кабельная проводка сетевых роутеров прокладывается с мультипереключателем.
+
+O03 Welche Bestandteile gehören zu dieser Festplatte?
+   RU: Какие компоненты относятся к этому жёсткому диску?
+
+O04 In der Mitte gibt es mehrere übereinanderliegende magnetische Scheiben.
+   RU: В середине находятся несколько магнитных дисков, лежащих друг на друге.
+
+O05 Könnten Sie mir bitte den Aufbau des Zylinders erklären?
+   RU: Вы можете объяснить мне устройство цилиндра?
+
+O06 Selbstverständlich. Dieser doppeltwirkende Zylinder besteht aus ...
+   RU: Разумеется. Этот цилиндр двойного действия состоит из...
+
+O07 Wie sieht der Grundaufbau dieses Mähdreschers aus?
+   RU: Как выглядит базовая конструкция этого зернового комбайна?
+
+O08 Der Mähdrescher besteht im Wesentlichen aus folgenden Bau- gruppen: Motor, Fahrwerk und Schneidwerk.
+   RU: Зерновой комбайн состоит главным образом из следующих сборочных единиц: мотора, шасси и режущего механизма.
+
+O09 Wie ist das Kraftwerk aufgebaut?
+   RU: Как устроена электростанция?
+
+O10 Die Anlage besteht aus einem Kernreaktor, mit dem heißer Wasser-
+   RU: Установка состоит из ядерного реактора, с помощью которого производится горячий водяной пар с температурой 285 градусов Цельсия.
+   RU: Описание принципа
+
+O11 Was ist das Besondere an diesem E-Book-Reader?
+   RU: В чём заключается особенность этой электронной книги?
+
+O12 Das Display nutzt eine andere Technologie als das von einem PC.
+   RU: Для дисплея используется другая технология, чем для дисплея компьютера.
+
+O13 Sein sogenanntes elektronisches Papier kommt ohne Hintergrund- beleuchtung aus.
+   RU: Его так называемая электронная бумага не требует фоновой подсветки.
+
+O14 Wie arbeitet ein Induktionsherd?
+   RU: Как работает индукционная плита?
+
+O15 Ein Induktionsherd arbeitet mit einer stromdurchflossenen Spule, die ein magnetisches Wechselfeld erzeugt.
+   RU: Индукционная плита работает с помощью обтекаемой током катушки, создающей переменное магнитное поле.
+
+O16 Wie funktioniert das Schneidwerk des Mähdreschers?
+   RU: Как работает режущий механизм комбайна?
+
+O17 Der Ährenheber hebt, falls nötig, liegende Getreidehalme an.
+   RU: Колосоподъёмник поднимает, если нужно, лежащие стебли злаков.
+
+O18 Dann schneidet ein Messerbalken die Halme ab.
+   RU: Затем стебли обрезаются ножевым брусом.
+
+O19 Könnten Sie bitte die Funktionsweise des Speicherwasserkraft-
+   RU: Вы не могли бы описать принцип работы аккумулирующей гидроэлектростанции?
+
+O20 Die Energie des Wassers wird mit Generatoren in Strom
+   RU: С помощью генераторов энергия воды преобразовывается в ток.
+
+O21 Wie wird beim Fracking Erdgas gewonnen?
+   RU: Каким образом получают природный газ при гидроразрыве?
+
+O22 Fracking bezeichnet ein Verfahren, bei dem man Flüssigkeit durch Bohrlöcher in tiefe Gesteinsschichten pumpt und durch hohen Druck Risse im umliegenden Gestein erzeugt.
+   RU: Гидроразрыв – это метод, при котором через скважины в глубокие породные слои закачивают жидкость, создавая посредством высокого давления трещины в прилегающих горных породах.
+
+O23 Die Fracking-Flüssigkeit besteht zu 90 % aus Wasser, dem verschiedene Chemikalien hinzugefügt werden.
+   RU: Жидкость гидроразрыва на 90% состоит из воды, в которую добавляются различные химикаты.
+
+O24 Diese sorgen unter anderem dafür, dass die Gesteinsrisse nicht verstopfen.
+   RU: Они, в числе прочего, позволяют избежать закупорки трещин в горных породах.
+   RU: Объяснение связей, причин и следствий
+
+O25 Könnten Sie den Zusammenhang zwischen ... und ... erklären?
+   RU: Вы не могли бы объяснить связь между ... и...?
+
+O26 In welchem Verhältnis stehen ... und ... zueinander?
+   RU: В каком отношении друг к другу находятся ... и...?
+
+O27 ... korreliert mit ...
+   RU: ...коррелирует с...
+
+O28 ... wächst proportional zu ...
+   RU: ...растёт пропорционально...
+
+O29 ... nimmt proportional zu ... ab.
+   RU: ...снижается пропорционально...
+
+O30 ... ist abhängig von ...
+   RU: ...зависит от...
+
+O31 ... ist völlig unabhängig von ...
+   RU: ...полностью независим/-а/-о от...
+
+O32 Welche Faktoren spielen die wichtigste Rolle?
+   RU: Какие факторы играют самую важную роль?
+
+O33 Das wirkt sich auf ... aus.
+   RU: Это воздействует на...
+
+O34 ... würde eine Kettenreaktion auslösen.
+   RU: ...вызвало бы цепную реакцию.
+
+O35 Das könnte sich unter Umständen auf ... auswirken.
+   RU: При определённых обстоятельствах это может повлиять на...
+
+O36 Es besteht das Risiko, dass ...
+   RU: Существует риск, что...
+
+O37 Das hat keine Auswirkungen auf ...
+   RU: Это не имеет никакого воздействия на...
+
+O38 Was sagen diese Zahlen aus?
+   RU: О чём говорят эти цифры?
+
+O39 Diese Werte beziehen sich auf ...
+   RU: Эти показатели относятся к...
+
+O40 Was ... angeht, haben wir noch keine Erfahrungswerte.
+   RU: Что касается ..., эмпирических значений у нас пока нет.
+
+O41 Haben Sie die Ursache gefunden?
+   RU: Вы установили причину?
+
+O42 Dieses Problem resultiert aus ...
+   RU: Эта проблема возникла в результате...
+
+O43 Das lässt sich durch ... vermeiden.
+   RU: Этого можно избежать посредством...
+   RU: Обсуждение проектов и
+
+P01 Ich möchte, dass Sie die Projektleitung übernehmen.
+   RU: Я хотел/-а бы, чтобы Вы взяли на себя руководство проектом.
+
+P02 Gerne. Könnten wir bitte noch über die Zeitplanung sprechen?
+   RU: С удовольствием. Мы можем ещё обсудить сроки?
+
+P03 Ich arbeite momentan schon an zwei anderen Projekten.
+   RU: Сейчас я уже работаю над двумя другими проектами.
+
+P04 Wir haben derzeit keine freien Kapazitäten in der Abteilung.
+   RU: В настоящее время в нашем отделе нет свободных ресурсов.
+
+P05 Welches Projekt hat Priorität?
+   RU: Какой проект имеет приоритет?
+
+P06 Halten Sie die Fertigstellung der neuen Brücke im April für möglich?
+   RU: Вы считаете возможным завершить строительство нового моста в апреле?
+
+P07 Ich denke, das wird kaum machbar sein.
+   RU: Я думаю, это вряд ли выполнимо.
+
+P08 Ich glaube, das wird möglich sein.
+   RU: Я полагаю, что это будет возможным.
+
+P09 Wir müssen bis zum 12. Oktober unsere Webseite neu gestalten. Halten Sie das für machbar?
+   RU: Нам нужно обновить дизайн нашего интернет-сайта до 12-го октября. Как Вы считаете, это осуществимо?
+
+P10 Das ist eine komplexe Aufgabe. Der Zeitrahmen ist nicht wirklich realistisch.
+   RU: Это сложная задача. Временные рамки не вполне реалистичны.
+
+P11 Mit einem größeren Budget wäre das möglich.
+   RU: Это было бы возможным при большем бюджете.
+
+P12 Ich brauche mehr Zeit.
+   RU: Мне нужно больше времени.
+
+P13 Dazu brauche ich mehr Ressourcen.
+   RU: Для этого мне нужно больше ресурсов.
+
+P14 Dazu benötige ich die Unterstützung von einem Spezialisten.
+   RU: Для этого мне необходима поддержка специалиста.
+
+P15 Es wäre gut, wenn wir hierzu einen externen Spezialisten befragen könnten.
+   RU: Было бы хорошо, если бы мы могли проконсультироваться у внешнего специалиста.
+   RU: Спецификация,
+
+P16 Das Lastenheft enthält eine detaillierte Spezifikation.
+   RU: Техническое задание содержит подробную спецификацию.
+
+P17 Der Auftragnehmer legt das Pflichtenheft mit seiner Umsetzungs- spezifikation vor.
+   RU: Исполнитель заказа предоставит тетрадь обязательств со своей спецификацией по реализации.
+
+P18 Können Sie mir bitte den Testablauf erklären?
+   RU: Вы не могли бы объяснить мне, как будет проходить испытание?
+
+P19 Gerne. Zum Testprogramm gehören zwei Phasen.
+   RU: С удовольствием. Программа испытания состоит из двух фаз.
+
+P20 Insgesamt werden 5 Maschinen getestet.
+   RU: В целом будет протестировано 5 машин.
+
+P21 Wenn die erste Testphase durchlaufen ist, werten wir die Ergebnisse aus.
+   RU: После окончания первой фазы испытания, мы проводим оценку результатов.
+
+P22 Für aufgetretene Fehler gibt es spezielle Nachtests.
+   RU: Для возникших ошибок существуют специальные дополнительные тесты.
+
+P23 Die zweite Testphase beginnt im August und dauert circa zwei Wochen.
+   RU: Вторая фаза испытания начинается в августе и продолжается примерно две недели.
+
+P24 Wir führen auch Tests an den elektronischen Bauteilen und am Gesamtsystem durch.
+   RU: Мы также проводим испытания отдельных электронных элементов и системы в целом.
+
+P25 In der letzten Testphase erproben wir die Kundenfunktionen.
+   RU: На последних фазах испытания мы проверяем клиентские функции.
+
+P26 Wenn die letzte Testphase erfolgreich war, erhält die Maschine eine Zulassung.
+   RU: Если последняя фаза испытания была успешной, машина получает допуск.
+
+P27 Die Zulassung erfolgt durch den TÜV®.
+   RU: Допуск выдаётся Объединением технадзора, TÜV®.
+
+P28 Zusätzlich braucht die Maschine noch ein CE-Zertifikat.
+   RU: Кроме этого машина должна иметь сертификат соответствия СЕ.
+   RU: Всё, что связано с
+
+Q01 Mit diesem Produkt wollen wir unsere Produktpalette erweitern.
+   RU: За счёт этого продукта мы хотим расширить наш ассортимент.
+
+Q02 Wir würden gerne unseren Sortimentsbereich für chemisch-techni-
+   RU: Мы хотели бы расширить наш ассортимент химико-технических продуктов. Что Вы предлагаете?
+
+Q03 Ich würde schnellhärtende Klebstoffe in das Sortiment aufnehmen.
+   RU: Я бы включил/-а в ассортимент быстротвердеющие клеющие вещества.
+
+Q04 Wie soll das Produkt heißen?
+   RU: Как мы назовём продукт?
+
+Q05 Wir könnten einen intelligenten Namensgenerator benutzen.
+   RU: Мы могли бы использовать интеллигентный генератор наименований.
+
+Q06 Wie wäre es mit ...?
+   RU: Как Вам нравится...?
+
+Q07 Welche Vorzüge hat dieses Produkt?
+   RU: Какие приемущества есть у этого продукта?
+
+Q08 Fassen Sie bitte die wichtigsten Produktmerkmale zusammen.
+   RU: Пожалуйста, назовите самые важные свойства продукта.
+
+Q09 ... ist ein echter USP.
+   RU: ...это настоящее УТП.
+
+Q10 Das Produkt ist vor allem anwenderfreundlich.
+   RU: Продукт, прежде всего, удобен в использовании.
+
+Q11 Das Produkt zeichnet sich durch seine Nachhaltigkeit aus.
+   RU: Продукт отличается своей устойчивостью.
+
+Q12 Die wichtigsten Produktmerkmale sind die geringen Schall- emissionen.
+   RU: Самые важные свойства продукта - это низкие объёмы акустической эмиссии.
+
+Q13 Es verbraucht wenig Energie und ist emissionsarm.
+   RU: Он потребляет мало энергии и имеет низкий уровень эмиссии.
+
+Q14 Wie sieht es mit der Haltbarkeit des Produkts aus?
+   RU: Какой срок службы у продукта?
+
+Q15 Das müssen wir erst noch testen.
+   RU: Это нам нужно ещё протестировать.
+
+Q16 Sehen Sie ein großes Potenzial für dieses Produkt?
+   RU: Вы считаете, что продукт имеет большой потенциал?
+
+Q17 Ja, durchaus. Vor allem bei Privatkunden.
+   RU: Да, вполне. Прежде всего для частных клиентов.
+
+Q18 Das ist ein interessantes Produkt für unsere Firmenkunden.
+   RU: Этот продукт интересен для наших корпоративных клиентов.
+
+Q19 Welche Vertriebswege bieten sich an?
+   RU: Какие каналы сбыта можно использовать?
+
+Q20 Wo können wir unsere Produkte am besten vertreiben?
+   RU: Какие рынки сбыта лучше всего подходят для наших продуктов?
+
+Q21 Wir müssen neue Vertriebskanäle erschließen.
+   RU: Нам нужно освоить новые каналы сбыта.
+
+Q22 Eignet sich das Produkt zur Weiterentwicklung?
+   RU: Продукт пригоден для усовершенствования?
+
+Q23 Das kann ich derzeit noch nicht sagen.
+   RU: На данный момент я пока не могу этого сказать.
+
+Q24 Können wir das Produkt auch umweltfreundlich herstellen?
+   RU: Мы можем производить продукт также без ущерба окружающей среде?
+
+Q25 Eine umweltfreundliche Herstellung könnte sehr teuer werden.
+   RU: Экологически безопасное производство может стоить очень дорого.
+
+Q26 Gibt es für dieses Produkt Ersatzteile?
+   RU: Есть ли для этого продукта запчасти?
+
+Q27 Es gibt eine Ersatzteilgarantie bis Ende 2025.
+   RU: Существует гарантия по запчастям до конца 2025 года.
+
+Q28 Wie hoch sind die Herstellungskosten?
+   RU: Сколько составляют производственные расходы?
+
+Q29 Das können wir derzeit noch nicht genau abschätzen.
+   RU: В данный момент мы ещё не можем дать точную оценку.
+
+Q30 Wir möchten die neue Produktreihe auf der Messe vorstellen.
+   RU: Мы планируем представить новую серию продуктов на выставке.
+
+Q31 Können wir den Verkaufserfolg abschätzen?
+   RU: Мы можем оценить успешность продаж?
+
+Q32 Ich bin überzeugt, dass sich das Produkt auf dem Markt etablieren
+   RU: Я убеждён/-ена, что продукт утвердится на рынке.
+   RU: Требования к качеству
+
+R01 Welche Qualitätsanforderungen müssen erfüllt werden?
+   RU: Какие требования к качеству должны быть выполнены?
+
+R02 Es müssen vor allem Kratzfestigkeit und Korrosionsbeständigkeit gewährleistet sein.
+   RU: Прежде всего должны быть обеспечены устойчивость к царапанию и коррозионная стойкость.
+
+R03 Das Kriterium der Nachhaltigkeit muss erfüllt sein.
+   RU: Критерий устойчивости должен быть выполнен.
+
+R04 Die Tragsicherheit, Haltbarkeit und Gebrauchstauglichkeit sind wesentliche Gütekriterien.
+   RU: Запас прочности, срок службы и пригодность к эксплуатации – это важные критерии качества.
+
+R05 Welche Aspekte müssen wir besonders berücksichtigen?
+   RU: На какие аспекты нам нужно обратить особое внимание?
+
+R06 Das können Sie auf der Checkliste nachsehen.
+   RU: Это Вы можете прочитать в контрольном списке.
+
+R07 Unsere Produkte müssen internationalen Normen entsprechen.
+   RU: Наши продукты должны соответствовать международным стандартам.
+
+R08 Unser Qualitätsmanagement sieht folgende Qualitätskontrollen vor: ...
+   RU: Наш менеджмент качества предусматривает следующие виды контроля качества:...
+
+R09 Alle drei Jahre erfolgt eine Qualitätsprüfung durch eine unabhängige Zertifizierungsstelle.
+   RU: Каждые три года проверка качества проводится независимой сертификационной организацией.
+
+R10 Wir achten bei der Vergabe eines Auftrags darauf, dass wir nur qualifizierte Ingenieure beschäftigen.
+   RU: При выдаче заказа мы следим за тем, чтобы у нас были заняты только квалифицированные инженеры.
+
+R11 Gibt es in Ihrer Firma einen Beauftragten für Produktsicherheit?
+   RU: В Вашей фирме есть ответственный сотрудник по безопасности продукции?
+
+R12 Selbstverständlich. Wir beschäftigten einen Beauftragten an jedem Produktionsstandort.
+   RU: Разумеется. Ответственный сотрудник у нас работает на каждой производственной площадке.
+   RU: Исследования и разработки
+   RU: Обсуждение научноисследовательских работ
+
+S01   An was forschen Sie aktuell?
+   RU: В какой области Вы ведёте исследования в настоящее время?
+
+S02   Ich forsche derzeit im Bereich der Optik.
+   RU: В настоящее время я веду исследования в области оптики.
+
+S03   Was genau? Können Sie etwas über Ihr Thema berichten?
+   RU: Что конкретно? Вы не могли бы немного рассказать о теме Вашей работы?
+
+S04   Ja, gerne. Es geht um die Funktionsweise der wichtigsten Laser- typen.
+   RU: Да, с удовольствием. Речь идёт о принципе функционирования важнейших типов лазера.
+
+S05   Gibt es schon aussagekräftige Erkenntnisse?
+   RU: Уже есть убедительные результаты?
+
+S06   Ja, die Ergebnisse waren bisher ganz vielversprechend.
+   RU: Да, полученные до сих пор результаты были вполне многообещающими.
+
+S07   Wir rechnen in circa zwei Monaten mit den ersten verwertbaren Ergebnissen.
+   RU: Мы рассчитываем получить первые результаты, пригодные для дальнейшего применения, примерно через два месяца.
+
+S08   Wie sieht es mit der Umsetzung Ihrer Forschungserkenntnisse in die Praxis aus?
+   RU: Будет ли возможным применить результаты исследования на практике?
+
+S09   Ich denke, es bestehen gute Möglichkeiten für eine Umsetzung in praxistaugliche Produkte.
+   RU: Я думаю, что существуют хорошие возможности внедрения в производство продуктов, применимых на практике.
+
+S10   Wie schätzen Sie das Entwicklungspotenzial für erneuerbare Energien ein?
+   RU: Как Вы оцениваете потенциал развития возобновляемых видов энергии?
+
+S11   Die neuesten Erkenntnisse legen nahe, dass ...
+   RU: Последние результаты говорят о том, что...
+
+S12   Wir konnten folgende Schlüsse ziehen: ...
+   RU: Мы смогли сделать следующие выводы:...
+
+S13   Die Forschungsergebnisse haben zu einer völligen Neudeutung in diesem Bereich geführt.
+   RU: Результаты исследования привели к абсолютно новой интерпретации в этой области.
+   RU: Передача информации
+
+S14   Könnten Sie bitte die Kennzahlen für die Leistungsfähigkeit der technischen Anlagen zusammenstellen?
+   RU: Вы не могли бы составить список показателей мощности технологического оборудования?
+
+S15   Gerne. Folgende Kennzahlen spielen eine wichtige Rolle: ...
+   RU: С удовольствием. Важное значение имеют следующие показатели:...
+
+S16   Die Leistungsfähigkeit ist in erster Linie abhängig von ...
+   RU: Мощность зависит в первую очередь от...
+
+S17   Welche Ausgaben müssen wir berücksichtigen?
+   RU: Какие расходы нам нужно учесть?
+
+S18   Wir sollten vor allem Investitionskosten und Betriebskosten beachten.
+   RU: Прежде всего нам следует учитывать инвестиционные и производственные расходы.
+
+S19   Was könnte hohe Kosten verursachen?
+   RU: Что могло бы вызвать увеличение расходов?
+
+S20   Meiner Meinung nach entstehen erhöhte Kosten vor allem durch ...
+   RU: По моему мнению, увеличение расходов может быть вызвано прежде всего...
+
+S21   Gibt es neue Erkenntnisse über den Bedarf an ...?
+   RU: Есть ли новые сведения по потребности в...?
+
+S22   Leider haben wir noch keine aktuellen Zahlen vorliegen.
+   RU: К сожалению, у нас ещё нет актуальных цифр.
+
+S23   Es ist zu erwarten, dass der Bedarf ansteigt.
+   RU: Ожидается, что потребность возрастёт.
+
+S24   Laut der Statistik sinkt der Bedarf seit zwei Jahren.
+   RU: Согласно статистике потребность снижается на протяжении двух лет.
+
+S25   Der Bedarf ist in diesem Monat im Vergleich zum Vorjahr um 3 % gestiegen.
+   RU: По сравнению с прошлым годом в этом месяце потребность увеличилась на 3%.
+
+S26   Die Messungen ergaben Folgendes: ...
+   RU: Измерения показали следующее:...
+
+S27   Dies ist ein Überblick über die Testergebnisse.
+   RU: Это обзор результатов тестирования.
+
+S28   Der Energieverbrauch ist um 5 % gestiegen.
+   RU: Потребление энергии увеличилось на 5%.
+
+S29   Die Produktionskosten konnten um ein Viertel gesenkt werden.
+   RU: Производственные расходы были снижены на одну четвертую.
+
+S30   Bitte schicken Sie mir alle Informationen zu, inklusive der Auswer- tungsergebnisse.
+   RU: Пожалуйста, вышлите мне всю информацию, включая результаты анализа полученных данных.
+   RU: Обсуждение технических
+
+T01   Welche Innovationen gibt es auf dem Gebiet der Unterhaltungs- elektronik?
+   RU: Какие инновации существуют в области развлекательной электроники?
+
+T02   Wirklich innovativ ist das Smart TV.
+   RU: Истинная инновация - это технология Smart TV.
+
+T03   Was ist das Neuartige an der Gestaltung dieser Keramikoberfläche?
+   RU: Что является новым в оформлении этой керамической поверхности?
+
+T04   Eine geeignete Laserbehandlung verbessert die Qualität der Verbundteile.
+   RU: Подходящая обработка лазером улучшает качество элементов из комбинированных материалов.
+
+T05   Welche Brennstoffe werden in Zukunft verstärkt verlangt werden?
+   RU: Какие горючие вещества будут пользоваться повышенным спросом в будущем?
+
+T06   Ich meine, dass die Erzeugung von synthetischem Brenngas wichtig sein wird.
+   RU: Я полагаю, что важным станет производство синтетического горючего газа.
+
+T07   Werden in Ihrer Firma neue Entwicklungen vorangetrieben?
+   RU: В Вашей фирме оказывается поддержка инновациям?
+
+T08   Ja, vor allem im Bereich hochwertiger Elektrowerkzeuge.
+   RU: Да, в первую очередь в области высококачественных электроинструментов.
+
+T09   Wie können wir Innovationshemmnisse beseitigen?
+   RU: Как мы можем устранить препятствия при введении инноваций?
+
+T10   Ein vereinfachter Einführungsprozess hilft, die Innovationshürden zu reduzieren.
+   RU: Упрощённый процесс введения поможет сократить препятствия для инноваций.
+   RU: Предложения по
+
+T11   Ich würde gerne einen Vorschlag machen.
+   RU: Я хотел/-а бы сделать предложение.
+
+T12   Wir sollten neue Methoden für ... entwickeln.
+   RU: Нам следует разработать новые методы для...
+
+T13   Wie wäre es, wenn wir diese Technologie in reduzierter Form auch den Privatkunden anbieten würden?
+   RU: Что если мы будем предлагать эту технологию в сокращённой форме также частным клиентам?
+
+T14   Was halten Sie von der Idee, das Design zu modernisieren?
+   RU: Что Вы думаете по поводу предложения модернизировать дизайн?
+
+T15   Durch ein paar zusätzliche Funktionen könnten wir daraus ein neues Produkt mit einigem Mehrwert entwickeln.
+   RU: Посредством нескольких дополнительных функций мы могли бы создать из этого новый продукт с некоторой прибавочной стоимостью.
+
+T16   Wir müssen neue Automatisierungsansätze für die Produktion von ... finden.
+   RU: Нам нужно найти новые подходы к автоматизации производства...
+
+T17   Wir können die Wettbewerbsfähigkeit verbessern, wenn wir ...
+   RU: Мы можем улучшить конкурентоспособность, если мы...
+
+T18   Wir könnten die Kosten reduzieren, indem wir ...
+   RU: Мы могли бы снизить расходы, если бы мы...
+
+T19   Was halten Sie von diesem Vorschlag?
+   RU: Что Вы думаете об этом предложении?
+
+T20   Das ist ein ausgezeichneter Vorschlag!
+   RU: Это отличное предложение!
+
+T21   Ich bin mir nicht sicher, ob der Vorschlag gut umzusetzen ist.
+   RU: Я не уверен/-а, насколько легко можно реализовать это предложение.
+
+T22   Ich habe da meine Bedenken: ...
+   RU: Здесь у меня есть свои сомнения:...
+   RU: В отделе ИТ
+   RU: Компьютер и сети
+
+U01 Es gab einen Virenangriff.
+   RU: Произошла вирусная атака.
+
+U02 Einige Rechner wurden von einem Trojaner infiziert.
+   RU: Несколько компьютеров было инфицировано трояном.
+
+U03 Wie können wir überprüfen, ob unsere PCs von Viren befallen sind?
+   RU: Как мы можем проверить, поражены ли наши компьютеры вирусами?
+
+U04 Am besten über das XY Boot-Medium.
+   RU: Лучше всего с помощью загрузочного носителя XY.
+
+U05 Der Softwarefehler wird von einem Virus verursacht.
+   RU: Ошибка в программе вызывается вирусом.
+
+U06 Es gibt ein Hardwareproblem. Die Festplatte ist defekt.
+   RU: Есть проблема с аппаратным обеспечением. Жёсткий диск повреждён.
+
+U07 Die Festplatte ist voll.
+   RU: Жёсткий диск заполнен.
+
+U08 Welches Betriebssystem läuft auf dem Rechner?
+   RU: Какая операционная система установлена на компьютере?
+
+U09 Das Betriebssystem sollte aktualisiert werden.
+   RU: Операционную систему следует обновить.
+
+U10 Ich fahre den Rechner jetzt runter und dann gleich wieder hoch.
+   RU: Сейчас я выключу компьютер и сразу же включу его.
+
+U11 Der Server ist leider abgestürzt.
+   RU: К сожалению, сервер вышел из строя.
+
+U12 Der Server wird am Freitag von 15.30 Uhr bis 18.00 Uhr herunterge- fahren und gewartet.
+   RU: В пятницу с 15.30 до 18.00 ч. сервер будет отключён для проведения ремонта.
+
+U13 Der Server ist nun wieder verfügbar.
+   RU: Теперь сервер опять работает.
+
+U14 Ich installiere Ihnen ein Programm für ...
+   RU: Я инсталлирую Вам программу для...
+
+U15 Die Vorgängerversion muss erst deinstalliert werden.
+   RU: Сначала нужно деинсталлировать предыдущую версию.
+
+U16 Das Update wird gleich eingespielt.
+   RU: Новая версия будет установлена сразу же.
+
+U17 Um das Update zu installieren, brauchen Sie Administratorenrechte.
+   RU: Для инсталляции новой версии Вам нужны права администратора.
+   RU: Программирование
+
+U18 Kennen Sie sich mit formalen Sprachen aus?
+   RU: Вы разбираетесь в формальных языках?
+
+U19 Ja, zum Beispiel mit C++ und Java.
+   RU: Да, например, в языках C++ и Java.
+
+U20 Das kann man leicht mit regulären Ausdrücken lösen.
+   RU: Это можно легко решить с помощью обычных выражений.
+
+U21 Ich schreibe Ihnen ein Stylesheet, mit dem Sie eine HTML-Ansicht generieren können.
+   RU: Я напишу для Вас таблицу стилей, с помощью которой вы сможете генерировать формат HTML.
+
+U22 Womit beschäftigen Sie sich gerade?
+   RU: Чем Вы сейчас занимаетесь?
+
+U23 Ich beschäftige mich mit dem Entwurf und der Entwicklung neuartiger Algorithmen.
+   RU: Я занимаюсь проектом и разработкой алгоритмов нового типа.
+
+U24 Ich entwickle eine neue Software für ...
+   RU: Я разрабатываю новую программу для...
+
+U25 Ich will diese neue Funktion/ein neues Modul in das Script einbinden.
+   RU: Я хочу включить эту новую функцию/новый модуль в скрипт.
+
+U26 Im oberen Teil des Scripts wird eine Subroutine aufgerufen.
+   RU: В верхней части скрипта загружается подпрограмма.
+
+U27 Gibt es eine Open-Source-Umgebung, mit der ich arbeiten könnte?
+   RU: Есть ли открытая система, с которой я мог/-ла бы работать?
+
+U28 Ich verwende Linux, eine kostenlose Entwicklerumgebung, die weit verbreitet ist.
+   RU: Я использую Linux, бесплатную, широко распространённую систему.
+
+U29 Haben Sie die Schnittstelle zu ... schon programmiert?
+   RU: Вы уже спрограммировали интерфейс к...?
+
+U30 Ich bin fast fertig. Ich brauche noch ungefähr eine Stunde.
+   RU: Я почти закончил/-а. Мне нужен примерно ещё один час.
+
+U31 Können Sie sich vorstellen, Datenmodelle zu entwerfen?
+   RU: Как Вы думаете, Вы могли бы проектировать модели данных?
+
+U32 Schon. Vorab bräuchte ich aber vielleicht eine Fortbildung.
+   RU: Да. Но сначала мне, возможно, нужно пройти дополнительное обучение.
+   RU: Данные
+
+U33 Die Daten wurden aus Versehen gelöscht.
+   RU: Данные были по ошибке удалены.
+
+U34 Können die Daten wiederhergestellt werden?
+   RU: Возможно ли восстановить данные?
+
+U35 Zum Glück gibt es eine Sicherheitskopie.
+   RU: К счастью, есть резервная копия.
+
+U36 Die Daten müssen aktualisiert werden.
+   RU: Данные нужно обновить.
+
+U37 Wie sind die Daten aufgebaut?
+   RU: Как сконфигурированы данные?
+
+U38 Um die Metadaten gut durchsuchen zu können, müssen sie einheit- lich strukturiert sein.
+   RU: Для того чтобы было удобно вести поиск в метаданных, они должны быть структурированы по одному принципу.
+
+U39 Die Daten sind gemäß dem Standard ISO 19115 aufgebaut.
+   RU: Данные сконфигурированы в соответствии со стандартом ISO 19115.
+
+U40 Durchsuchen Sie die Daten nach ...
+   RU: Проверьте данные на...
+
+U41 Was hat die Abfrage der Datenbank ergeben?
+   RU: Что было получено в результате запроса в базу данных?
+
+U42 Welche Dateiformate können verarbeitet werden?
+   RU: Какие форматы файлов могут быть обработаны?
+
+U43 Mit dem Editor kann man XML-Dateien bearbeiten.
+   RU: С помощью программы Editor можно обрабатывать файлы в XML.
+
+U44 Mithilfe eines Stylesheets kann ein beliebiger Output generiert werden.
+   RU: Таблица стилей позволяет генерировать любые выходные данные.
+
+U45 Ist das Datenformat kompatibel mit ...?
+   RU: Этот формат данных совместим с...?
+
+U46 Wer hat Zugang zu diesen sensiblen Daten?
+   RU: У кого есть доступ к этим конфиденциальным данным?
+
+U47 Das ist ein Thema für unsere Datenschutzbeauftragte.
+   RU: Это вопрос для нашей уполномоченной по защите данных.
+
+U48 Wir nehmen den Datenschutz sehr ernst.
+   RU: Мы очень серьёзно относимся к защите данных.
+   RU: В проектном бюро и на
+   RU: Обсуждение
+
+V01 Worauf sollten wir bei dem Neubauprojekt besonders achten, was
+   RU: Как Вы думаете, на что нам нужно обратить особое внимание в новом строительном проекте?
+
+V02 Wir sollten die Lage der Wohnhäuser genau prüfen.
+   RU: Нам следует тщательно проверить местоположение жилых домов.
+
+V03 Was denken Sie über die Bebaubarkeit des Grundstücks?
+   RU: Что Вы думаете относительно пригодности участка для застройки?
+
+V04 Das Grundstück ist bestens geeignet.
+   RU: Участок оптимально пригоден.
+
+V05 Der Bauplan ist fast fertig.
+   RU: План строительства почти готов.
+
+V06 Die Baugenehmigung ist erteilt.
+   RU: Разрешение на строительство выдано.
+
+V07 Brauchen wir für die neue Umgehungsstraße eine Umweltverträg- lichkeitsstudie?
+   RU: Нам нужно провести оценку воздействия на окужающую среду для новой объездной дороги?
+
+V08 Das könnte gut sein, ich werde bei den zuständigen Behörden nach- fragen.
+   RU: Вполне может быть. Я узнаю в соответствующих органах.
+   RU: Вопросы по
+
+V09 Das verstößt gegen die Vorschriften!
+   RU: Это противоречит предписаниям!
+
+V10 Welche Vorschriften muss ich beachten?
+   RU: Какие предписания мне нужно учитывать?
+
+V11 Gibt es Vorschriften für den Umgang mit Abfall?
+   RU: Есть ли предписания об обращении с отходами?
+
+V12 Ja, es gibt seit kurzem sogar eine neue Verordnung.
+   RU: Да, недавно было даже введено новое распоряжение.
+
+V13 Ab wann gelten die neuen Regelungen?
+   RU: Когда вступают в силу новые положения?
+
+V14 Am 1.1. treten die neuen Regelungen und Vorschriften in Kraft.
+   RU: Новые положения и предписания вступают в силу 01.01.
+
+V15 Ab sofort. Sie sind schon in Kraft.
+   RU: Сразу же. Они уже действуют.
+
+V16 Wer trägt die Verantwortung auf der Baustelle?
+   RU: Кто несёт ответственность на стройплощадке?
+
+V17 Die Verantwortung tragen der Unternehmer, der Bauleiter, der Archi- tekt und der Bauherr.
+   RU: Ответственность несут предприниматель, руководитель строительных работ, архитектор и застройщик.
+
+V18 Haben Sie ein Handbuch für alle Bestimmungen und Vorschriften auf der Baustelle?
+   RU: У Вас есть справочник по всем положениям и предписаниям для стройплощадки?
+
+V19 Ja. Unser Baustellenkoordinator wird Ihnen gerne ein Exemplar geben.
+   RU: Да. Наш координатор строительных работ даст Вам один экземпляр.
+
+V20 Worauf muss ich beim Bedienen der Maschine achten?
+   RU: На что мне нужно обращать внимание при эксплуатации машины?
+
+V21 Bitte achten Sie darauf, dass Sie die Warnleuchten eingeschaltet haben.
+   RU: Пожалуйста, следите за тем, чтобы была включена сигнальная лампа .
+   RU: Разработка концепций безопасности и принятие конкретных мер
+
+W01 Wie können wir die Baustelle effektiv sichern?
+   RU: Как мы можем эффективно обеспечить безопасность на стройке?
+
+W02 Wir führen zuerst eine Gefährdungsanalyse durch, danach wählen wir Schutzmaßnahmen aus und überprüfen sie.
+   RU: Сначала мы проведём анализ безопасности работ, после этого мы выберем меры безопасности и проверим их.
+
+W03 Wie oft muss die Baustellensicherung kontrolliert werden?
+   RU: Как часто нужно контролировать безопасность на стройке?
+
+W04 Sie wird zweimal täglich kontrolliert.
+   RU: Контроль проводится два раза в день.
+
+W05 Was muss ich tun, wenn Sicherheitsmängel festgestellt werden?
+   RU: Что я должен/-на делать в случае установления недостатков в обеспечении безопасности?
+
+W06 Sie sollten umgehend der Baustellenleitung Bescheid geben.
+   RU: Вам нужно незамедлительно сообщить об этом руководителю строительства.
+
+W07 Während der Bauarbeiten wird der Verkehr umgeleitet.
+   RU: На время строительных работ направление движения будет изменено.
+
+W08 Es wird eine sichere Verkehrsführung und eine ordnungsgemäße
+   RU: Будет организовано надёжное регулирование дорожного движения с надлежащей установкой указателей.
+
+W09 Ein Bauzaun wurde schon errichtet.
+   RU: Одно ограждение стройплощадки уже установлено.
+
+W10 Wir müssen im Gebäude noch zusätzliche Schutzkontaktsteckdosen
+   RU: Нам нужно ещё инсталлировать в здании дополнительные розетки с защитным контактом.
+
+W11 Sollten wir nicht besser die Hochspannungskabel ersetzen?
+   RU: Может быть, нам следует заменить кабели высокого напряжения?
+
+W12 Mit wie viel Ampere muss ich den Stromkreis absichern?
+   RU: Предохранитель на сколько ампер мне нужно использовать для защиты токовой цепи?
+
+W13 Am besten, Sie schauen noch einmal auf die Leistungsschilder der
+   RU: Лучше всего, посмотрите ещё раз на щитках приборов.
+
+W14 Ein automatisches Warnsystem soll vor herannahenden Zügen
+   RU: Автоматическая система предупреждения будет оповещать о приближающихся поездах.
+
+W15 Im Gefahrenfall müssen Hilfspersonen herbeigerufen werden können.
+   RU: В случае опасности должно быть возможным привлечение вспомогательного персонала.
+
+W16 Ich schlage die Einrichtung eines zeitlich abgestimmten Melde- systems vor.
+   RU: Я предлагаю установить синхронизированную систему сигнализации.
+
+W17 Bei gefährlichen Arbeiten sollten mindestens zwei Personen vor Ort sein.
+   RU: При проведении опасных работ должно присутствовать как минимум два человека.
+
+W18 Alle Sprechfunkgeräte müssen eine Notruftaste haben.
+   RU: Все радиотелефонные аппараты должны быть оснащены кнопкой экстренного вызова.
+   RU: Пожарная безопасность
+
+W19 Welche Sicherheitsvorkehrungen gibt es für den Brandfall?
+   RU: Какие меры безопасности существуют на случай пожара?
+
+W20 Ist eine Gefährdungsbeurteilung dokumentiert worden?
+   RU: Была ли задокументирована оценка опасности?
+
+W21 Wir haben alle grundsätzlichen Maßnahmen getroffen.
+   RU: Мы приняли все базовые меры.
+
+W22 Gibt es ein Alarmsystem?
+   RU: Есть ли система сигнализации?
+
+W23 Eine Brandmeldeanlage wurde installiert.
+   RU: Было инсталлировано устройство пожарной сигнализации.
+
+W24 Die Notausgänge befinden sich immer am Ende der Gänge.
+   RU: Запасные выходы всегда расположены в конце коридоров.
+
+W25 Wie viele Sprinkleranlagen sind im Gebäude installiert?
+   RU: Сколько спринклерных установок инсталлировано в здании?
+
+W26 Auf jeder Etage gibt es zwei Sprinkleranlagen.
+   RU: На каждом этаже вмонировано по две спринклерной установки.
+
+W27 Jedes Stockwerk ist mit zwei Feuerlöschern ausgestattet.
+   RU: Каждый этаж оснащён двумя огнетушителями.
+
+W28 Welche Sicherheitskleidung muss auf der Baustelle getragen wer- den?
+   RU: Какую защитную одежду нужно носить на сройплощадке?
+
+W29 Die persönliche Schutzausrüstung besteht aus Warnweste oder Warnschutzjacke, Sicherheitshelm und Sicherheitsstiefeln.
+   RU: Личное защитное снаряжение состоит из сигнального жилета или куртки, защитного шлема и защитных сапог.
+
+W30 Die Arbeiter benötigen Arbeitshandschuhe.
+   RU: Рабочим необходимы рабочие перчатки.
+
+W31 Einige Kollegen brauchen einen Chemie-Schutzoverall.
+   RU: Некоторым коллегам необходимы комбинезоны химической защиты.
+
+W32 Für bestimmte Kollegen ist zusätzlich ein Gehörschutz vor- geschrieben.
+   RU: Для определённых коллег дополнительно предписаны защитные наушники.
+   RU: Описание инцидентов
+
+W33 Auf der Baustelle ist Erde abgesackt.
+   RU: На стройплощадке осела земля.
+
+W34 Wie können wir den Schaden beheben?
+   RU: Как мы можем устранить повреждение?
+
+W35 Wir müssen den Schaden erst begutachten.
+   RU: Сначала нам нужно провести экспертизу повреждения.
+
+W36 Bei der Arbeit am Hochbau gab es einen Unfall.
+   RU: Во время работы на высотном здании произошёл несчастный случай.
+
+W37 Beim Aufbau des Gerüsts sind Stahlteile heruntergefallen.
+   RU: При установлении лесов отпали стальные элементы.
+
+W38 Die Verankerung hat sich gelöst.
+   RU: Анкерное крепление отошло.
+
+W39 Wurde jemand verletzt?
+   RU: Есть ли травмированные?
+
+W40 Einer der Maurer hat sich den Finger gebrochen und musste gehen.
+   RU: Один из каменщиков сломал палец, и ему пришлось уйти.
+
+W41 Es wäre gut, die Verkabelung zu überprüfen, kürzlich gab es einen Stromausfall.
+   RU: Было бы хорошо проверить прокладку кабеля: недавно имел место перерыв в электроснабжении.
+
+W42 Wir brauchen einen Bericht über die Störung der Generatoren.
+   RU: Нам нужен отчёт о неисправности генераторов.
+
+W43 Warum gab es einen Ausfall in der Maschinenhalle?
+   RU: Почему произошёл отказ в машинном отделении?
+
+W44 Es gab einen Kurzschluss.
+   RU: Произошло короткое замыкание.
+
+W45 Ein Bagger fällt wegen Motorschaden aus.
+   RU: Один экскаватор вышел из строя из-за повреждения двигателя.
+
+W46 Die Betriebsanlage ist ausgefallen.
+   RU: Производственная установка вышла из строя.
+   RU: Производственные
+   RU: Обсуждение
+
+X01 Wir müssen die Produktivität dringend verbessern.
+   RU: Нам нужно срочно улучшить производительность.
+
+X02 Unsere Firma wird in neue Produktionsanlagen investieren.
+   RU: Наша фирма будет инвестировать в новые производственные установки.
+
+X03 Wir werden neben dem Stammwerk eine neue Produktionsstätte
+   RU: Наряду с основным заводом мы построим новое производственное помещение.
+
+X04 Wir planen eine weitere Produktionsstraße.
+   RU: Мы планируем ещё одну технологическую линию.
+
+X05 Mit welcher Investitionssumme müssen wir rechnen?
+   RU: На какую сумму инвестиций нам рассчитывать?
+
+X06 Wir rechnen mit Kosten von ... Euro.
+   RU: Мы рассчитываем на расходы в размере ... евро.
+   RU: Проверка процессов
+
+X07 Wie können die Produktionsabläufe optimiert werden?
+   RU: Каким образом могут быть оптимизированы производственные процессы?
+
+X08 Der Materialfluss sollte analysiert werden.
+   RU: Следует проанализировать движение материалов.
+
+X09 Die Prozessanalyse hat Folgendes ergeben: ...
+   RU: Анализ процесса показал следующее:...
+
+X10 Einige Schwachstellen haben sich herauskristallisiert.
+   RU: Были выявлены некоторые слабые места.
+
+X11 Eine unterbrechungsfreie Versorgung mit Energie muss gewährleis- tet werden.
+   RU: Необходимо обеспечить бесперебойное снабжение энергией.
+
+X12 Unsere Firma möchte daher ein Energiemanagement einführen.
+   RU: Поэтому наша фирма намерена ввести энергоменеджмент.
+
+X13 Ein Austausch zwischen den Fachabteilungen ist zur Optimierung der Abläufe unumgänglich.
+   RU: Обмен между специальными отделами неизбежен для оптимизации процессов.
+
+X14 Ich denke, wir müssen insgesamt straffer organisieren.
+   RU: Я думаю, что нам в целом нужна более чёткая организация.
+
+X15 Definieren Sie Meilensteine, die terminnah kontrolliert werden.
+   RU: Назовите основные параметры, которые необходимо проконтролировать незадолго до наступления срока.
+   RU: Обсуждение расширения
+
+X16 Unsere Firma wird eine weitere Niederlassung eröffnen.
+   RU: Наша фирма откроет ещё один филиал.
+
+X17 Die Produktionsstätte wird ins Ausland verlegt.
+   RU: Производственные цеха будут перенесены за границу.
+
+X18 Was müssen wir beachten, wenn wir expandieren?
+   RU: Что нам нужно учитывать, если мы будем расширяться?
+
+X19 Es müssen neue Mitarbeiter eingestellt werden.
+   RU: Нужно будет принять на работу новых сотрудников.
+
+X20 Woher sollen die Fachkräfte kommen?
+   RU: Где нам искать специалистов?
+
+X21 Wer soll die Werksleitung übernehmen?
+   RU: Кто возьмёт на себя руководство заводом?
+
+X22 Woher beziehen wir die Rohstoffe?
+   RU: Где мы будем закупать сырьё?
+
+X23 Wie stabil ist die politische Situation in diesem Land?
+   RU: Насколько стабильна политическая ситуация в этой стране?
+
+X24 Ist eine gute Infrastruktur vorhanden?
+   RU: Имеется ли хорошая инфраструктура?
+
+X25 Wir sollten vor allem an die Kosten denken.
+   RU: В первую очередь нам нужно подумать о расходах.
+
+X26 Wir müssen mit massivem Widerstand von der Belegschaft rechnen.
+   RU: Нам нужно быть готовыми к сильному сопротивлению со стороны персонала.
+
+X27 Der Betriebsrat muss an Bord geholt werden.
+   RU: Нам нужно подключить производственный совет.
+   RU: Обсуждение
+
+X28 Damit das Unternehmen besser aufgestellt ist, müssen wir um-
+   RU: Для улучшения позиций предприятия нам нужно провести реструктуризацию.
+
+X29 Die Unternehmenshierarchie soll flacher werden.
+   RU: Нужно сгладить иерархию предприятия.
+
+X30 Diese beiden Abteilungen werden zusammengefasst.
+   RU: Эти два отдела будут объединены.
+
+X31 Neue Abteilungsleiterin der Fertigung wird Frau ...
+   RU: Новым руководителем производственного отдела станет госпожа...
+
+X32 Forschung und Entwicklung übernimmt Herr ...
+   RU: За научно-исследовательские и опытно-конструкторские работы будет отвечать господин...
+
+X33 Es wird eine neue Abteilung für ... geben.
+   RU: Будет создан новый отдел по...
+
+X34 Teilbereiche der IT werden ausgelagert.
+   RU: Участки подразделения ИТ будут перенесены в другой регион.
+   RU: добыча 2. (en} disassembly (fr} démontage (it} smon-
+   RU: разборка 3. (en} reduction (fr} réduction (it} riduzione
+   RU: сокращение
+   RU: отображение 2. (en} illustration, figure
+   RU: изображение
+   RU: отламывать (от
+   RU: прекра-
+   RU: разбирать
+   RU: сносить ≤intr.V.≥ +sein
+   RU: отламываться
+   RU: прерывать
+   RU: промышлен-
+   RU: зависимый
+   RU: выяснять 2. (en} clarify (fr} vérifier
+   RU: проверять
+   RU: ход, порядок 2. nach Ablauf (en} at the end of
+   RU: истечение 3. (en} drain,
+   RU: сток
+   RU: приёмка 2. (en} reduction (fr} diminution (it} ridu-
+   RU: снижение 3. (en} purchase (fr} débit, écoulement (it} acquisto
+   RU: покупка
+   RU: снижаться
+   RU: принимать 2. (en} buy (fr} acheter (it} acquistare (ru} покупать
+   RU: делать что-либо за кого-либо 4. jdm etw.
+   RU: отбирать что-либо у кого-либо
+   RU: отключить
+   RU: завершение 2. (en} edge (fr} bordure
+   RU: конец 3. (en} graduation (fr} diplôme (it} titolo di studio
+   RU: окончание образования 4. kein Pl. (en} finalization (fr} conclusion
+   RU: заключение, завершение 5. kein Pl. (en} closure (fr} clô-
+   RU: финансовая отчётность
+   RU: намерение
+   RU: опасность обвала
+   RU: опасность отказа
+   RU: отдел
+   RU: руководитель отдела
+   RU: адаптивный
+   RU: дополнительный
+   RU: конфигурирование адреса
+   RU: дей-
+   RU: в действии
+   RU: активный 2. kein
+   RU: реакционноспособный
+   RU: действующий
+   RU: запуск, приведение в действие 2. (en} activation
+   RU: усиление 3. (en} triggering (fr} activa-
+   RU: активирование
+   RU: обновить
+   RU: актуальный
+   RU: принимать 2. (en} accept
+   RU: соглашаться
+   RU: алгоритм
+   RU: алюминий
+   RU: анализирующее
+   RU: аналитическая аппа-
+   RU: метод анализа
+   RU: анализировать
+   RU: исследовать
+   RU: предлагать 2. (en} offer (fr} offrir (it} presentare
+   RU: предлагать 3. (en} offer (fr} proposer (it} proporre (ru} предлагать
+   RU: предста-
+   RU: устанавливать
+   RU: вносить
+   RU: менять 2. sich ändern (en} change
+   RU: меняться
+   RU: изготавливать
+   RU: требовать, запрашивать
+   RU: требование, запрос auf schriftliche Anforderung
+   RU: по письменному требованию 2. meist Pl. (en} requirement
+   RU: требование
+   RU: запрос auf Anfrage (en} on request (fr} sur demande (it} a richiesta
+   RU: по запросу
+   RU: данные 2. (en} definition
+   RU: указание
+   RU: указывать
+   RU: предложение 2. kein Pl. (en} range (fr} offre (it} offerta (ru} ассорти-
+   RU: предложение
+   RU: строение 2. kein Pl. (en} creation (fr} aménagement
+   RU: разбивка, структурирование 3. (en} investment
+   RU: капиталовложение 4. (en} plant, sys-
+   RU: установка 5. (en} appendix
+   RU: приложение
+   RU: производство про-
+   RU: создавать 2. (en} invest (fr} placer (it} investire
+   RU: вкладывать 3. (en} position (fr} mettre, placer (it} appoggiare
+   RU: накладывать
+   RU: располагать 2. (en} pre-
+   RU: давать распоряжение
+   RU: приводить в соответствие ≤ref.V.≥ sich einer
+   RU: адаптироваться к чему-либо
+   RU: начало 2. (en} approach (fr} approche (it} approccio
+   RU: подход
+   RU: присоединять, подключать
+   RU: присоединяться к чему-либо
+   RU: мне-
+   RU: вид
+   RU: стремиться
+   RU: стимулировать
+   RU: приводить в движение
+   RU: регулиро-
+   RU: давать указание
+   RU: инструктировать
+   RU: возможность применения 2. kein
+   RU: применимость
+   RU: применять
+   RU: удобный для пользователя
+   RU: область применения
+   RU: ориенти-
+   RU: приклад-
+   RU: количество
+   RU: аппарат 2. (en} in the line (fr} appareil (it} in linea (ru} теле-
+   RU: аппаратостроение
+   RU: прикладная программа
+   RU: примене-
+   RU: процесс
+   RU: рабочая группа
+   RU: расходы на оплату труда
+   RU: рабочее время
+   RU: продол-
+   RU: архитектурный
+   RU: аргумент
+   RU: аспект
+   RU: эстетичный
+   RU: сборка
+   RU: возведение 2. (en} structure (fr} structure (it} strut-
+   RU: структура
+   RU: хранить
+   RU: сфера деятельности
+   RU: разрешение 2. kein Pl. (en} dissolution, termination
+   RU: закрытие, расторжение 3. kein Pl.
+   RU: растворение,
+   RU: решение
+   RU: заказ 2. im Auftrag von jdm/etw. (en} on behalf of
+   RU: по пору-
+   RU: наступать 2. (en} act
+   RU: держаться 3. (en} occur (fr} appa-
+   RU: возникать
+   RU: показывать
+   RU: расширение 2. (en} development
+   RU: усовершенствование
+   RU: имеющий перспективу развития 2. (en} have
+   RU: поддающийся развитию
+   RU: экспортировать
+   RU: выполнять 3. (en} explain
+   RU: объяснять
+   RU: модель, исполнение 2. kein Pl. (en} execution (fr} réalisa-
+   RU: выполнение 3. nur Pl. Ausführungen (en} expla-
+   RU: объяснения
+   RU: заполнять 2. (en} fill in (fr} remplir
+   RU: заделывать
+   RU: разбираться
+   RU: информация 2. (en} information (fr} information
+   RU: справочное бюро
+   RU: с опытом работы за границей
+   RU: переда-
+   RU: устанавливать
+   RU: выключать ≤ref.V.≥ sich
+   RU: выклю-
+   RU: вырезать
+   RU: выездная служба
+   RU: внеуниверситетский
+   RU: оснащать
+   RU: придавать жёсткость
+   RU: обмен 2. (en} replacement (fr} rempacement
+   RU: замена 3. (en} exchange (fr} échange (it} scambio
+   RU: обмен
+   RU: выбор 2. (en} selection (fr} sélection (it} assortimento (ru} подборка
+   RU: выбор
+   RU: выбирать
+   RU: анализировать
+   RU: влияние, воздействие
+   RU: автоматический
+   RU: автоматизировать
+   RU: тех-
+   RU: автоматизированное
+   RU: осевое усилие
+   RU: столбиковая диаграмма
+   RU: конвейер 2. (en} conveyor belt (fr} tapis roulant, bande
+   RU: ленточный транспортёр
+   RU: спектр 2. (en} bandwidth (fr} débit (it} ampiezza di banda
+   RU: полоса пропускания
+   RU: метод строительства
+   RU: орган надзора за строительством
+   RU: строительная отрасль
+   RU: строительная кон-
+   RU: строительная сталь
+   RU: способ строительства
+   RU: строительный чер-
+   RU: планиро-
+   RU: придерживаться
+   RU: учиты-
+   RU: нагрузка
+   RU: заявлять пре-
+   RU: обрабатывать 2. (en} machine,
+   RU: обрабатывать 3. (en} edit (fr} traiter
+   RU: обрабатывать
+   RU: потребность der Bedarf an jdm/etw. (en} need for sth/sb (fr} le
+   RU: потребность
+   RU: при необходимости
+   RU: значить 2. (en} result in
+   RU: означать
+   RU: управлять
+   RU: инструкция по
+   RU: ошибка обслужива-
+   RU: условие 2. (en} condition (fr} condition (it} requisito
+   RU: условие 3. nur Pl. Bedingungen (en} condition (fr} conditions (it} con-
+   RU: условия
+   RU: потребность
+   RU: начинать mit etw. beginnen
+   RU: начи-
+   RU: обосновывать
+   RU: взнос 2. ein Beitrag (zu etw.) (en} contribution (to sth)
+   RU: вклад (во что-
+   RU: получать
+   RU: способный нести нагрузку
+   RU: способный выдерживать нагрузку
+   RU: называть кого-
+   RU: называть что-
+   RU: назначать кого-либо
+   RU: использовать 2. (en} use (fr} utiliser
+   RU: пользоваться etw. zu etw. benutzen (en} use sth to do sth
+   RU: использовать что-
+   RU: документация пользователя
+   RU: интерфейс пользователя
+   RU: рассчитывать 2. (jdm)
+   RU: ставить (кому-либо)
+   RU: расчёт
+   RU: зона 2. (en} area (fr} domaine (it} settore (ru} область
+   RU: уже
+   RU: отчёт
+   RU: докладывать (о чём-либо)
+   RU: учитывать что-либо/
+   RU: принимать во внимание что-
+   RU: профессия
+   RU: имеющий те или иные свойства
+   RU: приобретать, добывать
+   RU: приобретение
+   RU: решать 2. (en} decide (fr} déci-
+   RU: постановить ≤intr.V.≥ über etw. ≤Akk.≥ beschließen
+   RU: прини-
+   RU: описывать кого-либо/что-либо
+   RU: устранять 2. (en} dispose of
+   RU: устранять
+   RU: устранение 2. (en} disposal (fr} élimination (it} smal-
+   RU: устранение
+   RU: осматривать
+   RU: особенность
+   RU: наличие, запас 2. kein Pl.
+   RU: существование
+   RU: инвентарная опись
+   RU: составная часть
+   RU: подтверждать
+   RU: подтверждать ≤ref.V.≥ sich
+   RU: под-
+   RU: состоять
+   RU: заказ 2. (en} order (fr} commande (it} commessa (ru} заказ
+   RU: заказ 4. (en} appoint-
+   RU: назначение
+   RU: оснастка
+   RU: приводить в действие
+   RU: предприятие 2. (en} work (fr} lieu de travail (it} ditta (ru} работа
+   RU: работа außer Betrieb
+   RU: неисправный in
+   RU: в эксплуатации
+   RU: производственный
+   RU: готовый к эксплуатации
+   RU: операционная
+   RU: двигать 2. (en} drive
+   RU: двигать ≤ref.V.≥ sich bewegen
+   RU: двигаться
+   RU: подвижный, передвижной 2. (en} floating (fr} mobile (it} flessibile
+   RU: скользящий 3. nur vor Nomen (en} movable (fr} mobilier (it} mobile
+   RU: движимый
+   RU: называть
+   RU: свойства при изгибе
+   RU: пиксель
+   RU: экран
+   RU: биологический 2. (en} biological (fr} biologique
+   RU: биологический
+   RU: биометрический
+   RU: давать световой сиг-
+   RU: мигать
+   RU: сверло
+   RU: огнеза-
+   RU: широкополосный доступ
+   RU: гореть 2. (en} be on (fr} être
+   RU: гореть ≤unp.V.≥ es brennt (en} there is a fire
+   RU: пожар ≤tr.V.≥ (en} fire (fr} cuire (it} cuocere
+   RU: обжигать
+   RU: прочность
+   RU: чертёж по САПР
+   RU: химический 2. chemische Waffen
+   RU: химиче-
+   RU: произ-
+   RU: компьютерная арифметика
+   RU: относящийся к компьютерной лин-
+   RU: конструкция крыши
+   RU: ото-
+   RU: отображаться
+   RU: файл
+   RU: данные
+   RU: данные
+   RU: база данных
+   RU: основанный на
+   RU: передача дан-
+   RU: обработка дан-
+   RU: система обработки дан-
+   RU: дата
+   RU: срок 2. (en} period of time (fr} durée (it} durata (ru} продолжитель-
+   RU: длительный
+   RU: давать чему-либо
+   RU: давать определение в качестве чего-либо
+   RU: определение
+   RU: демографический
+   RU: охраняемый в качестве
+   RU: деталь
+   RU: детализировать
+   RU: диагностиче-
+   RU: диалоговая система
+   RU: служить для чего-либо
+   RU: услуга
+   RU: цифровой
+   RU: диод
+   RU: документ
+   RU: документировать 2. (en} document (fr} documenter (it} documen-
+   RU: подтверждать документально
+   RU: область знаний, домен
+   RU: беспроводный
+   RU: срочный
+   RU: настоятельный
+   RU: распечатывать ≤tr.V.≥ 1. (en} print (fr} imprimer
+   RU: печатать 2. etw. auf etw. ≤Akk.≥ drucken (en} print sth on
+   RU: печатать что-
+   RU: DSL-модем
+   RU: проводить ≤intr.V.≥ durch
+   RU: про-
+   RU: среднее значение 2. (en} average
+   RU: средний уровень
+   RU: средний
+   RU: на ... уровне 2. (en} plain (fr} plaine
+   RU: равнина 3. (en} plane (fr} plan (it} piano (ru} плоскость
+   RU: благородная сталь
+   RU: эффективность
+   RU: эффективность
+   RU: свойство
+   RU: подходить, годиться sich für jdn eignen (en} be suitable for sb
+   RU: подходить для кого-либо
+   RU: быть подходящим для чего-либо
+   RU: включать что-либо во что-либо
+   RU: вовлекать, включать
+   RU: включать что-либо/
+   RU: фактор воздействия
+   RU: вносить 2. (en} insert (fr} insérer
+   RU: вставлять
+   RU: ввозить 2. (en} introduce
+   RU: вводить 3. (en} insert (fr} introduire
+   RU: вводить
+   RU: устрой-
+   RU: вводить
+   RU: соблюдать
+   RU: единство 2. kein Pl. (en} unit, item (fr} unité (it} unità (ru} единица
+   RU: покупка 2. (en} purchasing department (fr} service
+   RU: отдел закупок
+   RU: обставлять 2. (en} set up
+   RU: устанавливать 3. es (so) einrichten kön-
+   RU: устраивать что-либо (так) (,чтобы)
+   RU: обстановка 2. (en} institution (fr} institution
+   RU: учреждение
+   RU: выезд 2. kein Pl. (en} use (fr} utilisation (it} intervento
+   RU: задействование 3. (en} commitment (fr} engagement (it} impegno
+   RU: активное участие
+   RU: оценивать что-либо/кого-либо
+   RU: закрывать 2. (en} lock
+   RU: закрывать 3. meist passiv
+   RU: охватывать
+   RU: включать в себя
+   RU: применять 2. (en} insert,
+   RU: вставлять
+   RU: вводить что-либо (во что-либо)
+   RU: подавать что-либо (во что-либо)
+   RU: воздействие
+   RU: электромагнитный
+   RU: электромеханический
+   RU: электронный
+   RU: электротехника
+   RU: элемент
+   RU: конечный пользователь
+   RU: энергоме-
+   RU: энергосберегающий
+   RU: целевой показатель по энергосбере-
+   RU: удалять
+   RU: решать ≤ref.V.≥ sich ent-
+   RU: сделать выбор
+   RU: соответство-
+   RU: соответствующий
+   RU: в соответствии
+   RU: возникать
+   RU: возникать
+   RU: чертить, проектировать
+   RU: составлять
+   RU: разрабатывать
+   RU: развивать
+   RU: проявлять ≤ref.V.≥ sich
+   RU: разви-
+   RU: метод развития
+   RU: набросок, чертёж
+   RU: разрабатывать
+   RU: прора-
+   RU: провод заземления
+   RU: опыт 2. (en} experience (fr} expérience (it} esperienza (ru} опыт
+   RU: вести учёт
+   RU: изобретение 2. (en} invention (fr} invention (it} inven-
+   RU: изобретение
+   RU: требуемый
+   RU: требовать 2. (en} require
+   RU: требовать
+   RU: дополнять sie ergänzen sich/
+   RU: дополнять друг друга
+   RU: результат 2. (en} conclusion (fr} résultat (it} esito (ru} вывод
+   RU: получать 2. (en} preserve (fr} maintenir
+   RU: сохранять
+   RU: методы учёта
+   RU: повышать 2. (en} raise (fr} surélever (it} ele-
+   RU: делать выше ≤ref.V.≥ sich erhöhen (en} increase (fr} s’élever
+   RU: повышаться
+   RU: вывод, познание
+   RU: объяснять 2. (en} explain (fr} expliquer
+   RU: объяснять 3. (en} declare (fr} déclarer (it} dichiarare
+   RU: заявлять
+   RU: разрешать 2. (en} allow (fr} permettre
+   RU: позволять
+   RU: объяснять
+   RU: улаживать, исполнять 2. (en} finish
+   RU: уничтожать
+   RU: облегчать jdm etw. erleich-
+   RU: облегчать кому-либо что-либо
+   RU: делать воз-
+   RU: утомлять ≤intr.V.≥ +sein
+   RU: уставать
+   RU: возобновляемый
+   RU: осваивать 2. (en} open up
+   RU: осваивать 3. (en} deduce
+   RU: раскрывать
+   RU: составлять 2. (en} build (fr} construire (it} ese-
+   RU: возводить
+   RU: нагревать ≤ref.V.≥ etw. erwärmt sich (en} sth
+   RU: что-либо нагревается
+   RU: ожидать 2. (en} expect (fr} espérer
+   RU: ожидать 3. (en} expect (fr} s’attendre à (it} attendersi
+   RU: ожидать
+   RU: ожидание
+   RU: расширять ≤ref.V.≥ 1. sich erweitern
+   RU: расширяться 2. sich
+   RU: расширяться
+   RU: производить
+   RU: достигать
+   RU: план расширения
+   RU: экспериментальный
+   RU: экспорт 2. (en} exports (fr} exportation (it} export
+   RU: экспортные товары
+   RU: внештатный, сторонний
+   RU: специальное понятие
+   RU: специальные зна-
+   RU: способный
+   RU: халатность
+   RU: симулятор вожде-
+   RU: автомобиль-
+   RU: фак-
+   RU: неправильное решение
+   RU: частота появления оши-
+   RU: отказоустойчивый
+   RU: отказоустойчивость
+   RU: неисправность
+   RU: производство
+   RU: управление производством
+   RU: метод производства
+   RU: электроника твёрдого тела
+   RU: устанавливать ≤ref.V.≥ sich (auf etw. ≤Akk.≥) festle-
+   RU: принимать решение (в отношении чего-либо)
+   RU: твёрдый диск
+   RU: устанавливать
+   RU: устанавливать
+   RU: фиксировать 4. (en} lock,
+   RU: закреплять
+   RU: финансировать
+   RU: гибкий 2. (en} flexible
+   RU: гибкий
+   RU: жидкость
+   RU: требовать что-либо (от кого-либо/чего-
+   RU: оказывать содействие кому-либо/чему-либо 2. (en} benefit, pro-
+   RU: поддерживать 3. (en} mine
+   RU: добывать
+   RU: формующийся
+   RU: исследовательская группа
+   RU: исследовательская
+   RU: область исследова-
+   RU: продолжать развивать ≤ref.V.≥ sich fortentwickeln
+   RU: продолжать разви-
+   RU: прогресс 2. (en} advance, advance-
+   RU: достижение
+   RU: прогрессивный
+   RU: фотовольтаика
+   RU: сомнительный
+   RU: устройство гром-
+   RU: частота
+   RU: функция
+   RU: функциональный
+   RU: работать
+   RU: функционировать
+   RU: функциональная единица
+   RU: функциональная кла-
+   RU: гарантировать
+   RU: пригодный к использованию
+   RU: опас-
+   RU: оценка опасности
+   RU: опасная зона
+   RU: опасный
+   RU: структура
+   RU: корпус
+   RU: генерировать
+   RU: прибор
+   RU: низкий
+   RU: закрытый
+   RU: штатив 2. (en} frame (fr} châssis-support (it} telaio (ru} подставка
+   RU: охрана здо-
+   RU: обеспечивать
+   RU: метчик
+   RU: одинаковый 2. gleich bleibend (en} constant (fr} constant (it} uguale
+   RU: остающийся неизменным ≤Adv.≥ (en} in a moment (fr} tout de suite
+   RU: немедленно
+   RU: разделение
+   RU: графика, диаграмма
+   RU: предельный показатель
+   RU: крупнозернистый
+   RU: размер (кого-либо/чего-либо) 2. (en} quantity, variable
+   RU: величина
+   RU: масштаб
+   RU: основной ком-
+   RU: основная функция
+   RU: основа
+   RU: исследова-
+   RU: основной
+   RU: незаконченный
+   RU: полупроводник
+   RU: полупроводниковый элемент
+   RU: срок службы 2. (en} tenability (fr} immuabi-
+   RU: достоверность
+   RU: молоток
+   RU: использование 2. (en} handling (fr} application
+   RU: обращение
+   RU: манипуляционное оборудование
+   RU: аппаратное обеспечение
+   RU: домоуправление
+   RU: сложная задача
+   RU: производить
+   RU: устанавливать
+   RU: производитель
+   RU: скачи-
+   RU: иерархический
+   RU: примечание
+   RU: указывать на что-либо
+   RU: высокий
+   RU: в степени
+   RU: надземное строитель-
+   RU: высокочастотная цепь
+   RU: загружать
+   RU: высокочистый
+   RU: гибридный двигатель
+   RU: идеальное значение
+   RU: промышленность
+   RU: промышленный
+   RU: сцепляться
+   RU: информация 2. kein Pl. (en} infor-
+   RU: справочное бюро
+   RU: инфор-
+   RU: информационная технология
+   RU: обработка информации
+   RU: информировать
+   RU: инфракрасная передача данных
+   RU: инфраструктура
+   RU: техническая наука
+   RU: инновационный
+   RU: инсталляция
+   RU: инсталлировать
+   RU: поддержи-
+   RU: интегрировать
+   RU: интеллект künstliche Intelligenz (en} artificial intelli-
+   RU: искусствен-
+   RU: интерактивный
+   RU: междисциплинар-
+   RU: внутренний
+   RU: доступ в
+   RU: IP-адрес
+   RU: изоляция
+   RU: компьютерная защита
+   RU: юстировать
+   RU: кабель
+   RU: пропускная способность, мощность 2. (en} authority, expert
+   RU: эксперт
+   RU: коммерческий
+   RU: маркировка
+   RU: цепь
+   RU: детальный
+   RU: климатический
+   RU: метод кодирования
+   RU: комбинация, цифровой код
+   RU: относящийся к технике
+   RU: совместимый
+   RU: сложный
+   RU: компонент
+   RU: выносливость 2. meist Pl. (en} condition
+   RU: условие
+   RU: схема конференц-
+   RU: конфигурируемый
+   RU: конфигу-
+   RU: состав-
+   RU: стабильный
+   RU: постоянный
+   RU: конструкция
+   RU: конструктивный
+   RU: контакт
+   RU: контроль
+   RU: контролировать
+   RU: концепция
+   RU: сотрудничество
+   RU: сотрудничать
+   RU: правильный
+   RU: коррозия
+   RU: расходы
+   RU: теплофикация
+   RU: круговая диаграмма
+   RU: критерий
+   RU: критический
+   RU: искус-
+   RU: синтетический материал
+   RU: медь
+   RU: соединительная муфта
+   RU: кривая, изгиб
+   RU: график
+   RU: краткосрочный
+   RU: короткое замыкание
+   RU: лаборатория
+   RU: склад 2. (en} bearing (fr} palier (it} cuscinetto (ru} подшипник
+   RU: складской запас
+   RU: работник склада
+   RU: организация складского хозяйства
+   RU: ландшафтная архитектура
+   RU: долгосрочный
+   RU: сплавлять
+   RU: достигать, выполнять 2. (en} deliver,
+   RU: производить, развивать
+   RU: результат рыботы 2. (en} output,
+   RU: мощность 3. meist Pl.
+   RU: выплата, обеспечение
+   RU: услуга
+   RU: мощный
+   RU: руководство 2. (en} management
+   RU: руководство 3. (en} line (fr} ligne (it} linea
+   RU: линия 4. (en} cable, pipe (fr} conduite (it} tubazione (ru} проводка,
+   RU: поставлять
+   RU: накладная
+   RU: поставка
+   RU: линейный
+   RU: линейная диаграмма
+   RU: локальный
+   RU: решение
+   RU: нехватка 2. meist Pl. (en} fault (fr} vices (it} difetto
+   RU: недостаток
+   RU: мануальный
+   RU: машина
+   RU: машиностроение
+   RU: срок эксплуатации машины
+   RU: мера
+   RU: капитальная кон-
+   RU: мера
+   RU: соответствующий масштабу
+   RU: материал
+   RU: математический
+   RU: максимальный
+   RU: механический 2. selten Komp./Superl.
+   RU: машинальный
+   RU: мехатроника
+   RU: мехатронический
+   RU: медицинская техника
+   RU: многомер-
+   RU: динамика многотельных систем
+   RU: количество 2. (en} set (fr} ensemble (it} insieme (ru} множество
+   RU: управление с помощью меню
+   RU: отличительная особенность
+   RU: поддающийся измерению
+   RU: латунь
+   RU: измеритель-
+   RU: измерение
+   RU: метод
+   RU: микроэлектромеханический
+   RU: микроэлектроника
+   RU: относящийся к микротех-
+   RU: мини-
+   RU: минимум
+   RU: минимальные тре-
+   RU: смесь 2. meist Sing. (en} mixture (fr} mélange (it} misto (ru} комбина-
+   RU: сообщение
+   RU: средство
+   RU: средства 3. (en} average
+   RU: среднее значение
+   RU: среднесрочный
+   RU: техника мобильной связи
+   RU: моделировать
+   RU: модер-
+   RU: монтажная коробка
+   RU: монтировать 2. etw.
+   RU: устанавливать что-либо
+   RU: многодисцип-
+   RU: пополнять
+   RU: длительный 2. (en} sustainable (fr} durable (it} sostenibile (ru} устой-
+   RU: подтверждение ... (чему-либо/чего-либо)
+   RU: наноинженерия
+   RU: наночастица
+   RU: нанотехнология
+   RU: отрица-
+   RU: компонент
+   RU: напряжение сети
+   RU: сеть 2. (en} network (fr} réseau (it} rete (ru} сеть
+   RU: сетевое подключение
+   RU: сегмент сети
+   RU: новый
+   RU: новое строительство
+   RU: ново-
+   RU: нержавеющий
+   RU: низкий
+   RU: ниша
+   RU: нормирование
+   RU: записывать (себе) что-либо
+   RU: необходимый
+   RU: новшество
+   RU: численный 2. (en} numerical (fr} numérique
+   RU: цифровой
+   RU: использовать ≤tr.V.≥ 1. (en} use (fr} profiter de (it} sfrut-
+   RU: использовать 2. (en} use (fr} utiliser (it} usare (ru} использо-
+   RU: ориенти-
+   RU: полезный
+   RU: поверх 2. adverbiell ≤Dat.≥ oberhalb von (en} above (fr} au-dessus de
+   RU: выше чего-либо
+   RU: объектно-ориен-
+   RU: открытый 2. (en} outstanding (fr} impayé (it} non pagato (ru} неопла-
+   RU: вакантный
+   RU: экономический, экономичный
+   RU: оптимизировать
+   RU: оптический
+   RU: оптоэлектроника
+   RU: папка 2. (en} folder (fr} dossier (it} cartella (ru} папка
+   RU: надлежащий
+   RU: органиграмма
+   RU: организационная структура
+   RU: организовывать
+   RU: параллельный
+   RU: параметр
+   RU: подходить
+   RU: происходить ≤tr.V.≥ +haben
+   RU: проезжать
+   RU: отдел кадров
+   RU: перспектива 2. aus … Perspektive (en} from ... per-
+   RU: с ... точки
+   RU: физический
+   RU: планировать 2. (en} plan (fr} projeter (it} progettare
+   RU: планировать
+   RU: проектная организа-
+   RU: компактный
+   RU: положи-
+   RU: предпочтение
+   RU: практика
+   RU: практиче-
+   RU: имеющий практическую направленность
+   RU: ток первичной цепи
+   RU: продукт
+   RU: производство
+   RU: условия производства
+   RU: продуктивный
+   RU: стандарт на продукцию
+   RU: ассортимент продук-
+   RU: производить
+   RU: про-
+   RU: прогноз
+   RU: программировать
+   RU: язык программирования
+   RU: свя-
+   RU: проектирование
+   RU: протокол
+   RU: процент 2. nur Pl. (en} discount (fr} réduc-
+   RU: скидка
+   RU: процесс
+   RU: процессор
+   RU: возможность проведения испытаний
+   RU: отчёт об испыта-
+   RU: проверять
+   RU: экзамен, проверка
+   RU: точка,
+   RU: качество
+   RU: требова-
+   RU: исходный код
+   RU: источник
+   RU: колесо
+   RU: рамочное условие
+   RU: вести поиск
+   RU: компьютер
+   RU: архитектура компьютера
+   RU: сокращать 2. (en} reduce
+   RU: снижать
+   RU: рекомендация, ссылка
+   RU: регулярный 2. (en} regular (fr} régulier (it} regolarmente (ru} равно-
+   RU: правило
+   RU: правило
+   RU: регулировать
+   RU: относящийся к регулированию
+   RU: свод правил
+   RU: регенеративный, возобновляемый
+   RU: регистрировать
+   RU: замечать
+   RU: последовательное
+   RU: относительный
+   RU: ремонт
+   RU: ремонтировать
+   RU: революционизировать
+   RU: директива
+   RU: риск
+   RU: рисковать
+   RU: роботизированная система
+   RU: робототехника
+   RU: стойкий
+   RU: сырьевой материал
+   RU: роутер
+   RU: столбиковая диа-
+   RU: случай возникновения ущерба
+   RU: вредное вещество
+   RU: переключать что-либо на что-либо ≤intr.V.≥
+   RU: пере-
+   RU: выключатель
+   RU: логическая схема
+   RU: электрическая
+   RU: оценивать
+   RU: судовая техника
+   RU: заключать 2. etw. aus etw.
+   RU: заключить что-либо из чего-либо
+   RU: смазывать
+   RU: подкупать
+   RU: резать 2. (en} intersect (fr} couper (it} interse-
+   RU: пересекать
+   RU: точка пересечения 2. (en} interface (fr} interface
+   RU: интерфейс
+   RU: отвёртка
+   RU: защита
+   RU: защитное снаряжение
+   RU: защитные очки
+   RU: кон-
+   RU: сваривать
+   RU: предельное значение
+   RU: раскачивать
+   RU: опускать 2. (en} reduce (fr} réduire
+   RU: снижать ≤ref.V.≥ 1. sich senken (en} subside (fr} s’abais-
+   RU: опускаться 2. sich senken
+   RU: снижаться
+   RU: сенсорная сеть
+   RU: надёжный 2. (en} relia-
+   RU: надёжный
+   RU: безопасность 2. (en} certainty (fr} certitude (it} certezza
+   RU: уверенность
+   RU: требования безопасности
+   RU: относящийся к технике безопасности
+   RU: обеспечивать
+   RU: сохранять
+   RU: сохранение 2. (en} circuit breaker,
+   RU: предохранитель
+   RU: устройство макси-
+   RU: сигнал
+   RU: подпись
+   RU: симуляция
+   RU: симулировать
+   RU: набро-
+   RU: разработка программного обеспечения
+   RU: гелиотермальная энергетика
+   RU: ассортимент
+   RU: отсутствие
+   RU: находящийся под напряжением
+   RU: источник напряже-
+   RU: экономить
+   RU: склад 2. (en} memory (fr} mémoire (it} memoria (ru} запоминающее
+   RU: с запоминаемой программой
+   RU: специализироваться
+   RU: специаль-
+   RU: спецификация
+   RU: характерный 2. (en} specific (fr} spécifique (it} specifico (ru} специ-
+   RU: относящийся к технологиям языков
+   RU: ломкий
+   RU: стабильный
+   RU: стабильность
+   RU: стадия
+   RU: стальное литьё
+   RU: настройки по
+   RU: место расположения
+   RU: стартовать 2. (en} start
+   RU: стартовать ≤tr.V.≥ +haben (en} start
+   RU: запускать
+   RU: статика
+   RU: станция
+   RU: ста-
+   RU: статистика
+   RU: штепсель-
+   RU: блок питания со встроен-
+   RU: управлять 2. (en} control (fr} diriger,
+   RU: регулировать
+   RU: управление 2. (en} controller (fr} commande (it} con-
+   RU: блок управления
+   RU: сбой
+   RU: нарушение 2. (en} interference (fr} dérangement, interfé-
+   RU: нарушение 3. (en} fault (fr} panne (it} malfun-
+   RU: помеха
+   RU: износоустойчивость
+   RU: дорожное строительство
+   RU: электроэнергия 2. (en} river (fr} fleuve (it} fiume (ru} многоводная
+   RU: нарушение электро-
+   RU: про-
+   RU: цепь тока
+   RU: ско-
+   RU: перерыв в
+   RU: структура
+   RU: структурный
+   RU: издержки на единицу продукции
+   RU: количество штук
+   RU: вещество
+   RU: синтетический
+   RU: система
+   RU: систематический
+   RU: таблица
+   RU: клавишная панель
+   RU: техника
+   RU: технический
+   RU: технология
+   RU: технологический
+   RU: часть
+   RU: деталь
+   RU: испытательная установка
+   RU: основанный на тестиро-
+   RU: тестировать
+   RU: теоретический
+   RU: тепловой
+   RU: термопласт
+   RU: подземное и наземное строительство
+   RU: транзистор
+   RU: разделять
+   RU: тоннелестроение
+   RU: вышестоящий
+   RU: более высокого
+   RU: проверять
+   RU: переписы-
+   RU: переступать,
+   RU: транслиро-
+   RU: переписывать
+   RU: передавать
+   RU: передавать
+   RU: наблюдать
+   RU: перестраивать ≤intr.V.≥ (en} con-
+   RU: перестраивать
+   RU: оборот
+   RU: перемещать 2. etw. in etw.
+   RU: преобразовывать что-либо во что-либо
+   RU: реализовывать
+   RU: формирование окружающей среды
+   RU: техно-
+   RU: ненасыщенный
+   RU: ненадлежащий
+   RU: ненадёжный 2. (en} uncertain (fr} instable, incertain (it} incerto
+   RU: неопределённый
+   RU: прерывать
+   RU: перебивать
+   RU: размыкать, остана-
+   RU: ниже
+   RU: предприятие 2. (en} undertaking (fr} entreprise
+   RU: предприятие
+   RU: отличать
+   RU: различать
+   RU: прово-
+   RU: различный
+   RU: находиться ниже определённого уровня
+   RU: поддерживать
+   RU: обследовать,
+   RU: изменять
+   RU: скреплять, укоренять
+   RU: фиксировать
+   RU: ответственный
+   RU: перерабатывать
+   RU: улучшать
+   RU: соединять 2. (en} con-
+   RU: соединять 3. (en} put through (fr} mettre
+   RU: соединять ≤ref.V.≥ sich verbinden
+   RU: соединяться
+   RU: потреблять
+   RU: композицион-
+   RU: удваивать
+   RU: согласовывать
+   RU: метод 2. (en} proceedings, lawsuit (fr} procédure (it} processo
+   RU: процесс
+   RU: технология производства
+   RU: увеличивать
+   RU: соотношение 2. (en} relationship (fr} relation (it} relazione
+   RU: отношение
+   RU: вести перего-
+   RU: стечение 2. (en} function composition, con-
+   RU: цепочка
+   RU: уменьшать
+   RU: соединять
+   RU: растекаться 2. (en} run (fr} suivre (it} pas-
+   RU: проходить 3. (en} go (fr} se dérouler (it} svolgersi (ru} прохо-
+   RU: избегать
+   RU: распоряжение
+   RU: снижать
+   RU: ухудшать
+   RU: версия
+   RU: снабжение
+   RU: понимание
+   RU: понимать
+   RU: крепление раскосами
+   RU: распре-
+   RU: углубление 2. meist Sing. (en} deepening (fr} creusement (it} avvalla-
+   RU: углубление 3. meist Sing. (en} deepening (fr} approfondisse-
+   RU: углубление
+   RU: замещать 2. (en} represent (fr} représen-
+   RU: представлять 3. etw. vertreten (en} represent sth
+   RU: представлять что-либо
+   RU: вызывать
+   RU: управлять 2. (en} man-
+   RU: управлять
+   RU: управление 2. kein Pl. (en} administration
+   RU: управление, администрирование
+   RU: использовать
+   RU: отбросить
+   RU: использовать
+   RU: переплетение, взаимосвязь
+   RU: составлять список
+   RU: регистрировать
+   RU: разнообразный
+   RU: разносторонний
+   RU: виртуальный
+   RU: доверенность
+   RU: прогноз
+   RU: предписание
+   RU: моделирование
+   RU: имеющийся
+   RU: временный
+   RU: иметь место, быть представленным
+   RU: имеющийся в запасе
+   RU: склад
+   RU: предлагать что-либо (кому-либо)
+   RU: предписание
+   RU: представлять кого-либо/
+   RU: переводить вперёд ≤ref.V.≥ sich ≤Dat.≥ etw. vorstellen (en} imagine sth
+   RU: представлять себе что-либо
+   RU: приемущество
+   RU: расти 2. (en} increase (fr} augmenter
+   RU: увеличиваться
+   RU: заметный
+   RU: перемена
+   RU: товар
+   RU: предостерегать (от чего-либо/кого-
+   RU: ждать ≤tr.V.≥ (en} maintain (fr} entretenir
+   RU: обслуживать
+   RU: техническое обслуживание
+   RU: гидротехническое строи-
+   RU: веб-приложение
+   RU: возможность повышения квалификации
+   RU: усовершенствовать ≤ref.V.≥ sich weiter-
+   RU: продолжать
+   RU: передавать что-либо (кому-
+   RU: передавать что-либо
+   RU: обширный, далеко идущий 2. (en} long-range (fr} à longue portée
+   RU: дальнего действия
+   RU: волна
+   RU: волна 3. (en} wave-
+   RU: волна
+   RU: инструмент 2. (en} tool (fr} outil (it} strumento (ru} инструмент
+   RU: стои-
+   RU: сопротивление 2. (en} resistor
+   RU: резистор
+   RU: стойкий
+   RU: повторять
+   RU: пригодность для
+   RU: действовать 2. (en} seem (fr} avoir l’air (it} sem-
+   RU: казаться
+   RU: дей-
+   RU: степень эффективности
+   RU: экономика
+   RU: экономический
+   RU: осно-
+   RU: научный
+   RU: показывать 2. (en} show (fr} montrer (it} mostrare
+   RU: показывать
+   RU: истечение времени
+   RU: период времени
+   RU: централь-
+   RU: цель
+   RU: зона
+   RU: зона
+   RU: доступ
+   RU: будущий
+   RU: многообещающий
+   RU: прогрессивный
+   RU: допуск
+   RU: монтировать
+   RU: обобщать 2. (en} combine (fr} regrouper (it} riunire (ru} объединять
+   RU: состав
+   RU: дополнительный
+   RU: заверять кого-либо в чём-либо
+   RU: ответственный
+   RU: соглашаться с кем-либо 2. einer Sache ≤Dat.≥ zustim-
+   RU: одобрять что-либо
+   RU: надёжный
+   RU: предписывать, назначать
+   RU: инцидент
+   RU: цилиндр
+   RU: Числа и единицы измерения
+
+Y01 null / eins                 0/1     zwei / drei                      2/3 [nʊl / ae ͜ ns]                       [ʦvae ͜ / drae ͜ ]
+
+Y02 vier / fünf                 4/5     sechs / sieben                   6/7 [fiːɐ̯/ fʏnf]                       [zɛks / ˈziːbm̩]
+
+Y03 acht / neun                 8/9     zehn / elf                  10 / 11 [axt / nɔø ͜ n]                       [ʦeːn / ɛlf ]
+
+Y04 zwölf / dreizehn          12 / 13   vierzehn / fünfzehn 14 / 15 [ʦvœlf / ˈdrae ͜ ʦeːn]                [ˈfɪʳʦeːn / ˈfʏnfʦeːn]
+
+Y05 sechzehn / siebzehn       16 / 17   achtzehn /                  18 / 19 [ˈzɛçʦeːn / ˈziːpʦeːn]              neunzehn [ˈaxʦeːn / ˈnɔø ͜ nʦeːn]
+
+Y06 zwanzig /                 20 / 21   zweiundzwanzig / 22 / 23 einundzwanzig                       dreiundzwanzig [ˈʦvanʦɪç /                         [ˈʦvae ͜ |ʊntˈʦvanʦɪç / ˈae ͜ n|ʊntˈʦvanʦɪç]                  ˈdrae ͜ |ʊntˈʦvanʦɪç]
+
+Y07 vierundzwanzig /          24 / 25   sechsundzwanzig / 26 / 27 fünfundzwanzig                      siebenundzwanzig [ˈfiːɐ̯|ʊntˈʦvanʦɪç /               [ˈzɛks|ʊntˈʦvanʦɪç / ˈfʏnf|ʊntˈʦvanʦɪç]                  ˈziːbm̩|ʊntˈʦvanʦɪç]
+
+Y08 achtundzwanzig /          28 / 29   dreißig / vierzig           30 / 40 neunundzwanzig                      [ˈdrae ͜ sɪç / ˈfɪʳʦɪç] [ˈaxt|ʊntˈʦvanʦɪç / ˈnɔø ͜ n|ʊntˈʦvanʦɪç]
+
+Y09 fünfzig / sechzig         50 / 60   siebzig / achtzig           70 / 80 [ˈfʏnfʦɪç / ˈzɛçʦɪç]                [ˈziːpʦɪç / ˈaxʦɪç]
+
+Y10 neunzig / hundert        90 / 100   tausend /                  1000 / [ˈnɔø ͜ nʦɪç / ˈhʊndɐt]               eine Million               1000000 ͜ zn̩t / ae [ˈtao         ͜ nə mɪˈli̯ oːn]
+
+Y11 1 Milligramm (mg) [ae ͜ n ˈmɪligram]
+   RU: 1 миллиграмм (мг)
+
+Y12 1 Gramm (g) [ae ͜ n ˈgram]
+   RU: 1 грамм (г)
+
+Y13 1 Pfund (Pfd., Pf.) [ae ͜ n ˈpfʊnt]
+   RU: 1 фунт (ф)
+
+Y14 1 Kilogramm (kg) [ae ͜ n ˈkiːlogram]
+   RU: 1 килограмм (кг)
+
+Y15 1 Tonne (t) [ˈae ͜ nə ˈtɔnə]
+   RU: 1 тонна (т)
+
+Y16 1 Millimeter (mm) [ae ͜ n ˈmɪlimeːtɐ]
+   RU: 1 миллиметр (мм)
+
+Y17 1 Zentimeter (cm) [ae ͜ n ˈʦɛntimeːtɐ]
+   RU: 1 сантиметр (см)
+
+Y18 1 Dezimeter (dm) [ae ͜ n ˈdeʦimeːtɐ]
+   RU: 1 дециметр (дм) Zahlen und Maßeinheiten
+
+Y19 1 Meter (m) [ae ͜ n ˈmeːtɐ]
+   RU: 1 метр (м)
+
+Y20 1 Kilometer (km) [ae ͜ n ˈkiːlomeːtɐ]
+   RU: 1 километр (км)
+
+Y21 1 Quadratzentimeter (cm²) [ae ͜ n kvaˈdraːtʦɛntimeːtɐ]
+   RU: 1 квадратный сантиметр (см²)
+
+Y22 1 Kubikmeter (m³) [ae ͜ n kuˈbiːkmeːtɐ]
+   RU: 1 кубический метр (м³)
+
+Y23 1 Ar (a) [ae ͜ n aːʳ]
+   RU: 1 ар (а)
+
+Y24 1 Hektar (ha) [ae ͜ n ˈhɛktaːʳ]
+   RU: 1 гектар (га)
