@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
 import { testDb } from "./d1";
-import { askModels } from "../src/gemini";
+import { askModels, requestBody } from "../src/gemini";
 
 describe("shared Gemini key rotation", () => {
   it("makes all ten configured keys available to every learner in one shared pool", async () => {
@@ -59,6 +59,13 @@ describe("shared Gemini key rotation", () => {
     const { db } = testDb();
     const read = (name: string) => name === "GEMINI_API_KEY_2" ? "secret-c" : undefined;
     expect(await nextGeminiKeys(db, read)).toEqual([{ slot: "key_2", key: "secret-c" }]);
+  });
+});
+
+describe("dialogue request budget", () => {
+  it("keeps the generated reply budget compact for short spoken turns", () => {
+    const body = requestBody({ system: "short", history: [], input: { text: "Hallo" } });
+    expect(body.generationConfig.maxOutputTokens).toBe(384);
   });
 });
 
