@@ -9,7 +9,7 @@ Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and 
 | 2 Language base | Built: 538 sourced records, 10 scenarios; 217 dialect records approved; 321 Standard German records still have review status `none`; 103 dialect-only records have no Standard German equivalent. Native-speaker review remains necessary. |
 | 3 Voice selection | Benchmark and 20-phrase set prepared; no provider selected. Native-speaker recordings, listening scores and measured cost/latency comparison remain open. |
 | 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live WebSocket proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; real-key session-resumption/reconnect and physical-device acceptance remain open. |
-| 5 Learning algorithms | Implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection. |
+| 5 Learning algorithms | Core implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection by term coverage. Proficiency-level placement/adaptation remains unimplemented. |
 | 6 Quality control | Implemented: 100-sentence live gate. Latest verified result: 100% detection, 0% false alarms, 0% unanswered. Thresholds remain >=80% detection, <=5% false alarms, <=20% unanswered. |
 | 7 Extension | Partially implemented: desktop and Android/iPhone Chromium viewport tests. Physical-device acceptance, pronunciation validation, Swiss privacy/legal review and learner pilot remain gated. |
 
