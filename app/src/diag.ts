@@ -65,7 +65,7 @@ export async function summary(db: D1Database) {
        )
        SELECT kind, n,
               CAST(ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN value_ms END)) AS INTEGER) AS median_ms,
-              MAX(CASE WHEN rn >= CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
+              MAX(CASE WHEN rn = CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
        FROM ranked GROUP BY kind, n`,
     )
     .all<{ kind: string; n: number; median_ms: number; p95_ms: number }>();
@@ -84,7 +84,7 @@ export async function summary(db: D1Database) {
        )
        SELECT kind, slot, model, n AS successes,
               CAST(ROUND(AVG(CASE WHEN rn IN ((n + 1) / 2, (n + 2) / 2) THEN value_ms END)) AS INTEGER) AS median_ms,
-              MAX(CASE WHEN rn >= CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
+              MAX(CASE WHEN rn = CAST((n * 95 + 99) / 100 AS INTEGER) THEN value_ms END) AS p95_ms
        FROM ranked GROUP BY kind, slot, model, n ORDER BY kind, slot, model`,
     )
     .all<{ kind: string; slot: string; model: string; successes: number; median_ms: number; p95_ms: number }>();
