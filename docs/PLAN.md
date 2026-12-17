@@ -2,61 +2,66 @@
 
 Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable algorithms and code, quality of results, response speed, automatic diagnostics, automated development.
 
-## Decisions
+## Owner decisions
+
 1. Technical dialect: technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar.
-2. Deployment through GitHub Actions, only after all checks pass.
+2. Deployment through GitHub Actions, only after required checks pass.
 3. English UI; learning content in German and dialect; explanations in Russian.
 4. **Gemini credentials and quotas:** all learners and the Owner use the same global pool of every configured Gemini key. No learner owns a key or has an individual quota/budget. Fallback tries the remaining keys. The same policy applies to future paid keys; do not introduce per-learner isolation or spending caps without a new explicit Owner decision. Learning progress remains separated by learner.
-## Stages
-| # | Stage | Scope | Done when |
+5. Learners begin only after the product is complete and fully tested and the Owner authorises the pilot.
+
+## Stages and current status
+
+| # | Stage | Current state | Remaining acceptance work |
 |---|---|---|---|
-| 0 | Order and automation | Docs match decisions, clean dependencies, lint, one version source, auto-deploy with rollback | A change in `main` reaches production or rolls back by itself |
-| 1 | Diagnostics | Health with checks, client error and latency log, report page, daily monitor that opens an issue, browser tests | The cause of a failure is visible without screenshots |
-| 2 | Language base | One record format (DE, RU, dialect, topic, source, label, reviewer), import of glossaries, lessons v4 and phrases with schema, duplicate and conflict checks, technical scenarios, native-speaker review page | Every word shown has a source and a status |
-| 3 | Voice selection | Same phrase set across Gemini Live 3.8, OpenAI Realtime/GPT-Live and Suisse Speech voice-agent plus STT/TTS pipeline; measure latency, cost, dialect quality and technical terms | Choice made from a measurement table and the Owner's listening test |
-| 4 | Voice dialogue | Full mock simulator first, then turn-by-turn Gemini dialogue (Owner decision 2026-12-17), later Gemini Live WebSocket proxy with server-held shared-pool keys, transcript, reconnect/session resumption, text fallback, passphrase, PWA; no per-learner API quota or budget partition | 10-minute conversation without drops; latency measured on every turn |
-| 5 | Learning algorithms | Session analysis with strict schema, retry and deduplication; FSRS spaced repetition; level and scenario selection; feedback in Russian; progress | The next lesson is built from earlier results |
-| 6 | Quality control | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics on every prompt, model or vocabulary change | A regression blocks the release |
-| 7 | Extension | Pronunciation scoring (only with a verified model and reference audio), real-device acceptance, Swiss data-residency decision and legal review; avatar last | After a week of real use |
+| 0 | Order and automation | Implemented; 0.7.4 deployed; CI gates and rollback workflow active. | Confirm the Node 24 CI alignment; consider branch protection when the GitHub plan permits it. |
+| 1 | Diagnostics | Implemented: health/database checks, client error and latency log, report page, daily monitor, D1-backed global key rotation and per-key/model statistics. | Improve production latency visibility and alerting; verify monitor's issue-creation path operationally. |
+| 2 | Language base | 538 sourced records, 10 scenarios, lessons and native-speaker review page. 217 dialect records approved; 321 Standard German records remain `review=none`; 103 dialect-only records have no Standard German equivalent. | Native-speaker review of remaining Standard German records, translations and all dialect forms; verify technical vocabulary and accepted variants. |
+| 3 | Voice selection | Provider benchmark and 20 fixed phrases prepared. | Record authentic native Churerdeutsch samples; run blind listening and score latency, quality and real provider cost; Owner chooses provider. |
+| 4 | Voice dialogue | Turn-by-turn Gemini path deployed; Gemini Live WebSocket prototype, one-time tickets and session-resumption code implemented behind a disabled flag. | Real-key end-to-end Live test, reconnect/session-resumption test, 10-minute stability and physical Android/iOS acceptance. Keep turn-by-turn fallback. |
+| 5 | Learning algorithms | Implemented: strict-schema analysis, second examiner, retry/fallback, deduplication, FSRS, learner progress, Russian feedback and mistake-driven repetition. | Monitor quality in real learner-like conversations; retain regression gate on prompt/model/data changes. |
+| 6 | Quality control | Implemented: 100 reference sentences (50 seeded errors, 50 clean), live Gemini gate. Latest verified result: 100% detection, 0% false alarms, 0% unanswered. | Expand evaluation for dialect variants, technical safety language and speech-recognition noise without weakening existing thresholds. |
+| 7 | Extension | PWA/offline shell and desktop/mobile-viewport Chromium E2E projects implemented. | Physical-device tests, validated pronunciation assessment, Swiss privacy/legal decision, pilot and Owner sign-off. Avatar remains last priority. |
 
 ## Targets (not measurements)
+
 | Metric | Target |
 |---|---|
-| Median time to first reply audio | < 1000 ms, later < 550 ms |
+| Median time to first reply audio | < 1,000 ms, later < 550 ms |
 | Successful connections | >= 99% |
 | Forbidden dialect forms | 0 |
 | Seeded errors detected | >= 80% |
 | False corrections | <= 5% |
+| Unanswered evaluation items | <= 20% |
 
-## Known risks
+The latest production smoke measured a 2,019 ms median total turn time over six turns. This is above the <1,000 ms target and is not a first-audio measurement; do not report it as meeting the latency goal.
+
+## Known risks and constraints
+
 - No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
 - Whisper transcripts are close to Standard German and are not a dialect corpus.
 - Voice cost per minute depends strongly on session length. All learners intentionally share all provider keys and quotas; there are no per-learner limits or budget partitions. Provider billing and legal terms remain applicable.
-- Third-party books and source material moved to the `archive` branch (2026-12-17); they remain in the Git history of `main`, which must be cleaned before any publication.
-- `main` cannot be branch-protected on the current GitHub plan.
+- Third-party books and source material moved to the `archive` branch (2026-12-17); they remain in the Git history of `main`, which must be cleaned before any public release.
+- The current D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
+- The current CI workflow previously used Node 22 although `ts-fsrs@6.0.1` declares Node >=24; CI was updated to Node 24 and that follow-up run must be confirmed green.
+- The provider diagnostic step after deploy is marked `continue-on-error`; a provider smoke failure warns but does not itself roll back the Worker.
+- `main` is not branch-protected on the current GitHub plan.
 
-## Current state (2026-12-17, version 0.7.4)
-Stages 0, 1, 5 and 6 are implemented. Stage 2 contains 538 records with source and Russian explanation; 217 dialect records are marked approved, 321 Standard German records have review status `none`, and 103 dialect-only records intentionally have no Standard German equivalent. There are 10 scenarios and 100 evaluation sentences (50 seeded errors, 50 clean). Stage 3 has a documented provider benchmark (VOICE_BENCHMARK.md) and 20 fixed phrases, but listening/native-speaker scoring is pending. Stage 4 has a Gemini Live WebSocket proxy and browser client behind STREAMING_VOICE_ENABLED (STREAMING_DESIGN.md), with one-time hashed tickets and session resumption; the flag remains false by default until a real-key session, reconnect/session-resumption and device checks pass. Any of the ten key slots can activate live mode; no slot is reserved for the Owner, and learner codes are derived from APP_PASSPHRASE rather than a Gemini key. Stage 7 has desktop, Android-viewport and iPhone-viewport Chromium E2E projects; physical Android/iOS microphone tests remain open. Swiss privacy/legal review, native-speaker listening/recording and the learner pilot remain gated. See LEGAL_REVIEW_CHECKLIST.md, PILOT_PLAN.md and PRONUNCIATION_EVALUATION.md. Learners start only after the product is complete and fully tested (Owner decision).
+## Verified 0.7.4 release snapshot (17 December 2026)
 
-## Automated backlog (no people needed)
-Done in this order; each step ships through CI with its own tests.
+GitHub Actions run `50127149938` for production commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa` passed the structure/privacy/secret gates, lint, typecheck, data check, 62 unit tests, dependency audit (0 vulnerabilities), 27 Chromium E2E tests, Wrangler dry-run, live quality evaluation and deployment smoke check. The live quality result was 100% seeded-error detection, 0% false alarms and 0% unanswered on 100 sentences. Nine numbered Gemini slots were successfully exercised; the base slot was not shown in the provider diagnostic output. Six live turns passed with a 2,019 ms median total turn time.
 
-| Version | Work | Verified by |
-|---|---|---|
-| 0.3.0 | Missing Russian explanations, topic lessons, spaced repetition (FSRS), progress per learner, data deletion | Unit, API and browser tests |
-| 0.4.0 | Analysis after a conversation (strict schema, retry, deduplication), feedback in Russian, mistakes go into repetition, next scenario from earlier results | Unit and API tests with fake model answers |
-| 0.5.0 | Reference dialogues with seeded errors; detection, false-correction and forbidden-form metrics; a regression blocks the deployment | Live evaluation in CI |
-| 0.6.x | Installable app, offline shell, latency in the report, 10-minute session test, CI upkeep | Browser and unit tests |
-| later | Streaming speech-to-speech, more modules and scenarios | Needs a model choice and a listening test |
+The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 primary is WEUR. See `docs/EXECUTION_STATE.md` and `docs/AUDIT_REPORT.md` for the full operational snapshot and follow-up priorities.
 
-Status 2026-12-17: 0.3.0 to 0.7.2 are built. The remaining automated work is the streaming voice prototype, device simulation and additional benchmark instrumentation.
+## Remaining work — no artificial completion claims
 
-## Next automated candidates
-1. Capture native-speaker recordings for the 20 fixed phrases in `app/data/voice-eval.json` (requires a consenting speaker; no synthetic audio may substitute).
-2. Validate the feature-flagged Gemini Live proxy with a real shared-pool key; add session resumption/reconnect and test the 10-minute session target.
-3. Complete physical Android/iOS microphone tests, native-speaker voice scoring and the legal pre-pilot checklist.
+1. **Performance:** profile model cascade, hedging and request path; measure first-token/first-audio separately from total turn time; reduce median latency below 1,000 ms without lowering quality.
+2. **Streaming voice:** run controlled Owner-only real-key tests, validate Gemini Live session resumption and reconnect, interruptions, text fallback and 10-minute stability; keep the feature flag off until accepted.
+3. **Physical devices:** test Android Chrome and iOS Safari microphones, speakers, Bluetooth, permissions, backgrounding and network interruptions.
+4. **Language quality:** record authentic Churerdeutsch reference audio for all 20 phrases; obtain native-speaker listening scores; review the 321 Standard German entries and all translations/dialect forms.
+5. **Privacy/legal:** complete Swiss legal review, provider DPAs/subprocessors/retention/location assessment, privacy notice, consent, deletion/retention and learner-age requirements.
+6. **Pilot:** after all gates above, run the two-week pilot for up to ten learners only after explicit Owner approval.
+7. **Publication hygiene:** remove third-party copyrighted books/source material from Git history before making the repository public.
+8. **Operational hardening:** decide whether provider smoke checks should block deployment, improve alert/monitor verification, and enable branch protection when available.
 
-Done in 0.7.0: ten modules, 100 reference sentences, a parallel second request when a model is slow. In 0.7.2: D1-backed global Gemini key rotation, no learner quotas, per-key/model diagnostics and a 5% false-correction gate. In 0.7.3: ten learner codes over the same ten unprivileged key slots, passphrase-derived access codes, streaming WebSocket prototype with one-time tickets/session resumption, 20-phrase voice benchmark, mobile viewport E2E, and legal/pilot/pronunciation plans.
-
-## Needs people (not scheduled yet)
-Native-speaker check of all dialect forms and translations once the product is complete (Owner decision), listening test for voices, pronunciation reference audio, pilot with learners, legal review, cleaning third-party books out of the Git history before publication.
+Historical milestones 0.3.0–0.7.4 are recorded in `CHANGELOG.md`; the detailed current state is in `ROADMAP.md`.
