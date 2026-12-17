@@ -11,7 +11,7 @@
 7. Name `CLOUDFLARE_API_TOKEN`, paste the token, **Add secret**.
 8. Open the **Actions** tab, select **KI-JobSprache GR CI**, **Run workflow**.
 
-Expected: all three jobs are green, and `/api/health` on https://jobsprache-mvp.ecooorg.workers.dev shows version `0.1.2` or later with `"ok":true`.
+Expected: all three jobs are green, and `/api/health` on https://jobsprache-mvp.ecooorg.workers.dev shows version `0.7.3` or later with `"ok":true`.
 
 **Error `Token has no D1 access` (code 7403):** open https://dash.cloudflare.com/profile/api-tokens, choose **Edit** in the token menu, add `Account` / `D1` / `Edit`, check that your account is listed under account resources, and save. The token value stays the same, so the GitHub secret does not change. Then open the failed run in **Actions** and choose **Re-run failed jobs**.
 
