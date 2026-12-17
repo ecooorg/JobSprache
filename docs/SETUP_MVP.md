@@ -23,7 +23,7 @@ Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Se
 ## Live dialogue (`FOR_NAVIGATOR`)
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
-2. `GEMINI_API_KEY` and optional `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. All ten learner profiles and the Owner share every configured key; no slot is reserved for the Owner or assigned to a learner. Any one of the ten slots can be the first configured key.
+2. Configure any one or more of the ten slots: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. All ten learner profiles and the Owner share every configured key; no slot is reserved for the Owner or assigned to a learner. Any one of the ten slots can be the only configured key.
 3. `APP_PASSPHRASE`: your own password, at least 10 characters. You type it on the Practice page.
 4. Actions → KI-JobSprache GR CI → Run workflow.
 
