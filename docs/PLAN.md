@@ -34,7 +34,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 | False corrections | <= 5% |
 | Unanswered evaluation items | <= 20% |
 
-The last verified production smoke measured a 2,019 ms median total turn time over six turns. This is above the <1,000 ms target and is not a first-audio measurement. Browser speech-synthesis start is now measured separately as talk.first_audio; collect enough production samples before claiming an improvement.
+The 0.7.5 production smoke measured a 1,654 ms median total turn time over six turns (slowest 6,544 ms), about 18% below the previous 2,019 ms median but still above the <1,000 ms target. This is not a first-audio measurement; browser speech-synthesis start is separately instrumented as talk.first_audio. Browser speech-synthesis start is now measured separately as talk.first_audio; collect enough production samples before claiming an improvement.
 
 ## Known risks and constraints
 
@@ -49,18 +49,18 @@ The last verified production smoke measured a 2,019 ms median total turn time ov
 
 ## Verified 0.7.4 release snapshot (17 December 2026)
 
-GitHub Actions run `50127149938` for application source commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa` passed the structure/privacy/secret gates, lint, typecheck, data check, 62 unit tests, dependency audit (0 vulnerabilities), 27 Chromium E2E tests, Wrangler dry-run, live quality evaluation and deployment smoke check. The live quality result was 100% seeded-error detection, 0% false alarms and 0% unanswered on 100 sentences. Nine numbered Gemini slots were successfully exercised; the base slot was not shown in the provider diagnostic output. Six live turns passed with a 2,019 ms median total turn time.
+GitHub Actions run `50148545013` deployed version 0.7.5 from commit `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`. All gates passed: 70 unit tests, 27 Chromium E2E tests, Node 24, dependency audit (0 vulnerabilities), Wrangler dry-run, D1 migration, deployment smoke and live quality (100% seeded-error detection, 0% false alarms, 0% unanswered on 100 sentences). Numbered Gemini slots 1–9 passed; base key received HTTP 429 on gemini-3.5-flash-lite, while fallback and six live turns succeeded. Median total turn time was 1,654 ms, slowest 6,544 ms.
 
 The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 primary is WEUR. See `docs/EXECUTION_STATE.md` and `docs/AUDIT_REPORT.md` for the full operational snapshot and follow-up priorities.
 
 ## Technical backlog — execute without waiting on Owner-owned prerequisites
 
-1. Complete CI verification and deployment for version 0.7.5.
+1. Keep the 0.7.5 production release green; current main has passed app tests and extended security checks.
 2. Use the new talk.first_audio metric and existing model/turn timings to profile latency; optimise the request and speech-start path without weakening quality thresholds or silently increasing paid parallel calls.
 3. Complete and extend tests for D1 atomic analysis claims, concurrent review deduplication and UTF-8 body limits.
 4. Harden Gemini Live protocol handling with deterministic mocked tests for reconnect, interruption, ticket expiry, session resumption and fallback; keep production flag off until Owner-coordinated acceptance.
 5. Improve quality-evaluation coverage for speech-recognition noise, technical safety language and valid regional variants without weakening thresholds.
-6. Add automated monitoring/alert-path and migration/health checks; keep release gates reproducible.
+6. Monitor the production alert path with a controlled failure/recovery event; keep migration/health checks and release gates reproducible.
 7. Review and fix any additional issues exposed by CI, browser tests or production diagnostics.
 
 ## Owner-owned pre-use prerequisites — not engineering blockers
