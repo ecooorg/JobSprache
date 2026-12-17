@@ -79,7 +79,7 @@ describe("turn input", () => {
 describe("live websocket subprotocols", () => {
   const ticket = "a".repeat(64);
   it("accepts exactly one valid ticket and a bounded session-resume handle", () => {
-    const resume = btoa("resume-handle").replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+    const resume = btoa("resume-handle").replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
     expect(connectionFromProtocols(`jobsprache.v1, ticket.${ticket}, resume.${resume}, slot.key_3`)).toEqual({
       ticket, resumeHandle: "resume-handle", slot: "key_3",
     });
