@@ -164,10 +164,7 @@ function bridge(server: WebSocket, upstream: WebSocket, onFirstAudio: (ms: numbe
       try {
         const message = JSON.parse(event.data) as { serverContent?: { inputTranscription?: { text?: string }; modelTurn?: { parts?: Array<{ inlineData?: { mimeType?: string }; inline_data?: { mime_type?: string } }> }; turnComplete?: boolean } };
         const content = message.serverContent;
-        if (content?.inputTranscription?.text) {
-          lastInputAt = Date.now();
-          measured = false;
-        }
+        if (content?.inputTranscription?.text && !measured) lastInputAt = Date.now();
         const hasAudio = content?.modelTurn?.parts?.some((part) =>
           (part.inlineData?.mimeType ?? part.inline_data?.mime_type ?? "").startsWith("audio/pcm"),
         );
@@ -175,7 +172,7 @@ function bridge(server: WebSocket, upstream: WebSocket, onFirstAudio: (ms: numbe
           measured = true;
           onFirstAudio(Date.now() - lastInputAt);
         }
-        if (content?.turnComplete) {
+        if (content?.turnComplete || content?.interrupted) {
           lastInputAt = null;
           measured = false;
         }
