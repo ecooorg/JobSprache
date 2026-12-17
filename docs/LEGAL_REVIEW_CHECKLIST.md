@@ -12,7 +12,9 @@ Status: technical pre-review only. This is not a legal opinion and does not esta
 
 ## Data-location finding
 
-Cloudflare's current D1 documentation lists jurisdiction restrictions for the EU, US and FedRAMP, but not Switzerland. A western-Europe location hint is not a guarantee of Swiss storage. A Switzerland-specific Cloudflare Regional Services option controls where HTTPS traffic is decrypted/served; it does not by itself move D1 storage or third-party model processing into Switzerland.\n\n**Actual JobSprache database inspection (17 December 2026):** the production D1 database `jobsprache-db` reports primary region `WEUR` (Western Europe), `jurisdiction: null`, and read replication disabled; the query was served by `WEUR` / `AMS`. This is Western European placement, not Swiss data residency and not a contractual jurisdiction restriction. The Wrangler file does not declare a D1 jurisdiction. Do not describe the current deployment as Swiss-hosted.
+Cloudflare's current D1 documentation lists jurisdiction restrictions for the EU, US and FedRAMP, but not Switzerland. A western-Europe location hint is not a guarantee of Swiss storage. A Switzerland-specific Cloudflare Regional Services option controls where HTTPS traffic is decrypted/served; it does not by itself move D1 storage or third-party model processing into Switzerland.
+
+**Actual JobSprache database inspection (17 December 2026):** the production D1 database `jobsprache-db` reports primary region `WEUR` (Western Europe), `jurisdiction: null`, and read replication disabled; the query was served by `WEUR` / `AMS`. This is Western European placement, not Swiss data residency and not a contractual jurisdiction restriction. The Wrangler file does not declare a D1 jurisdiction. Do not describe the current deployment as Swiss-hosted.
 
 Before making a Swiss-hosting claim:
 1. Inspect the actual D1 database jurisdiction and primary location in the Cloudflare dashboard/API.
