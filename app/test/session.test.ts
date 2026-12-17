@@ -36,6 +36,7 @@ describe("session", () => {
     expect(messages[1]).toBe("you:Hier ist der Not-Halt.");
     expect(messages[2]).toContain(scenario.terms[0]);
     expect(states.at(-1)).toBe("listening");
+    expect(events).toContain("talk.turn.start");
   });
   it("refuses empty and overlapping turns", async () => {
     const { session } = setup();
