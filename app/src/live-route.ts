@@ -12,28 +12,33 @@ function decodeProtocolValue(token: string, prefix: string): string | null {
   try {
     const encoded = token.slice(prefix.length).replace(/-/g, "+").replace(/_/g, "/");
     const binary = atob(encoded + "=".repeat((4 - (encoded.length % 4)) % 4));
-    return new TextDecoder().decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
+    return new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(binary, (char) => char.charCodeAt(0)));
   } catch {
     return null;
   }
 }
 
-function connectionFromProtocols(
+export function connectionFromProtocols(
   header: string | null,
 ): { ticket: string; resumeHandle: string | null; slot: string | null } | null {
-  const protocols = (header ?? "").split(",").map((value) => value.trim());
-  const ticketToken = protocols.find((value) => value.startsWith("ticket."));
-  if (!protocols.includes(PROTOCOL) || !ticketToken) return null;
-  const ticket = ticketToken.slice(7);
-  if (!/^[0-9a-f]{64}$/.test(ticket)) return null;
-  const resume = protocols.find((value) => value.startsWith("resume."));
-  const resumeHandle = resume ? decodeProtocolValue(resume, "resume.") : null;
-  const slotToken = protocols.find((value) => value.startsWith("slot."));
-  const slot = slotToken?.slice(5) ?? null;
+  const protocols = (header ?? "").split(",").map((value) => value.trim()).filter(Boolean);
+  if (!protocols.includes(PROTOCOL)) return null;
+  const unknown = protocols.filter((value) =>
+    value !== PROTOCOL && !value.startsWith("ticket.") && !value.startsWith("resume.") && !value.startsWith("slot."),
+  );
+  if (unknown.length) return null;
+  const tickets = protocols.filter((value) => value.startsWith("ticket."));
+  if (tickets.length !== 1 || !/^[0-9a-f]{64}$/.test(tickets[0].slice(7))) return null;
+  const resumes = protocols.filter((value) => value.startsWith("resume."));
+  if (resumes.length > 1) return null;
+  const resumeHandle = resumes.length ? decodeProtocolValue(resumes[0], "resume.") : null;
+  if (resumes.length && (!resumeHandle || resumeHandle.length > 4096)) return null;
+  const slots = protocols.filter((value) => value.startsWith("slot."));
+  if (slots.length > 1) return null;
+  const slot = slots[0]?.slice(5) ?? null;
   if (slot && !/^key_[0-9]$/.test(slot)) return null;
-  return { ticket, resumeHandle, slot };
+  return { ticket: tickets[0].slice(7), resumeHandle, slot };
 }
-
 export async function consumeLiveTicket(db: D1Database, ticket: string): Promise<boolean> {
   const consumed = await db.prepare(
     "DELETE FROM live_tickets WHERE token_hash = ?1 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') RETURNING token_hash",
