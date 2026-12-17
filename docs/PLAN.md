@@ -49,7 +49,7 @@ The latest production smoke measured a 2,019 ms median total turn time over six 
 
 ## Verified 0.7.4 release snapshot (17 December 2026)
 
-GitHub Actions run `50127149938` for production commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa` passed the structure/privacy/secret gates, lint, typecheck, data check, 62 unit tests, dependency audit (0 vulnerabilities), 27 Chromium E2E tests, Wrangler dry-run, live quality evaluation and deployment smoke check. The live quality result was 100% seeded-error detection, 0% false alarms and 0% unanswered on 100 sentences. Nine numbered Gemini slots were successfully exercised; the base slot was not shown in the provider diagnostic output. Six live turns passed with a 2,019 ms median total turn time.
+GitHub Actions run `50127149938` for application source commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa` passed the structure/privacy/secret gates, lint, typecheck, data check, 62 unit tests, dependency audit (0 vulnerabilities), 27 Chromium E2E tests, Wrangler dry-run, live quality evaluation and deployment smoke check. The live quality result was 100% seeded-error detection, 0% false alarms and 0% unanswered on 100 sentences. Nine numbered Gemini slots were successfully exercised; the base slot was not shown in the provider diagnostic output. Six live turns passed with a 2,019 ms median total turn time.
 
 The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 primary is WEUR. See `docs/EXECUTION_STATE.md` and `docs/AUDIT_REPORT.md` for the full operational snapshot and follow-up priorities.
 
