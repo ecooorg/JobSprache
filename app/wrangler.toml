@@ -1,4 +1,4 @@
-# KI-JobSprache GR, MVP-0 (single user). No secrets in this file.
+# KI-JobSprache GR. All authenticated learners share every configured Gemini key; no per-learner quota. No secrets in this file.
 name = "jobsprache-mvp"
 account_id = "52f2abf0a336145695b2e788580db529"
 main = "src/worker.ts"
