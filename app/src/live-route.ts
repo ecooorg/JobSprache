@@ -18,20 +18,42 @@ function decodeProtocolValue(token: string, prefix: string): string | null {
   }
 }
 
-function authFromProtocols(header: string | null): { secret: string; resumeHandle: string | null; slot: string | null } | null {
+function connectionFromProtocols(
+  header: string | null,
+): { ticket: string; resumeHandle: string | null; slot: string | null } | null {
   const protocols = (header ?? "").split(",").map((value) => value.trim());
-  const auth = protocols.find((value) => value.startsWith("auth."));
-  if (!protocols.includes(PROTOCOL) || !auth) return null;
-  const secret = decodeProtocolValue(auth, "auth.");
-  if (!secret) return null;
+  const ticketToken = protocols.find((value) => value.startsWith("ticket."));
+  if (!protocols.includes(PROTOCOL) || !ticketToken) return null;
+  const ticket = ticketToken.slice(7);
+  if (!/^[0-9a-f]{64}$/.test(ticket)) return null;
   const resume = protocols.find((value) => value.startsWith("resume."));
   const resumeHandle = resume ? decodeProtocolValue(resume, "resume.") : null;
   const slotToken = protocols.find((value) => value.startsWith("slot."));
   const slot = slotToken?.slice(5) ?? null;
   if (slot && !/^key_[0-9]$/.test(slot)) return null;
-  return { secret, resumeHandle, slot };
+  return { ticket, resumeHandle, slot };
 }
-function systemPrompt(scenario: (typeof scenarios)[number]): string {
+
+async function ticketHash(ticket: string): Promise<string> {
+  const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ticket)));
+  return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+export async function liveTicketRoute(request: Request, env: Env, url: URL): Promise<Response> {
+  if (env.STREAMING_VOICE_ENABLED !== "true") return json({ error: "not_found" }, 404);
+  if (!isLive(env)) return json({ error: "not_configured" }, 503);
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  if (request.headers.get("origin") !== url.origin) return json({ error: "forbidden" }, 403);
+  const learner = await learnerOf(request, env);
+  if (learner instanceof Response) return learner;
+  if (!env.DB) return json({ error: "no_database" }, 503);
+  const ticket = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+  const expiresAt = new Date(Date.now() + 60_000).toISOString();
+  await env.DB.prepare("INSERT INTO live_tickets (token_hash, expires_at) VALUES (?1, ?2)")
+    .bind(await ticketHash(ticket), expiresAt)
+    .run();
+  return json({ ticket, expiresIn: 60 });
+}function systemPrompt(scenario: (typeof scenarios)[number]): string {
   return [
     "You are a patient workplace German conversation coach for an adult learner in Chur, Switzerland.",
     "Speak concise, natural Swiss Standard German. Do not invent Churerdeutsch words or claim a dialect form is verified when it is not.",
@@ -171,14 +193,16 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   }
   const origin = request.headers.get("origin");
   if (origin !== url.origin) return json({ error: "forbidden" }, 403);
-  const auth = authFromProtocols(request.headers.get("sec-websocket-protocol"));
+  const auth = connectionFromProtocols(request.headers.get("sec-websocket-protocol"));
   if (!auth) return json({ error: "unauthorized" }, 401);
-  const learner = await learnerOf(request, env, encodeURIComponent(auth.secret));
-  if (learner instanceof Response) return learner;
   const scenarioId = url.searchParams.get("scenario");
   const scenario = scenarios.find((item) => item.id === scenarioId);
   if (!scenario) return json({ error: "bad_scenario" }, 400);
   if (!env.DB) return json({ error: "no_database" }, 503);
+  const consumed = await env.DB.prepare(
+    "DELETE FROM live_tickets WHERE token_hash = ?1 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') RETURNING token_hash",
+  ).bind(await ticketHash(auth.ticket)).first<{ token_hash: string }>();
+  if (!consumed) return json({ error: "unauthorized" }, 401);
   const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return json({ error: "no_key" }, 503);
   const model = env.LIVE_VOICE_MODEL || LIVE_MODEL_DEFAULT;
