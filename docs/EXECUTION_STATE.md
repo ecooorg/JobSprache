@@ -13,5 +13,5 @@
 - None (`0` blockers).
 
 ## Next Concrete Action
-0. Owner reviews `docs/PLAN_MVP.md` (3 open questions in section 5); then start step 1 of the plan (app skeleton + first deploy).
+0. Step 1 of `docs/PLAN_MVP.md`: skeleton committed; Owner connects Cloudflare Workers Builds per `docs/SETUP_MVP.md`. Next: step 2 (prompt + Chur glossary).
 1. (Superseded by the MVP plan, pending approval) Implement `P1-03` & `P1-04`: Add production `docker-compose.yml`, `livekit/livekit.yaml`, `caddy/Caddyfile`, and `database/init.sql` (`pgvector` schema) and verify via CI.
