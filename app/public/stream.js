@@ -73,7 +73,7 @@ function pcm16(samples) {
 }
 
 function flushTranscript() {
-  if (currentInput.trim()) {
+  if (currentInput.trim() && currentInput.trim() !== "Start the workplace practice conversation now.") {
     history.push({ role: "user", text: currentInput.trim().slice(0, 1000) });
     addLine("You: " + currentInput.trim());
   }
