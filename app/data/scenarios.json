@@ -1,0 +1,38 @@
+[
+  {
+    "id": "safety-stop",
+    "topic": "safety",
+    "title_ru": "Аварийная остановка и защита",
+    "role": "Sie sind Sicherheitsbeauftragter in einer Werkhalle.",
+    "opening": "Grüezi. Bevor Sie an die Anlage gehen: Wo ist der Not-Halt?",
+    "goals": ["Not-Halt und Fluchtweg erklären", "Persönliche Schutzausrüstung benennen", "Eine Gefahr melden"],
+    "terms": ["der Not-Halt", "die Schutzbrille", "der Gehörschutz", "die Gefahr", "der Fluchtweg", "absperren"]
+  },
+  {
+    "id": "cnc-setup",
+    "topic": "cnc",
+    "title_ru": "Наладка станка с ЧПУ",
+    "role": "Sie sind erfahrener Polymechaniker an einer CNC-Fräsmaschine.",
+    "opening": "Wir richten jetzt die Maschine für den neuen Auftrag ein. Was prüfen Sie zuerst?",
+    "goals": ["Werkzeug und Spannmittel benennen", "Eine Toleranz erfragen", "Ein Messergebnis mitteilen"],
+    "terms": ["die Fräsmaschine", "das Werkzeug", "der Nullpunkt", "die Toleranz", "die Zeichnung", "messen"]
+  },
+  {
+    "id": "maintenance-fault",
+    "topic": "maintenance",
+    "title_ru": "Поиск неисправности",
+    "role": "Sie sind Instandhalter und nehmen eine Störungsmeldung entgegen.",
+    "opening": "Sie haben eine Störung gemeldet. Was ist genau passiert?",
+    "goals": ["Störung und Zeitpunkt beschreiben", "Eine Vermutung zur Ursache äussern", "Die nächsten Schritte vereinbaren"],
+    "terms": ["die Störung", "das Ventil", "der Sensor", "undicht", "austauschen", "das Ersatzteil"]
+  },
+  {
+    "id": "shift-handover",
+    "topic": "handover",
+    "title_ru": "Передача смены",
+    "role": "Sie übernehmen die nächste Schicht.",
+    "opening": "Hoi, ich übernehme jetzt. Was muss ich wissen?",
+    "goals": ["Den Stand der Arbeit zusammenfassen", "Offene Probleme nennen", "Eine Rückfrage beantworten"],
+    "terms": ["die Schichtübergabe", "der Auftrag", "erledigt", "offen", "die Stückzahl", "der Ausschuss"]
+  }
+]

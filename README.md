@@ -5,6 +5,8 @@ A private learning app for technical German and the Churerdeutsch of technical w
 ## What works today
 - A web page with a server health check and a microphone test.
 - A diagnostic report (`/diag.html`) with client errors and timings.
+- Language data in `app/data/` with source and reliability labels (not yet used by the app, not yet reviewed by a native speaker).
+- A review page for a native speaker: `app/review/review.html` (download and open in a browser).
 - Automatic checks, deployment with rollback and a daily monitor.
 
 The voice dialogue, lessons and learner memory are **not built yet**. See [the plan](docs/PLAN.md) and [current state](docs/EXECUTION_STATE.md).

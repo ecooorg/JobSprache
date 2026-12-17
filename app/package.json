@@ -1,6 +1,6 @@
 {
   "name": "jobsprache-mvp",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,9 @@
     "deploy": "wrangler deploy",
     "lint": "biome lint src test e2e public scripts",
     "test:e2e": "playwright test",
-    "check": "npm run lint && npm run typecheck && npm test"
+    "check": "npm run lint && npm run typecheck && npm run data:check && npm test",
+    "data:build": "node scripts/import-lexicon.mjs",
+    "data:check": "node scripts/import-lexicon.mjs --check"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

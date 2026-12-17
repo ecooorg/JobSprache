@@ -2,6 +2,13 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.1.3] - 2026-12-17
+### Change record
+First version of the language base: 421 records from textbook v4 and the checked glossary, each with a source and a reliability label; four technical scenarios; an offline review page for a native speaker from Chur.
+### Technical record
+- `app/data/`, `app/scripts/import-lexicon.mjs`, `app/src/lexicon.ts` (teaching rules), `app/review/`; CI checks that generated data is current, and checks the token for D1 access before deploying.
+- Known limits: nothing is reviewed by a native speaker; scenarios are unreviewed; the DE-RU phrase book is not imported because its origin is unknown; the app does not use the data yet. First automatic deployment failed: Cloudflare token without D1 access (error 7403).
+
 ## [0.1.2] - 2026-12-17
 ### Change record
 Owner approved `docs/PLAN.md` and three decisions: technical dialect = Swiss Standard German terms inside verified Churerdeutsch sentences; deploy through GitHub Actions; English UI. Added diagnostics (health with database check, client error and timing log, report page, microphone test) and automatic deployment with rollback and a daily monitor.

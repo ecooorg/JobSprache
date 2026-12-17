@@ -1,0 +1,13 @@
+[
+  { "form": "Motuar", "use": "Motor", "reason": "Unattested form" },
+  { "form": "Motoor", "use": "Motor", "reason": "Unattested form" },
+  { "form": "Pumpi", "use": "Pumpe", "reason": "Inconsistent ending" },
+  { "form": "Dichti", "use": "Dichte", "reason": "Inconsistent ending" },
+  { "form": "Dichtlig", "use": "Dichtung", "reason": "Inconsistent ending" },
+  { "form": "Algorüthmus", "use": "Algorithmus", "reason": "Wrong: the word has no y" },
+  { "form": "Chemii", "use": "Chemie", "reason": "Contradicts the kh rule" },
+  { "form": "Churzschluss", "use": "Kurzschluss", "reason": "Contradicts the kh rule" },
+  { "form": "khunt gmacht", "use": "wird gemacht", "reason": "Unconfirmed passive form" },
+  { "form": "khönd gschpiicheret", "use": "wird gespeichert", "reason": "Unconfirmed passive form" },
+  { "form": "zäma", "use": "zäme", "reason": "Unconfirmed form" }
+]
