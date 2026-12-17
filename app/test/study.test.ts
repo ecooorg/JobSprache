@@ -82,7 +82,12 @@ describe("lessons and repetition", () => {
     const { db } = testDb();
     await review(db, 1, answer(1, items[0].item), day1);
     await review(db, 2, answer(2, items[0].item), day1);
+    const pending = await claimSession(db, 1, "pending-forget-123", day1);
+    expect(pending).toBeTruthy();
     await forget(db, 1);
+    expect(await saveSession(db, 1, "pending-forget-123", "scenario", {
+      mistakes: [], summary: "should not persist", used: [], missed: [],
+    }, pending as string, day1)).toBe(false);
     expect((await progress(db, 1, day1)).week.reviews).toBe(0);
     expect((await progress(db, 2, day1)).week).toEqual({ reviews: 1, remembered: 1 });
   });
