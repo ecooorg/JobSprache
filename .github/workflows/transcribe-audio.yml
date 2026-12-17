@@ -12,6 +12,12 @@ on:
       max_minutes:
         description: "Max minutes per audio file"
         default: "5"
+      max_file_mb:
+        description: "Hard limit per downloaded file, MB"
+        default: "100"
+      max_total_mb:
+        description: "Hard limit for all downloads in one run, MB"
+        default: "100"
       max_episodes:
         description: "Max episodes per RSS feed"
         default: "1"
@@ -36,6 +42,8 @@ jobs:
           MODEL: ${{ inputs.model }}
           MAXMIN: ${{ inputs.max_minutes }}
           MAXEP: ${{ inputs.max_episodes }}
+          MAX_FILE_MB: ${{ inputs.max_file_mb }}
+          MAX_TOTAL_MB: ${{ inputs.max_total_mb }}
         run: python scripts/transcribe_audio.py "$URLS" "$MODEL" "$MAXMIN" "$MAXEP" "transcripts/run-${{ github.run_id }}"
       - name: Keep audio as artifact (7 days, not in git)
         if: always()
