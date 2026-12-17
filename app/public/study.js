@@ -5,7 +5,16 @@ const $ = (id) => document.getElementById(id);
 let queue = [];
 let current = null;
 
+let moduleTitles = {};
+fetch("/api/scenarios")
+  .then((r) => r.json())
+  .then((list) => {
+    moduleTitles = Object.fromEntries(list.map((s) => [s.id, `Module ${s.module}: ${s.title}`]));
+  })
+  .catch(() => {});
+
 function topicName(topic) {
+  if (moduleTitles[topic]) return moduleTitles[topic];
   const lesson = /^lesson-0?(\d+)$/.exec(topic);
   if (lesson) return `Lesson ${lesson[1]}`;
   const [first, ...rest] = topic.split("-");

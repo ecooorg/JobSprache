@@ -32,7 +32,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 - No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
 - Whisper transcripts are close to Standard German and are not a dialect corpus.
 - Voice cost per minute depends strongly on session length; limits are required before live mode.
-- `archive/` holds copyrighted texts. Acceptable only for private personal use; remove them before a pilot or publication.
+- Third-party books and source material moved to the `archive` branch (2026-12-17); they remain in the Git history of `main`, which must be cleaned before any publication.
 - `main` cannot be branch-protected on the current GitHub plan.
 
 ## Current state (2026-12-17, version 0.2.2)
@@ -52,9 +52,10 @@ Done in this order; each step ships through CI with its own tests.
 Status 2026-12-17: 0.3.0 to 0.6.x are built. Open in this list: only "later".
 
 ## Next automated candidates
-1. More scenarios up to the 10 modules of the specification, each with terms from the lexicon.
-2. A larger reference set for the quality gate, including spoken recordings.
-3. Streaming speech-to-speech prototype behind a flag (needs the Owner's model choice).
+1. Spoken recordings in the reference set of the quality gate.
+2. Streaming speech-to-speech prototype behind a flag (needs the Owner's model choice).
+
+Done in 0.7.0: ten modules, 100 reference sentences, a parallel second request when a model is slow.
 
 ## Needs people (not scheduled yet)
-Listening test for voices, pronunciation reference audio, pilot with learners, legal review, removal of third-party books from `archive/` before publication.
+Native-speaker check of all dialect forms and translations once the product is complete (Owner decision), listening test for voices, pronunciation reference audio, pilot with learners, legal review, cleaning third-party books out of the Git history before publication.

@@ -4,6 +4,7 @@ A private learning app for technical German and the Churerdeutsch of technical w
 
 ## What works today
 - A web page with a server health check and a microphone test.
+- Ten modules from the specification, each with a practice scenario and a vocabulary lesson.
 - Lessons (`/study.html`): words and phrases by topic with spaced repetition (FSRS) and progress per learner.
 - Feedback after a live conversation in Russian; mistakes join the lessons.
 - Installable on a phone or tablet.

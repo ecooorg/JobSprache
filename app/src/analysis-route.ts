@@ -3,7 +3,7 @@ import scenarios from "../data/scenarios.json";
 import { DAILY_TURN_CAP, take } from "./access";
 import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
-import { cascade, type Turn } from "./gemini";
+import { cascade, type Turn, withRetry } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
 import { keyName } from "./learners";
 import { saveSession, storedSession } from "./study";
@@ -36,7 +36,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
   let result: Analysis;
   try {
-    result = await analyse(key, cascade(env.MODEL_CASCADE_STRONG), scenario, turns);
+    result = await analyse(key, withRetry(cascade(env.MODEL_CASCADE_STRONG)), scenario, turns, undefined, 5000);
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown";
     await insertEvent(env.DB, { level: "error", kind: "analysis.upstream", message: `learner ${learner}: ${reason}`, value_ms: null }, version);

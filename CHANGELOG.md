@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.7.0] - 2026-12-17
+### Change record
+Ten modules with scenarios and vocabulary; replies no longer wait for a slow model; the quality set grew to 100 sentences. Unused books and material moved to the `archive` branch (commit 5f03a45).
+### Technical record
+- `askModels` sends a second request after 2.5 s (5 s for feedback) and retries the first model; timing per turn in the diagnostics; CI reports median latency. Build sources moved to `app/data/sources`. The quality job is skipped only for an already passed set of files. 50 unit and 8 browser tests PASS locally; live results CI_PENDING.
+
 ## [0.6.1] - 2026-12-17
 ### Change record
 Quick flashcard reviews no longer run into the request limit; long typed answers and late feedback are handled; documentation matches the product.

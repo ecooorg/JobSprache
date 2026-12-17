@@ -5,9 +5,12 @@ import { normalise } from "../src/analysis";
 import { score } from "./eval/score";
 
 describe("quality gate", () => {
-  it("has 20 seeded and 20 correct sentences that match the scenarios", () => {
-    expect(cases.filter((c) => c.error)).toHaveLength(20);
-    expect(cases.filter((c) => !c.error)).toHaveLength(20);
+  it("has 5 seeded and 5 correct sentences for each module", () => {
+    for (const s of scenarios) {
+      expect(cases.filter((c) => c.scenario === s.id && c.error)).toHaveLength(5);
+      expect(cases.filter((c) => c.scenario === s.id && !c.error)).toHaveLength(5);
+    }
+    expect(new Set(cases.map((c) => c.text)).size).toBe(cases.length);
     for (const c of cases) {
       expect(scenarios.map((s) => s.id)).toContain(c.scenario);
       if (c.error) expect(` ${normalise(c.text)} `).toContain(` ${normalise(c.error)} `);

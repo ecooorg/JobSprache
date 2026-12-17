@@ -1,13 +1,13 @@
-// Builds data/lexicon.json and review/review.html from the source documents in ../archive.
+// Builds data/lexicon.json and review/review.html from the source documents in data/sources.
 // Usage: node scripts/import-lexicon.mjs [--check]
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const app = (path) => new URL(`../${path}`, import.meta.url);
-const TEXTBOOK = "archive/Mein_Technik_Deutsch_v4.md";
-const GLOSSARY = "archive/Churerdeutsch_Technik_Glossar_geprueft.md";
-const textbook = readFileSync(app(`../${TEXTBOOK}`), "utf8");
-const glossary = readFileSync(app(`../${GLOSSARY}`), "utf8");
+const TEXTBOOK = "data/sources/Mein_Technik_Deutsch_v4.md";
+const GLOSSARY = "data/sources/Churerdeutsch_Technik_Glossar_geprueft.md";
+const textbook = readFileSync(app(TEXTBOOK), "utf8");
+const glossary = readFileSync(app(GLOSSARY), "utf8");
 
 // Text between a heading that starts with `from` and the next line that starts with `to`.
 function section(text, from, to) {
@@ -73,6 +73,13 @@ for (const lesson of lessons) {
         if (pair) add(TEXTBOOK, `lesson ${number}`, { de: swiss(pair[0]), ru: pair[1], topic, label: "STD" });
       }
     }
+  }
+}
+
+// Module vocabulary (Swiss Standard German), one lesson topic per module.
+for (const module of JSON.parse(readFileSync(app("data/scenarios.json"), "utf8"))) {
+  for (const [de, ru] of module.vocabulary) {
+    add("data/scenarios.json", `module ${module.module}`, { de, ru, topic: module.id, label: "STD" });
   }
 }
 

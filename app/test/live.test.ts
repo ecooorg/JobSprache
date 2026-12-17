@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { DAILY_TURN_CAP, take } from "../src/access";
 import { acceptableReply, parseTurn } from "../src/dialogue";
 import { accessCode } from "../src/learners";
-import { askGemini, cascade, type TurnRequest } from "../src/gemini";
+import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
 import { createLiveTransport } from "../public/live-transport.js";
 import { createSession } from "../public/session.js";
 import { encodeWav } from "../public/wav.js";
@@ -27,6 +27,41 @@ describe("model cascade", () => {
     expect(refused).toHaveBeenCalledTimes(1);
     const bad = vi.fn().mockImplementation(async () => answer("x"));
     await expect(askGemini("k", ["a", "b"], request, () => false, bad)).rejects.toThrow("b: rejected_reply");
+  });
+});
+
+describe("slow and failing providers", () => {
+  const ok = () => Response.json({ candidates: [{ content: { parts: [{ text: "1" }] } }] });
+  const value = (data: unknown) => data as number;
+
+  it("starts the next model when the first stays silent and cancels the loser", async () => {
+    vi.useFakeTimers();
+    let cancelled = false;
+    const send = vi.fn((url: string, init: RequestInit) =>
+      url.includes("/slow:")
+        ? new Promise<Response>((_, reject) => {
+            init.signal?.addEventListener("abort", () => {
+              cancelled = true;
+              reject(init.signal?.reason);
+            });
+          })
+        : Promise.resolve(ok()),
+    );
+    const result = askModels("k", ["slow", "fast"], {}, value, send as typeof fetch, 2500);
+    await vi.advanceTimersByTimeAsync(2499);
+    expect(send).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(await result).toEqual({ value: 1, model: "fast" });
+    expect(cancelled).toBe(true);
+    vi.useRealTimers();
+  });
+  it("gives the first model a second chance", async () => {
+    const send = vi
+      .fn()
+      .mockResolvedValueOnce(new Response("", { status: 503 }))
+      .mockResolvedValueOnce(new Response("", { status: 503 }))
+      .mockResolvedValueOnce(ok());
+    expect((await askModels("k", withRetry(["a", "b"]), {}, value, send)).model).toBe("a");
   });
 });
 

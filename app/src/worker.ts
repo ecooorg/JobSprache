@@ -5,7 +5,7 @@ import { analyzeRoute } from "./analysis-route";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
-import { askGemini, cascade } from "./gemini";
+import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
 import { accessCode, keyName, LEARNERS } from "./learners";
 
@@ -80,7 +80,7 @@ async function postLog(request: Request, env: Env, url: URL): Promise<Response> 
 }
 
 // {check: true} only verifies the passphrase; anything else is one dialogue turn.
-async function postTurn(request: Request, env: Env, url: URL): Promise<Response> {
+async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionContext): Promise<Response> {
   if (!isLive(env)) return json({ error: "not_configured" }, 503);
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
@@ -94,7 +94,15 @@ async function postTurn(request: Request, env: Env, url: URL): Promise<Response>
   if (!env.DB) return json({ error: "no_database" }, 503);
   if (!(await take(env.DB, `turn:${learner}`, DAILY_TURN_CAP))) return json({ error: "daily_cap" }, 429);
   try {
-    return json(await askGemini(key, cascade(env.MODEL_CASCADE_STRONG), turn, acceptableReply));
+    const started = Date.now();
+    const models = withRetry(cascade(env.MODEL_CASCADE_STRONG));
+    const result = await askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS);
+    const ms = Date.now() - started;
+    // Timing goes to the diagnostics without delaying the reply.
+    const logged = insertEvent(env.DB, { level: "info", kind: "turn.model", message: result.model, value_ms: ms }, VERSION);
+    if (ctx) ctx.waitUntil(logged);
+    else await logged;
+    return json({ ...result, ms });
   } catch (error) {
     const reason = error instanceof Error ? error.message : "unknown";
     await insertEvent(env.DB, { level: "error", kind: "turn.upstream", message: `learner ${learner}: ${reason}`, value_ms: null }, VERSION);
@@ -103,7 +111,7 @@ async function postTurn(request: Request, env: Env, url: URL): Promise<Response>
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
     try {
@@ -113,7 +121,7 @@ export default {
       }
       if (url.pathname === "/api/scenarios") return json(scenarios);
       if (url.pathname === "/api/analyze") return await analyzeRoute(request, env, url, VERSION);
-      if (url.pathname === "/api/turn") return await postTurn(request, env, url);
+      if (url.pathname === "/api/turn") return await postTurn(request, env, url, ctx);
       if (url.pathname === "/api/learners") return await getLearners(request, env);
       const study = await studyRoute(request, env, url);
       if (study) return study;

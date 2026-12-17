@@ -29,6 +29,17 @@ describe("lexicon data", () => {
   });
 });
 
+describe("modules", () => {
+  it("has the ten modules of the specification with dialogue terms and a lesson each", () => {
+    expect(scenarios.map((s) => s.module).sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+    for (const s of scenarios) {
+      expect(s.terms.length).toBeGreaterThanOrEqual(6);
+      expect(taught.filter((r) => r.topic === s.id).length).toBeGreaterThanOrEqual(8);
+      expect(JSON.stringify(s)).not.toContain("ß");
+    }
+  });
+});
+
 describe("teaching rules", () => {
   it("never teaches forbidden forms", () => {
     const all = [...taught.map(text), JSON.stringify(scenarios)];
