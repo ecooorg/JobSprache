@@ -101,12 +101,12 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
     const rotated = await withGeminiKeyFallback(
       keys,
       (key) => askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS),
-      (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: slot + "|" + reason, value_ms: null }, VERSION),
+      (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: `${slot}|${reason}`, value_ms: null }, VERSION),
     );
     const result = rotated.value;
     const ms = Date.now() - started;
     // Log the safe pool slot and model, never the credential.
-    const logged = insertEvent(env.DB, { level: "info", kind: "turn.model", message: rotated.slot + "|" + result.model, value_ms: ms }, VERSION);
+    const logged = insertEvent(env.DB, { level: "info", kind: "turn.model", message: `${rotated.slot}|${result.model}`, value_ms: ms }, VERSION);
     if (ctx) ctx.waitUntil(logged);
     else await logged;
     return json({ ...result, ms });
