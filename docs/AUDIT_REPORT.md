@@ -64,6 +64,10 @@ The post-deploy Gemini key/model/turn diagnostic step in .github/workflows/ci.ym
 
 /api/analyze checks for a stored session before calling Gemini, then writes the session and mistakes. Two simultaneous requests for the same learner/session can both pass the initial read and both incur model cost; mistake counters may be incremented twice although the session row is unique. Review deduplication similarly checks the review id before the batch, while the card update can still run if a concurrent insert loses the INSERT OR IGNORE race. Make the claim/deduplication atomic in D1 before expensive work and make card mutation conditional on a successful unique review insert. Add concurrency tests.
 
+### P2 — Proficiency-level adaptation is not implemented
+
+Stage 5 includes level and scenario selection, but the current learner algorithm selects the next scenario using previous term coverage; there is no implemented/verified proficiency-level placement or progression model. Either define and implement that behavior with tests, or explicitly remove it from the accepted scope.
+
 ### P2 — Request byte limit is not a byte limit
 
 Shared readJson compares raw.length to maxBytes. JavaScript string length counts UTF-16 code units, not UTF-8 bytes, so multibyte text can exceed the intended byte cap. The turn route already uses a UTF-8 byte count. Use TextEncoder().encode(raw).byteLength in readJson and add a multibyte boundary test.
@@ -85,7 +89,8 @@ Moving third-party books/source material to the archive branch does not remove h
 - ROADMAP.md: corrected Stage 0 from 0.7.3 to 0.7.4 and added measured production facts.
 - PLAN.md: removed stale progress through 0.7.2 and stale future tense around the already implemented streaming prototype; clarified acceptance work and backlog.
 - SETUP_MVP.md: updated expected version to 0.7.4 and documented current production checks and limitations.
-- CHANGELOG.md: add the final verification result after the Node 24 follow-up CI run is complete.
+- CHANGELOG.md: the 0.7.4 verification record now includes the successful production run; the Node 24 follow-up CI result remains to be confirmed.
+- AGENTS.md and both long-term specifications: clarified that the German/Russian v5.1 documents are a future concept, not evidence of current camera, Swiss hosting, LiveKit or pronunciation features.
 
 Historical CHANGELOG entries describing per-learner keys are intentionally historical; they must not be rewritten as if the old releases had today's shared-pool policy. Current policy is authoritative in README, AGENTS, PLAN, ROADMAP, setup and this report.
 
@@ -93,7 +98,7 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 1. Confirm Node 24 CI and the post-documentation CI run are green.
 2. Reduce measured turn latency; measure first-audio separately from total turn time.
-3. Fix atomic idempotency for concurrent analysis/review requests and enforce UTF-8 byte limits.
+3. Fix atomic idempotency for concurrent analysis/review requests, enforce UTF-8 byte limits and decide/implement proficiency-level adaptation.
 4. Decide whether provider smoke failures should block deployment.
 5. Complete real-key Gemini Live acceptance and physical Android/iOS audio/network tests; keep streaming disabled until passed.
 6. Complete native-speaker review, authentic 20-phrase recordings and voice benchmark.
