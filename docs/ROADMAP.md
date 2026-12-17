@@ -1,16 +1,29 @@
 # Roadmap
 
-Stages and completion criteria: `PLAN.md`.
+Stage definitions and Owner decisions: `PLAN.md`. Verified project findings and outstanding risks: `AUDIT_REPORT.md`.
 
 | Stage | Status |
 |---|---|
-| 0 Order and automation | done; version 0.7.3 |
-| 1 Diagnostics | done; global D1 key rotation, model/key success/failure counts, median and p95 |
-| 2 Language base | built: 538 sourced records, 10 scenarios; 217 dialect entries marked approved; remaining reviews are explicit |
-| 3 Voice selection | benchmark prepared in `VOICE_BENCHMARK.md`; 20 phrase set ready; listening test and native-speaker scores pending; provider shortlist documented |
-| 4 Voice dialogue | turn-by-turn Gemini production path; feature-flagged Gemini Live WebSocket proxy/client with one-time hashed tickets and session resumption added; disabled by default pending real-key integration and device tests; see `STREAMING_DESIGN.md` |
-| 5 Learning algorithms | built: FSRS, feedback, mistake repetition, next-scenario selection |
-| 6 Quality control | built: 100-sentence live gate; false-correction threshold tightened to 5% |
-| 7 Extension | mobile Chromium emulation added; pending physical device tests, native-speaker voice review, Swiss privacy/legal review and learner pilot |
+| 0 Order and automation | Implemented; 0.7.4 deployed. CI Node runtime is being aligned to the Node >=24 engine requirement of ts-fsrs. |
+| 1 Diagnostics | Implemented: D1-backed global key rotation; per-key/model success and failure counts; median/p95 latency; daily monitor. |
+| 2 Language base | Built: 538 sourced records, 10 scenarios; 217 dialect records approved; 321 Standard German records still have review status `none`; 103 dialect-only records have no Standard German equivalent. Native-speaker review remains necessary. |
+| 3 Voice selection | Benchmark and 20-phrase set prepared; no provider selected. Native-speaker recordings, listening scores and measured cost/latency comparison remain open. |
+| 4 Voice dialogue | Turn-by-turn Gemini path deployed. Gemini Live WebSocket proxy/client exists behind `STREAMING_VOICE_ENABLED=false`; real-key session-resumption/reconnect and physical-device acceptance remain open. |
+| 5 Learning algorithms | Implemented: FSRS, feedback, mistake repetition, learner-separated progress and next-scenario selection. |
+| 6 Quality control | Implemented: 100-sentence live gate. Latest verified result: 100% detection, 0% false alarms, 0% unanswered. Thresholds remain >=80% detection, <=5% false alarms, <=20% unanswered. |
+| 7 Extension | Partially implemented: desktop and Android/iPhone Chromium viewport tests. Physical-device acceptance, pronunciation validation, Swiss privacy/legal review and learner pilot remain gated. |
 
-Owner policy: all ten learner profiles and the Owner share every configured Gemini key. No key slot is reserved for the Owner or assigned to a learner; any configured slot can activate live mode. There are no per-learner provider quotas or spending partitions, including for future paid keys. Learner access codes are derived from APP_PASSPHRASE, not a Gemini key. Learning records remain separated by learner. Legal, pilot and pronunciation gates are documented in LEGAL_REVIEW_CHECKLIST.md, PILOT_PLAN.md and PRONUNCIATION_EVALUATION.md.
+## Verified production snapshot (17 December 2026)
+
+- Version 0.7.4 deployed from commit `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`; GitHub Actions run `50127149938` passed all jobs, including deploy and smoke verification.
+- Automated tests: 62 unit tests and 27 Chromium E2E tests passed; dependency audit reported 0 vulnerabilities.
+- Live quality evaluation: 100% seeded-error detection, 0% false alarms, 0% unanswered.
+- Production smoke exercised nine numbered Gemini key slots (`GEMINI_API_KEY_1`…`_9`); the base slot was not shown in the log. Do not infer that all ten slots are configured.
+- Six live turns passed; median total turn time was 2,019 ms, above the <1,000 ms target.
+- Streaming voice remains disabled by default. D1 placement is WEUR, not Switzerland.
+
+## Shared Gemini pool policy
+
+All ten learner profiles and the Owner share every configured Gemini key. No slot is reserved or assigned to a learner. There are no per-learner API quotas, spending partitions or key-isolation rules, including for future paid keys. The same global pool and provider billing are shared. Learner progress and correction records remain separated by learner. Access codes derive from `APP_PASSPHRASE`, not a Gemini key.
+
+The pilot remains unauthorised until the legal, privacy, native-speaker, device and Owner approval gates in `LEGAL_REVIEW_CHECKLIST.md`, `PILOT_PLAN.md` and `PRONUNCIATION_EVALUATION.md` are complete.
