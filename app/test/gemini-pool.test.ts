@@ -4,11 +4,12 @@ import { askModels } from "../src/gemini";
 
 describe("shared Gemini key rotation", () => {
   it("rotates the starting credential while including every configured key", () => {
-    const read = (name: string) => ({
+    const values: Record<string, string> = {
       GEMINI_API_KEY: "secret-a",
       GEMINI_API_KEY_1: "secret-b",
       GEMINI_API_KEY_2: "secret-c",
-    })[name];
+    };
+    const read = (name: string) => values[name];
     const first = nextGeminiKeys(read);
     const second = nextGeminiKeys(read);
     expect(first.map((x) => x.slot)).toEqual(["owner", "learner_1", "learner_2"]);
