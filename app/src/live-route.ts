@@ -82,9 +82,8 @@ async function openGeminiSession(
   model: string,
   resumeHandle: string | null,
 ): Promise<{ socket: WebSocket; setupMessage: string; pending: string[] }> {
-  const endpoint =
-    `https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent?key=${encodeURIComponent(key)}`;
-  const response = await fetch(endpoint, { headers: { Upgrade: "websocket" } });
+  const endpoint = "https://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContent";
+  const response = await fetch(endpoint, { headers: { Upgrade: "websocket", "x-goog-api-key": key } });
   const socket = response.webSocket;
   if (!socket) {
     await response.body?.cancel();
@@ -279,10 +278,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   server.send(setupMessage);
   if (!auth.resumeHandle) {
     upstream.send(JSON.stringify({
-      clientContent: {
-        turns: [{ role: "user", parts: [{ text: "Start the workplace practice conversation now." }] }],
-        turnComplete: true,
-      },
+      text: "Start the workplace practice conversation now.",
     }));
   }
   for (const message of pending) server.send(message);
