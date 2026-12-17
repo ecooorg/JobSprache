@@ -275,9 +275,15 @@ async function connect() {
   try {
     if (!audioContext || audioContext.state === "closed") audioContext = new AudioContext({ sampleRate: 16000 });
     await audioContext.resume();
+    const ticketResponse = await fetch("/api/live-ticket", {
+      method: "POST",
+      headers: codeHeader(passphrase),
+    });
+    const ticketBody = await ticketResponse.json();
+    if (!ticketResponse.ok) throw new Error(ticketBody.error ?? "ticket_failed");
     const scheme = location.protocol === "https:" ? "wss:" : "ws:";
     const url = scheme + "//" + location.host + "/api/live?scenario=" + encodeURIComponent(scenarioId);
-    const protocols = ["jobsprache.v1", "auth." + base64Url(passphrase)];
+    const protocols = ["jobsprache.v1", "ticket." + ticketBody.ticket];
     if (canResume) protocols.push("resume." + base64Url(resumeHandle), "slot." + activeSlot);
     ws = new WebSocket(url, protocols);
     ws.addEventListener("message", onMessage);
