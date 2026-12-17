@@ -50,7 +50,7 @@ export async function readJson(request: Request, url: URL, maxBytes: number): Pr
   const origin = request.headers.get("origin");
   if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
   const declaredLength = request.headers.get("content-length");
-  if (declaredLength && /^\\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
+  if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
     return json({ error: "too_large" }, 413);
   }
   const reader = request.body?.getReader();
