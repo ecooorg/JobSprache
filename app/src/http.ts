@@ -36,7 +36,7 @@ export async function learnerOf(request: Request, env: Env): Promise<number | Re
   if (given instanceof Response) return given;
   const passphrase = env.APP_PASSPHRASE as string;
   if (await sameSecret(given, passphrase)) return 0;
-  const learner = Number(/^(\\d{1,2})-/.exec(given)?.[1]);
+  const learner = Number(/^(\d{1,2})-/.exec(given)?.[1]);
   if (learner >= 1 && learner <= LEARNER_COUNT && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) {
     return learner;
   }
