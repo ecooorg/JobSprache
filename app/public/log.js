@@ -8,3 +8,6 @@ export function sendLog(level, kind, message, valueMs) {
 
 window.addEventListener("error", (e) => sendLog("error", "js.error", `${e.message} @ ${e.filename}:${e.lineno}`));
 window.addEventListener("unhandledrejection", (e) => sendLog("error", "js.rejection", e.reason));
+
+// Every page loads this module, so the offline shell is registered here.
+navigator.serviceWorker?.register("/sw.js").catch((e) => sendLog("warn", "sw.register", e.name));

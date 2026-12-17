@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.6.0] - 2026-12-17
+### Change record
+The app can be installed on a phone or tablet and its pages open without a connection; a ten-minute conversation with dropped connections is tested.
+### Technical record
+- `sw.js` (network first, never `/api/`), manifest and icons, `test/long-session.test.ts`, `e2e/offline.spec.ts`, Actions v5. 47 unit and 8 browser tests PASS locally.
+
 ## [0.5.1] - 2026-12-17
 ### Change record
 The first live evaluation blocked 0.5.0 (CI run 50062573228: detection 100%, false alarms 15%). A second check of every correction was added; the gate is unchanged.
