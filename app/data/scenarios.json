@@ -1,38 +1,722 @@
 [
-  {
-    "id": "safety-stop",
-    "topic": "safety",
-    "title_ru": "Аварийная остановка и защита",
-    "role": "Sie sind Sicherheitsbeauftragter in einer Werkhalle.",
-    "opening": "Grüezi. Bevor Sie an die Anlage gehen: Wo ist der Not-Halt?",
-    "goals": ["Not-Halt und Fluchtweg erklären", "Persönliche Schutzausrüstung benennen", "Eine Gefahr melden"],
-    "terms": ["der Not-Halt", "die Schutzbrille", "der Gehörschutz", "die Gefahr", "der Fluchtweg", "absperren"]
-  },
-  {
-    "id": "cnc-setup",
-    "topic": "cnc",
-    "title_ru": "Наладка станка с ЧПУ",
-    "role": "Sie sind erfahrener Polymechaniker an einer CNC-Fräsmaschine.",
-    "opening": "Wir richten jetzt die Maschine für den neuen Auftrag ein. Was prüfen Sie zuerst?",
-    "goals": ["Werkzeug und Spannmittel benennen", "Eine Toleranz erfragen", "Ein Messergebnis mitteilen"],
-    "terms": ["die Fräsmaschine", "das Werkzeug", "der Nullpunkt", "die Toleranz", "die Zeichnung", "messen"]
-  },
-  {
-    "id": "maintenance-fault",
-    "topic": "maintenance",
-    "title_ru": "Поиск неисправности",
-    "role": "Sie sind Instandhalter und nehmen eine Störungsmeldung entgegen.",
-    "opening": "Sie haben eine Störung gemeldet. Was ist genau passiert?",
-    "goals": ["Störung und Zeitpunkt beschreiben", "Eine Vermutung zur Ursache äussern", "Die nächsten Schritte vereinbaren"],
-    "terms": ["die Störung", "das Ventil", "der Sensor", "undicht", "austauschen", "das Ersatzteil"]
-  },
-  {
-    "id": "shift-handover",
-    "topic": "handover",
-    "title_ru": "Передача смены",
-    "role": "Sie übernehmen die nächste Schicht.",
-    "opening": "Hoi, ich übernehme jetzt. Was muss ich wissen?",
-    "goals": ["Den Stand der Arbeit zusammenfassen", "Offene Probleme nennen", "Eine Rückfrage beantworten"],
-    "terms": ["die Schichtübergabe", "der Auftrag", "erledigt", "offen", "die Stückzahl", "der Ausschuss"]
-  }
+ {
+  "module": 6,
+  "title": "Workplace safety",
+  "id": "safety-stop",
+  "topic": "safety",
+  "title_ru": "Аварийная остановка и защита",
+  "role": "Sie sind Sicherheitsbeauftragter in einer Werkhalle.",
+  "opening": "Grüezi. Bevor Sie an die Anlage gehen: Wo ist der Not-Halt?",
+  "goals": [
+   "Not-Halt und Fluchtweg erklären",
+   "Persönliche Schutzausrüstung benennen",
+   "Eine Gefahr melden"
+  ],
+  "terms": [
+   "der Not-Halt",
+   "die Schutzbrille",
+   "der Gehörschutz",
+   "die Gefahr",
+   "der Fluchtweg",
+   "absperren"
+  ],
+  "vocabulary": [
+   [
+    "die persönliche Schutzausrüstung",
+    "средства индивидуальной защиты"
+   ],
+   [
+    "die Sicherheitsschuhe",
+    "защитная обувь"
+   ],
+   [
+    "der Helm",
+    "каска"
+   ],
+   [
+    "die Handschuhe",
+    "перчатки"
+   ],
+   [
+    "der Gefahrstoff",
+    "опасное вещество"
+   ],
+   [
+    "der Feuerlöscher",
+    "огнетушитель"
+   ],
+   [
+    "die Erste Hilfe",
+    "первая помощь"
+   ],
+   [
+    "der Notausgang",
+    "аварийный выход"
+   ],
+   [
+    "der Unfall",
+    "несчастный случай"
+   ],
+   [
+    "die Stolpergefahr",
+    "опасность споткнуться"
+   ],
+   [
+    "sichern",
+    "защищать, блокировать"
+   ],
+   [
+    "melden",
+    "сообщать"
+   ]
+  ]
+ },
+ {
+  "module": 1,
+  "title": "CNC machining",
+  "id": "cnc-setup",
+  "topic": "cnc",
+  "title_ru": "Наладка станка с ЧПУ",
+  "role": "Sie sind erfahrener Polymechaniker an einer CNC-Fräsmaschine.",
+  "opening": "Wir richten jetzt die Maschine für den neuen Auftrag ein. Was prüfen Sie zuerst?",
+  "goals": [
+   "Werkzeug und Spannmittel benennen",
+   "Eine Toleranz erfragen",
+   "Ein Messergebnis mitteilen"
+  ],
+  "terms": [
+   "die Fräsmaschine",
+   "das Werkzeug",
+   "der Nullpunkt",
+   "die Toleranz",
+   "die Zeichnung",
+   "messen"
+  ],
+  "vocabulary": [
+   [
+    "die Spindel",
+    "шпиндель"
+   ],
+   [
+    "der Fräser",
+    "фреза"
+   ],
+   [
+    "das Spannfutter",
+    "патрон, зажим"
+   ],
+   [
+    "der Schraubstock",
+    "тиски"
+   ],
+   [
+    "der Vorschub",
+    "подача"
+   ],
+   [
+    "die Schnittgeschwindigkeit",
+    "скорость резания"
+   ],
+   [
+    "das Kühlmittel",
+    "охлаждающая жидкость"
+   ],
+   [
+    "der Messschieber",
+    "штангенциркуль"
+   ],
+   [
+    "die Bügelmessschraube",
+    "микрометр"
+   ],
+   [
+    "das Werkstück",
+    "заготовка, деталь"
+   ],
+   [
+    "die Späne",
+    "стружка"
+   ],
+   [
+    "einspannen",
+    "зажимать (деталь)"
+   ]
+  ]
+ },
+ {
+  "module": 2,
+  "title": "Maintenance and repair",
+  "id": "maintenance-fault",
+  "topic": "maintenance",
+  "title_ru": "Поиск неисправности",
+  "role": "Sie sind Instandhalter und nehmen eine Störungsmeldung entgegen.",
+  "opening": "Sie haben eine Störung gemeldet. Was ist genau passiert?",
+  "goals": [
+   "Störung und Zeitpunkt beschreiben",
+   "Eine Vermutung zur Ursache äussern",
+   "Die nächsten Schritte vereinbaren"
+  ],
+  "terms": [
+   "die Störung",
+   "das Ventil",
+   "der Sensor",
+   "undicht",
+   "austauschen",
+   "das Ersatzteil"
+  ],
+  "vocabulary": [
+   [
+    "die Wartung",
+    "техобслуживание"
+   ],
+   [
+    "der Wartungsplan",
+    "план обслуживания"
+   ],
+   [
+    "die Hydraulik",
+    "гидравлика"
+   ],
+   [
+    "die Pneumatik",
+    "пневматика"
+   ],
+   [
+    "der Schlauch",
+    "шланг"
+   ],
+   [
+    "die Dichtung",
+    "уплотнение"
+   ],
+   [
+    "das Lager",
+    "подшипник"
+   ],
+   [
+    "der Keilriemen",
+    "клиновой ремень"
+   ],
+   [
+    "der Ölstand",
+    "уровень масла"
+   ],
+   [
+    "schmieren",
+    "смазывать"
+   ],
+   [
+    "zerlegen",
+    "разбирать"
+   ],
+   [
+    "die Ursache",
+    "причина"
+   ]
+  ]
+ },
+ {
+  "module": 9,
+  "title": "Everyday work",
+  "id": "shift-handover",
+  "topic": "handover",
+  "title_ru": "Передача смены",
+  "role": "Sie übernehmen die nächste Schicht.",
+  "opening": "Hoi, ich übernehme jetzt. Was muss ich wissen?",
+  "goals": [
+   "Den Stand der Arbeit zusammenfassen",
+   "Offene Probleme nennen",
+   "Eine Rückfrage beantworten"
+  ],
+  "terms": [
+   "die Schichtübergabe",
+   "der Auftrag",
+   "erledigt",
+   "offen",
+   "die Stückzahl",
+   "der Ausschuss"
+  ],
+  "vocabulary": [
+   [
+    "der Schichtleiter",
+    "начальник смены"
+   ],
+   [
+    "die Frühschicht",
+    "утренняя смена"
+   ],
+   [
+    "die Spätschicht",
+    "вечерняя смена"
+   ],
+   [
+    "die Nachtschicht",
+    "ночная смена"
+   ],
+   [
+    "die Überstunden",
+    "сверхурочные"
+   ],
+   [
+    "die Ferien",
+    "отпуск"
+   ],
+   [
+    "die Absenz",
+    "отсутствие"
+   ],
+   [
+    "sich krankmelden",
+    "сообщить о болезни"
+   ],
+   [
+    "die Pause",
+    "перерыв"
+   ],
+   [
+    "der Feierabend",
+    "конец рабочего дня"
+   ],
+   [
+    "übergeben",
+    "передавать"
+   ],
+   [
+    "Bescheid geben",
+    "поставить в известность"
+   ]
+  ]
+ },
+ {
+  "module": 3,
+  "title": "Automation and robotics",
+  "id": "automation-restart",
+  "topic": "automation",
+  "title_ru": "Перезапуск конвейера и робота",
+  "role": "Sie sind Automatiker und betreuen eine Förderanlage mit Industrieroboter.",
+  "opening": "Die Anlage steht. Was sehen Sie an der Steuerung?",
+  "goals": [
+   "Die Fehlermeldung beschreiben",
+   "Die sichere Reihenfolge des Neustarts erklären",
+   "Nach dem Sensor fragen"
+  ],
+  "terms": [
+   "der Roboter",
+   "das Förderband",
+   "die Steuerung",
+   "die Lichtschranke",
+   "die Fehlermeldung",
+   "neu starten"
+  ],
+  "vocabulary": [
+   [
+    "der Greifer",
+    "захват"
+   ],
+   [
+    "die Schutzzone",
+    "защитная зона"
+   ],
+   [
+    "die Schutztür",
+    "защитная дверь"
+   ],
+   [
+    "der Näherungssensor",
+    "датчик приближения"
+   ],
+   [
+    "der Stillstand",
+    "простой"
+   ],
+   [
+    "die Störmeldung",
+    "сообщение о сбое"
+   ],
+   [
+    "quittieren",
+    "подтверждать, квитировать"
+   ],
+   [
+    "der Handbetrieb",
+    "ручной режим"
+   ],
+   [
+    "der Automatikbetrieb",
+    "автоматический режим"
+   ],
+   [
+    "die Taktzeit",
+    "время такта"
+   ],
+   [
+    "die Grundstellung",
+    "исходное положение"
+   ],
+   [
+    "zurücksetzen",
+    "сбрасывать"
+   ]
+  ]
+ },
+ {
+  "module": 4,
+  "title": "Electrical assembly",
+  "id": "electrical-cabinet",
+  "topic": "electrical",
+  "title_ru": "Монтаж электрошкафа",
+  "role": "Sie sind Elektromonteur und bauen einen Schaltschrank.",
+  "opening": "Wir verdrahten heute den Schaltschrank. Was machen Sie vor dem ersten Handgriff?",
+  "goals": [
+   "Die Spannungsfreiheit prüfen und melden",
+   "Den Schaltplan besprechen",
+   "Die Kabelbeschriftung erklären"
+  ],
+  "terms": [
+   "der Schaltschrank",
+   "der Schaltplan",
+   "die Spannung",
+   "die Sicherung",
+   "das Kabel",
+   "beschriften"
+  ],
+  "vocabulary": [
+   [
+    "die Klemme",
+    "клемма"
+   ],
+   [
+    "die Ader",
+    "жила провода"
+   ],
+   [
+    "die Erdung",
+    "заземление"
+   ],
+   [
+    "der Schutzleiter",
+    "защитный проводник"
+   ],
+   [
+    "der Kurzschluss",
+    "короткое замыкание"
+   ],
+   [
+    "das Messgerät",
+    "измерительный прибор"
+   ],
+   [
+    "spannungsfrei",
+    "без напряжения"
+   ],
+   [
+    "freischalten",
+    "обесточить"
+   ],
+   [
+    "abisolieren",
+    "снимать изоляцию"
+   ],
+   [
+    "crimpen",
+    "опрессовывать"
+   ],
+   [
+    "das Schütz",
+    "контактор"
+   ],
+   [
+    "das Relais",
+    "реле"
+   ]
+  ]
+ },
+ {
+  "module": 5,
+  "title": "Design and CAD",
+  "id": "cad-change",
+  "topic": "design",
+  "title_ru": "Изменение в конструкции",
+  "role": "Sie sind Konstrukteur und besprechen ein 3D-Modell.",
+  "opening": "Ich habe das Modell geöffnet. Was müssen wir an der Baugruppe ändern?",
+  "goals": [
+   "Eine Änderung begründen",
+   "Nach der Passung fragen",
+   "Die Stückliste anpassen"
+  ],
+  "terms": [
+   "die Baugruppe",
+   "die Zeichnung",
+   "die Passung",
+   "die Stückliste",
+   "die Änderung",
+   "anpassen"
+  ],
+  "vocabulary": [
+   [
+    "das Einzelteil",
+    "отдельная деталь"
+   ],
+   [
+    "die Bohrung",
+    "отверстие"
+   ],
+   [
+    "das Gewinde",
+    "резьба"
+   ],
+   [
+    "die Wandstärke",
+    "толщина стенки"
+   ],
+   [
+    "der Werkstoff",
+    "материал"
+   ],
+   [
+    "die Oberflächengüte",
+    "качество поверхности"
+   ],
+   [
+    "das Mass",
+    "размер"
+   ],
+   [
+    "der Massstab",
+    "масштаб"
+   ],
+   [
+    "die Schnittansicht",
+    "вид в разрезе"
+   ],
+   [
+    "die Freigabe",
+    "допуск, утверждение"
+   ],
+   [
+    "die Änderungsmitteilung",
+    "извещение об изменении"
+   ],
+   [
+    "konstruieren",
+    "конструировать"
+   ]
+  ]
+ },
+ {
+  "module": 7,
+  "title": "Logistics and quality",
+  "id": "logistics-quality",
+  "topic": "logistics",
+  "title_ru": "Приёмка товара и качество",
+  "role": "Sie arbeiten im Wareneingang und prüfen eine Lieferung.",
+  "opening": "Die Lieferung ist angekommen. Was kontrollieren Sie zuerst?",
+  "goals": [
+   "Lieferschein und Menge vergleichen",
+   "Einen Schaden melden",
+   "Über die Freigabe entscheiden"
+  ],
+  "terms": [
+   "die Lieferung",
+   "der Lieferschein",
+   "die Palette",
+   "der Stapler",
+   "die Reklamation",
+   "prüfen"
+  ],
+  "vocabulary": [
+   [
+    "der Wareneingang",
+    "приёмка товара"
+   ],
+   [
+    "der Warenausgang",
+    "отгрузка"
+   ],
+   [
+    "das Regal",
+    "стеллаж"
+   ],
+   [
+    "der Lagerplatz",
+    "место хранения"
+   ],
+   [
+    "die Menge",
+    "количество"
+   ],
+   [
+    "beschädigt",
+    "повреждённый"
+   ],
+   [
+    "sperren",
+    "блокировать (партию)"
+   ],
+   [
+    "die Stichprobe",
+    "выборка"
+   ],
+   [
+    "das Prüfprotokoll",
+    "протокол проверки"
+   ],
+   [
+    "die Nacharbeit",
+    "доработка"
+   ],
+   [
+    "verladen",
+    "грузить"
+   ],
+   [
+    "einlagern",
+    "принимать на склад"
+   ]
+  ]
+ },
+ {
+  "module": 8,
+  "title": "Building services",
+  "id": "building-onsite",
+  "topic": "building",
+  "title_ru": "Монтаж на объекте",
+  "role": "Sie sind Bauleiter auf einer Baustelle und warten auf den Heizungsmonteur.",
+  "opening": "Gut, dass Sie da sind. Die Heizung im zweiten Stock bleibt kalt. Was schauen Sie zuerst an?",
+  "goals": [
+   "Das Problem eingrenzen",
+   "Material und Zeitbedarf nennen",
+   "Einen Termin vereinbaren"
+  ],
+  "terms": [
+   "die Heizung",
+   "die Leitung",
+   "die Pumpe",
+   "die Lüftung",
+   "das Leck",
+   "entlüften"
+  ],
+  "vocabulary": [
+   [
+    "die Baustelle",
+    "стройплощадка"
+   ],
+   [
+    "der Heizkörper",
+    "радиатор"
+   ],
+   [
+    "das Ventil",
+    "клапан"
+   ],
+   [
+    "der Wasserdruck",
+    "давление воды"
+   ],
+   [
+    "der Abfluss",
+    "слив"
+   ],
+   [
+    "die Sanitäranlage",
+    "сантехника"
+   ],
+   [
+    "der Lüftungskanal",
+    "вентиляционный канал"
+   ],
+   [
+    "der Filter",
+    "фильтр"
+   ],
+   [
+    "die Dämmung",
+    "теплоизоляция"
+   ],
+   [
+    "abdichten",
+    "герметизировать"
+   ],
+   [
+    "der Rapport",
+    "отчёт о работах"
+   ],
+   [
+    "der Einsatz",
+    "выезд, смена на объекте"
+   ]
+  ]
+ },
+ {
+  "module": 10,
+  "title": "Authorities and daily life",
+  "id": "authorities-daily",
+  "topic": "daily",
+  "title_ru": "Учреждения и быт",
+  "role": "Sie arbeiten am Schalter der Gemeinde.",
+  "opening": "Grüezi. Wie kann ich Ihnen helfen?",
+  "goals": [
+   "Das Anliegen erklären",
+   "Nach Unterlagen fragen",
+   "Einen Termin abmachen"
+  ],
+  "terms": [
+   "die Anmeldung",
+   "der Ausweis",
+   "das Formular",
+   "der Termin",
+   "die Gebühr",
+   "ausfüllen"
+  ],
+  "vocabulary": [
+   [
+    "die Gemeinde",
+    "коммуна, муниципалитет"
+   ],
+   [
+    "die Einwohnerkontrolle",
+    "регистрация жителей"
+   ],
+   [
+    "die Aufenthaltsbewilligung",
+    "разрешение на пребывание"
+   ],
+   [
+    "die Unterlagen",
+    "документы"
+   ],
+   [
+    "die Unterschrift",
+    "подпись"
+   ],
+   [
+    "das Konto",
+    "банковский счёт"
+   ],
+   [
+    "die Versicherung",
+    "страховка"
+   ],
+   [
+    "die Rechnung",
+    "счёт на оплату"
+   ],
+   [
+    "der Mietvertrag",
+    "договор аренды"
+   ],
+   [
+    "einzahlen",
+    "вносить деньги"
+   ],
+   [
+    "kündigen",
+    "расторгать"
+   ],
+   [
+    "die Sprechstunde",
+    "приёмные часы"
+   ]
+  ]
+ }
 ]

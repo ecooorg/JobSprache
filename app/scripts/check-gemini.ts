@@ -39,17 +39,36 @@ for (let learner = 0; learner < LEARNERS; learner++) {
 const { APP_URL, APP_PASSPHRASE } = process.env;
 if (APP_URL && APP_PASSPHRASE) {
   const tone = Float32Array.from({ length: 16000 }, (_, i) => Math.sin(i / 6) * 0.2);
-  const turns = { typed: { text: "Guten Tag." }, spoken: { audio: Buffer.from(encodeWav(tone)).toString("base64") } };
-  for (const [kind, input] of Object.entries(turns)) {
+  async function turn(kind: string, input: object): Promise<number | null> {
     const started = Date.now();
     const response = await fetch(new URL("/api/turn", APP_URL), {
       method: "POST",
-      headers: { "content-type": "application/json", "x-passphrase": encodeURIComponent(APP_PASSPHRASE) },
+      headers: { "content-type": "application/json", "x-passphrase": encodeURIComponent(APP_PASSPHRASE as string) },
       body: JSON.stringify({ scenarioId: "safety-stop", history: [], ...input }),
       signal: AbortSignal.timeout(30_000),
     });
-    if (response.ok) console.log(`ok ${kind} turn in ${Date.now() - started} ms`);
-    else problem(`${kind} turn: ${response.status} ${await response.text()}`);
+    const body = await response.text();
+    if (!response.ok) {
+      problem(`${kind} turn: ${response.status} ${body}`);
+      return null;
+    }
+    const total = Date.now() - started;
+    const { model, ms } = JSON.parse(body) as { model: string; ms: number };
+    console.log(`ok ${kind} turn in ${total} ms (${model} ${ms} ms)`);
+    return total;
+  }
+  const times: number[] = [];
+  for (const text of ["Guten Tag.", "Der Not-Halt ist dort.", "Ich trage eine Schutzbrille.", "Ja.", "Wo ist der Fluchtweg?"]) {
+    const ms = await turn("typed", { text });
+    if (ms !== null) times.push(ms);
+  }
+  const spoken = await turn("spoken", { audio: Buffer.from(encodeWav(tone)).toString("base64") });
+  if (spoken !== null) times.push(spoken);
+  times.sort((a, b) => a - b);
+  if (times.length) {
+    const median = times[Math.floor(times.length / 2)];
+    console.log(`::notice title=Turn latency::median ${median} ms, slowest ${times[times.length - 1]} ms, ${times.length} turns`);
+    if (median > 5000) problem(`median turn latency ${median} ms`);
   }
 }
 process.exit(failed ? 1 : 0);

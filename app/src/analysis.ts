@@ -129,14 +129,15 @@ export async function analyse(
   scenario: Scenario,
   history: Turn[],
   send?: typeof fetch,
+  hedgeMs = 0,
 ): Promise<Analysis> {
   const parse = (data: unknown) => parseAnalysis(data, scenario, history);
-  const draft = (await askModels(key, models, analysisBody(history), parse, send)).value;
+  const draft = (await askModels(key, models, analysisBody(history), parse, send, hedgeMs)).value;
   if (!draft.mistakes.length) return draft;
   const keep = (data: unknown) => {
     const list = (data as { keep?: unknown } | null)?.keep;
     return Array.isArray(list) ? new Set(list) : null;
   };
-  const approved = (await askModels(key, models, checkBody(history, draft.mistakes), keep, send)).value;
+  const approved = (await askModels(key, models, checkBody(history, draft.mistakes), keep, send, hedgeMs)).value;
   return { ...draft, mistakes: draft.mistakes.filter((_, i) => approved.has(i + 1)) };
 }

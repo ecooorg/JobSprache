@@ -30,7 +30,7 @@ jobs:
             exit 1
           fi
 
-      - name: Secret scan (all tracked files, archive included)
+      - name: Secret scan (all tracked files)
         run: |
           if git grep -nIE "sk-[A-Za-z0-9_-]{20,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,}" -- .; then
             echo "SECRET LEAK: key pattern found."
@@ -74,7 +74,7 @@ jobs:
     needs: [gates, app]
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     concurrency:
       group: quality
     defaults:
@@ -85,19 +85,35 @@ jobs:
       MODELS: gemini-3.5-flash-lite,gemini-3.1-flash-lite
     steps:
       - uses: actions/checkout@v5
+      # Skipped only when this exact set of prompts, models and sentences has passed before.
+      - name: Look for an earlier pass
+        id: passed
+        uses: actions/cache/restore@v5
+        with:
+          path: app/.quality-ok
+          key: quality-${{ hashFiles('app/src/analysis.ts', 'app/src/gemini.ts', 'app/data/scenarios.json', 'app/data/forbidden.json', 'app/data/eval.json', 'app/test/eval/**', '.github/workflows/ci.yml') }}
       - uses: actions/setup-node@v5
+        if: steps.passed.outputs.cache-hit != 'true'
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: app/package-lock.json
       - run: npm ci
+        if: steps.passed.outputs.cache-hit != 'true'
       - name: Evaluate
+        if: steps.passed.outputs.cache-hit != 'true'
         run: |
           if [ -z "$GEMINI_API_KEY" ]; then
             echo "::warning title=Quality not checked::GEMINI_API_KEY is missing"
           else
             npm run eval
           fi
+      - name: Remember the pass
+        if: steps.passed.outputs.cache-hit != 'true' && hashFiles('app/.quality-ok') != ''
+        uses: actions/cache/save@v5
+        with:
+          path: app/.quality-ok
+          key: ${{ steps.passed.outputs.cache-primary-key }}
 
   deploy:
     name: Deploy, verify, roll back on failure

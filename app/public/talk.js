@@ -160,7 +160,7 @@ async function loadScenarios() {
       : "Simulator: replies are scripted and speech is not recognised yet.";
     const response = await fetch("/api/scenarios");
     const scenarios = await response.json();
-    for (const scenario of scenarios) $("scenario").append(new Option(scenario.id, scenario.id));
+    for (const scenario of [...scenarios].sort((a, b) => a.module - b.module)) $("scenario").append(new Option(`${scenario.module}. ${scenario.title}`, scenario.id));
     $("start").disabled = false;
     preselect().catch(() => {});
     $("start").addEventListener("click", () => {

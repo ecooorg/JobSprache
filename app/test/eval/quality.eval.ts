@@ -1,4 +1,5 @@
 // Live check of the analysis prompt and models. Run by CI before a deployment, never by `npm test`.
+import { writeFileSync } from "node:fs";
 import { expect, it } from "vitest";
 import cases from "../../data/eval.json";
 import scenarios from "../../data/scenarios.json";
@@ -32,5 +33,7 @@ it("finds seeded errors without inventing new ones", async () => {
   console.log(
     `::notice title=Quality::detected ${Math.round(report.detected * 100)}%, false alarms ${Math.round(report.falseAlarms * 100)}%, unanswered ${Math.round(report.unanswered * 100)}%: ${report.verdict}`,
   );
+  // CI remembers a pass for exactly these prompts, models and sentences.
+  if (report.verdict === "pass") writeFileSync(".quality-ok", report.verdict);
   expect(report.verdict).not.toBe("fail");
-}, 900_000);
+}, 2_400_000);
