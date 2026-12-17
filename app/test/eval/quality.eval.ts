@@ -5,13 +5,13 @@ import cases from "../../data/eval.json";
 import scenarios from "../../data/scenarios.json";
 import { analyse, type Mistake } from "../../src/analysis";
 import { cascade, type Turn } from "../../src/gemini";
-import { keyName, LEARNERS, withGeminiKeyFallback } from "../../src/learners";
+import { keyName, GEMINI_KEY_SLOTS, withGeminiKeyFallback } from "../../src/learners";
 import { score } from "./score";
 
 const PAUSE_MS = 4500; // stays under the free tier's requests per minute
 
 it("finds seeded errors without inventing new ones", async () => {
-  const keys = Array.from({ length: LEARNERS }, (_, learner) => ({ slot: `key_${learner}`, key: process.env[keyName(learner)] ?? "" }))
+  const keys = Array.from({ length: GEMINI_KEY_SLOTS }, (_, learner) => ({ slot: `key_${learner}`, key: process.env[keyName(learner)] ?? "" }))
     .filter((entry) => entry.key);
   const models = cascade(process.env.MODELS);
   expect(keys.length && models.length).toBeTruthy();
