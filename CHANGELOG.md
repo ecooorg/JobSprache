@@ -2,6 +2,16 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.7.2] - 2026-12-17
+### Change record
+All ten learners and the Owner now use one shared Gemini key pool. Keys are never assigned to learners, and per-learner API quotas and spending partitions have been removed. The same shared-pool rule applies to future paid keys; learning progress remains separate per learner.
+
+### Technical record
+- Added additive D1 migration `0005_shared_pool.sql` and atomic global key rotation across Worker isolates.
+- `/api/turn` and `/api/analyze` both use the same pool with sequential key fallback; diagnostics cannot interrupt fallback.
+- Learner access-code UI/API no longer implies key assignment. Added model/key success and failure counts, median and p95 latency to diagnostics.
+- Updated `AGENTS.md`, `docs/PLAN.md`, setup guide and DE/RU specifications.
+- Verification: CI run pending. Provider costs are not estimated because billing data is not yet available from the current API integration.
 ## [0.7.1] - 2026-12-17
 ### Change record
 Replies now ask gemini-3.1-flash-lite first: in the 0.7.0 check the previous first model was often too slow (Owner decision).
