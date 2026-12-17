@@ -1,8 +1,8 @@
 # Execution state
 
-- **Status:** `IN_PROGRESS` — the current application is deployed and automated gates are green; the learner pilot is not authorised.
-- **Application version:** `0.7.5` (technical changes committed; CI/deploy verification pending)
-- **0.7.4 production baseline commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
+- **Status:** `IN_PROGRESS` — 0.7.4 remains the deployed production baseline; 0.7.5 technical validation and deployment are in progress. The Owner controls the later learner pilot.
+- **Application version:** `0.7.5` (technical changes committed; latest CI run `50148369931` queued at checkpoint)
+- **Latest technical HEAD:** `fdd22d42ad77ed634b2095e208ba5fd8fdcd0263`\n- **0.7.4 production baseline commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev
 - **Verified 0.7.4 release deployment:** GitHub Actions run `50127149938`, 2026-12-17. Smoke check passed; deployment completed; rollback step was skipped. Later documentation-only pushes trigger the same deploy workflow and may advance the runtime GIT_SHA without changing application version 0.7.4; query `/api/health` for the current SHA.
 - **Quality evaluation:** 100% seeded-error detection, 0% false alarms, 0% unanswered on 100 reference sentences (50 seeded errors, 50 clean).
