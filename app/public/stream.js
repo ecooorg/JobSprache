@@ -10,6 +10,9 @@ let mutedGain = null;
 let sessionId = null;
 let scenarioId = null;
 let scenarioOpening = "";
+let activeScenarioId = null;
+let activeSlot = null;
+let resumeHandle = null;
 let passphrase = "";
 let history = [];
 let currentInput = "";
@@ -116,6 +119,8 @@ function onMessage(event) {
   if (typeof event.data !== "string") return;
   let message;
   try { message = JSON.parse(event.data); } catch { return; }
+  if (message.jobsprache?.slot) activeSlot = message.jobsprache.slot;
+  if (message.sessionResumptionUpdate?.newHandle) resumeHandle = message.sessionResumptionUpdate.newHandle;
   if (message.setupComplete) {
     $("state").textContent = "connected";
     $("mic").disabled = false;
@@ -225,6 +230,10 @@ async function stopSession() {
   stopMicrophone();
   if (ws && ws.readyState < WebSocket.CLOSING) ws.close(1000, "learner_stopped");
   ws = null;
+  resumeHandle = null;
+  activeSlot = null;
+  activeScenarioId = null;
+  $("scenario").disabled = false;
   $("start").disabled = false;
   $("stop").disabled = true;
   $("mic").disabled = true;
@@ -244,20 +253,30 @@ async function connect() {
   $("feedback").hidden = true;
   $("mistakes").replaceChildren();
   $("terms").textContent = "";
-  history = scenarioOpening ? [{ role: "model", text: scenarioOpening }] : [];
   currentInput = "";
   currentOutput = "";
   sessionId = crypto.randomUUID();
   const selected = $("scenario").selectedOptions[0]?.textContent ?? scenarioId;
   addLine("Starting " + selected);
-  $("state").textContent = "connecting";
+  const canResume = Boolean(resumeHandle && activeSlot && sessionId && activeScenarioId === scenarioId);
+  if (!canResume) {
+    history = scenarioOpening ? [{ role: "model", text: scenarioOpening }] : [];
+    sessionId = crypto.randomUUID();
+    resumeHandle = null;
+    activeSlot = null;
+    activeScenarioId = scenarioId;
+  }
+  $("state").textContent = canResume ? "reconnecting" : "connecting";
   $("start").disabled = true;
+  $("scenario").disabled = true;
   try {
     audioContext = new AudioContext({ sampleRate: 16000 });
     await audioContext.resume();
     const scheme = location.protocol === "https:" ? "wss:" : "ws:";
     const url = scheme + "//" + location.host + "/api/live?scenario=" + encodeURIComponent(scenarioId);
-    ws = new WebSocket(url, ["jobsprache.v1", "auth." + base64Url(passphrase)]);
+    const protocols = ["jobsprache.v1", "auth." + base64Url(passphrase)];
+    if (canResume) protocols.push("resume." + base64Url(resumeHandle), "slot." + activeSlot);
+    ws = new WebSocket(url, protocols);
     ws.addEventListener("message", onMessage);
     ws.addEventListener("open", () => { $("state").textContent = "setting up"; });
     ws.addEventListener("error", () => { $("state").textContent = "connection error"; });
@@ -266,6 +285,7 @@ async function connect() {
         stopMicrophone();
         $("state").textContent = "disconnected — reconnect or use turn-by-turn Practice";
         $("start").disabled = false;
+        $("scenario").disabled = Boolean(resumeHandle);
         $("stop").disabled = true;
         $("mic").disabled = true;
       }
