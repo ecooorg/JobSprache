@@ -250,11 +250,12 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
       pending = opened.pending;
       slot = entry.slot;
       break;
-    } catch {
+    } catch (error) {
+      const reason = (error instanceof Error ? error.message : "setup_failed").replace(/[^a-z0-9_:-]/gi, "_").slice(0, 40);
       await insertEvent(env.DB, {
         level: "warn",
         kind: "live.key_error",
-        message: `${entry.slot}|setup_failed`,
+        message: `${entry.slot}|${reason}`,
         value_ms: null,
       }, version).catch(() => false);
     }
