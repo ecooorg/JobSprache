@@ -1,0 +1,21 @@
+name: Extended security checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scan-and-monitor-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - name: Scan provider-specific credentials
+        run: bash .github/scripts/scan-secrets.sh
+      - name: Test production monitor issue handling
+        run: bash .github/scripts/test-monitor-issue.sh
