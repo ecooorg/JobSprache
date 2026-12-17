@@ -1,7 +1,7 @@
 // Post-deploy diagnostic. One minimal request per model and per key, then one typed and one
 // spoken turn through production. Prints key names and status codes, never values.
 import { askGemini, cascade } from "../src/gemini.ts";
-import { keyName, LEARNERS } from "../src/learners.ts";
+import { keyName, GEMINI_KEY_SLOTS } from "../src/learners.ts";
 import { encodeWav } from "../public/wav.js";
 
 const models = cascade(process.env.MODELS);
@@ -24,7 +24,7 @@ for (const model of models) {
   }
 }
 
-for (let learner = 0; learner < LEARNERS; learner++) {
+for (let learner = 0; learner < GEMINI_KEY_SLOTS; learner++) {
   const name = keyName(learner);
   const key = process.env[name];
   if (!key) continue;
