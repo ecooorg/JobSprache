@@ -12,7 +12,7 @@ Status: technical pre-review only. This is not a legal opinion and does not esta
 
 ## Data-location finding
 
-Cloudflare's current D1 documentation lists jurisdiction restrictions for the EU, US and FedRAMP, but not Switzerland. A western-Europe location hint is not a guarantee of Swiss storage. A Switzerland-specific Cloudflare Regional Services option controls where HTTPS traffic is decrypted/served; it does not by itself move D1 storage or third-party model processing into Switzerland.
+Cloudflare's current D1 documentation lists jurisdiction restrictions for the EU, US and FedRAMP, but not Switzerland. A western-Europe location hint is not a guarantee of Swiss storage. A Switzerland-specific Cloudflare Regional Services option controls where HTTPS traffic is decrypted/served; it does not by itself move D1 storage or third-party model processing into Switzerland.\n\n**Actual JobSprache database inspection (17 December 2026):** the production D1 database `jobsprache-db` reports primary region `WEUR` (Western Europe), `jurisdiction: null`, and read replication disabled; the query was served by `WEUR` / `AMS`. This is Western European placement, not Swiss data residency and not a contractual jurisdiction restriction. The Wrangler file does not declare a D1 jurisdiction. Do not describe the current deployment as Swiss-hosted.
 
 Before making a Swiss-hosting claim:
 1. Inspect the actual D1 database jurisdiction and primary location in the Cloudflare dashboard/API.
@@ -51,7 +51,7 @@ Before making a Swiss-hosting claim:
 
 - Swiss Federal Act on Data Protection, especially Arts. 6–9, 16–19 and 22–24: https://www.fedlex.admin.ch/eli/cc/2022/491/en
 - FDPIC guidance on outsourcing: https://www.edoeb.admin.ch/en/outsourcing-of-data-processing
-- Cloudflare D1 data location and jurisdiction: https://developers.cloudflare.com/d1/configuration/data-location/
+- Cloudflare D1 data location and jurisdiction: https://developers.cloudflare.com/d1/configuration/data-location/ and https://developers.cloudflare.com/d1/cli-commands/
 - Cloudflare regional support: https://developers.cloudflare.com/data-localization/region-support/
 - Gemini Live API regions and model: https://docs.cloud.google.com/gemini/platform/models/gemini/3-8-live
 - Suisse Speech data and voice agent documentation: https://suisse-speech.ch/docs/
