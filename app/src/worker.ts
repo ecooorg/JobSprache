@@ -7,7 +7,7 @@ import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
-import { accessCode, LEARNERS, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
+import { accessCode, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -36,10 +36,10 @@ async function getLearners(request: Request, env: Env): Promise<Response> {
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
   if (learner !== 0) return json({ error: "unauthorized" }, 401);
-  const poolSize = ["GEMINI_API_KEY", ...Array.from({ length: LEARNERS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)]
+  const poolSize = ["GEMINI_API_KEY", ...Array.from({ length: GEMINI_KEY_SLOTS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)]
     .filter((name) => Boolean(env[name as keyof Env])).length;
   const list = [];
-  for (let n = 1; n < LEARNERS; n++) {
+  for (let n = 1; n <= LEARNER_COUNT; n++) {
     const code = await accessCode(env.APP_PASSPHRASE as string, env.GEMINI_API_KEY as string, n);
     list.push({ learner: n, code, poolSize });
   }
