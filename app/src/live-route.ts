@@ -34,6 +34,13 @@ function connectionFromProtocols(
   return { ticket, resumeHandle, slot };
 }
 
+export async function consumeLiveTicket(db: D1Database, ticket: string): Promise<boolean> {
+  const consumed = await db.prepare(
+    "DELETE FROM live_tickets WHERE token_hash = ?1 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') RETURNING token_hash",
+  ).bind(await ticketHash(ticket)).first<{ token_hash: string }>();
+  return Boolean(consumed);
+}
+
 async function ticketHash(ticket: string): Promise<string> {
   const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ticket)));
   return Array.from(digest, (byte) => byte.toString(16).padStart(2, "0")).join("");
@@ -200,10 +207,7 @@ export async function liveRoute(request: Request, env: Env, url: URL, version: s
   const scenario = scenarios.find((item) => item.id === scenarioId);
   if (!scenario) return json({ error: "bad_scenario" }, 400);
   if (!env.DB) return json({ error: "no_database" }, 503);
-  const consumed = await env.DB.prepare(
-    "DELETE FROM live_tickets WHERE token_hash = ?1 AND expires_at > strftime('%Y-%m-%dT%H:%M:%fZ', 'now') RETURNING token_hash",
-  ).bind(await ticketHash(auth.ticket)).first<{ token_hash: string }>();
-  if (!consumed) return json({ error: "unauthorized" }, 401);
+  if (!(await consumeLiveTicket(env.DB, auth.ticket))) return json({ error: "unauthorized" }, 401);
   const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return json({ error: "no_key" }, 503);
   const model = env.LIVE_VOICE_MODEL || LIVE_MODEL_DEFAULT;
