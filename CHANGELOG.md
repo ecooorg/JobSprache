@@ -6,7 +6,7 @@ All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documente
 ### Change record
 Replies now ask gemini-3.1-flash-lite first: in the 0.7.0 check the previous first model was often too slow (Owner decision).
 ### Technical record
-- Cascade order swapped in wrangler.toml and CI, so the quality gate runs again before deploy. Live results CI_PENDING.
+- Cascade order swapped in wrangler.toml and CI, so the quality gate runs again before deploy. Live: CI run 50083864362 PASS, quality detected 100%, false alarms 2%, unanswered 10%, median turn 1298 ms (6 turns).
 
 ## [0.7.0] - 2026-12-17
 ### Change record
