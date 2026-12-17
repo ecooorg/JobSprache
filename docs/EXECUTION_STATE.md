@@ -1,10 +1,10 @@
 # Execution state
 
 - **Status:** `IN_PROGRESS`
-- **Version:** 0.1.2
+- **Version:** 0.1.3
 - **Updated:** 2026-12-17
-- **Done:** stage 0 and stage 1 code (see `CHANGELOG.md`).
-- **Verified:** commit `77b5980`, CI run 50043026394 `PASS` (gates, lint, types, unit and browser tests); deploy steps skipped, token missing.
-- **Production:** `https://jobsprache-mvp.ecooorg.workers.dev` still runs 0.1.1 until the first automatic deployment.
-- **Blocker:** repository secret `CLOUDFLARE_API_TOKEN` is missing (`SETUP_MVP.md`).
-- **Next action:** after the token is added, run the CI workflow and verify the deployment, then start stage 2 (record format and import of the glossaries into `app/data/`).
+- **Done:** stages 0 and 1 (code); stage 2 data import, teaching rules, scenarios, review page.
+- **Production:** `https://jobsprache-mvp.ecooorg.workers.dev` still runs 0.1.1.
+- **Blocker:** the Cloudflare token has no D1 access (CI run 50045006832, error 7403), see `SETUP_MVP.md`.
+- **Waiting:** native-speaker review with `app/review/review.html`; answers go into `app/data/reviews.json`.
+- **Next action:** after the token is fixed, re-run the failed CI jobs and verify production; then build the mock voice simulator (stage 4), which needs no keys.

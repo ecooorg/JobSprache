@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Churerdeutsch: Prüfung</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 40rem; margin: 1rem auto; padding: 0 1rem; }
+    article { border-top: 1px solid #ccc; padding: 0.75rem 0; }
+    button, input, select { font: inherit; padding: 0.4rem 0.7rem; margin: 0.2rem 0.2rem 0 0; }
+    button[aria-pressed="true"] { background: #1d4ed8; color: white; }
+    input { width: 100%; box-sizing: border-box; }
+  </style>
+</head>
+<body>
+  <!-- The page is in German because it is meant for a native speaker from Chur. -->
+  <h1>Churerdeutsch prüfen</h1>
+  <p>Stimmt das Wort so in Chur? Antworten bleiben in diesem Browser. Am Schluss «Antworten speichern» und die Datei zurückschicken.</p>
+  <p>Ihr Name: <input id="reviewer"></p>
+  <p><select id="filter"></select> <button id="export" type="button">Antworten speichern</button> <span id="count"></span></p>
+  <main id="list"></main>
+  <script>
+    const data = __DATA__;
+    const key = "chur-review";
+    let answers = {};
+    try { answers = JSON.parse(localStorage.getItem(key)) || {}; } catch {}
+    const save = () => { try { localStorage.setItem(key, JSON.stringify(answers)); } catch {} };
+    const element = (tag, text) => { const node = document.createElement(tag); if (text) node.textContent = text; return node; };
+    const filter = document.getElementById("filter");
+    for (const topic of [...new Set(data.map((r) => r.topic))]) filter.append(new Option(topic, topic));
+    const count = () => { document.getElementById("count").textContent = Object.keys(answers).length + " / " + data.length; };
+    function render() {
+      const list = document.getElementById("list");
+      list.replaceChildren();
+      for (const record of data.filter((r) => r.topic === filter.value)) {
+        const card = element("article");
+        card.append(element("strong", record.dialect), element("div", [record.de, record.ru].filter(Boolean).join(" · ")));
+        const input = element("input");
+        input.placeholder = "Richtige Form";
+        input.value = answers[record.id]?.correction || "";
+        input.hidden = answers[record.id]?.verdict !== "corrected";
+        const buttons = [["approved", "Richtig"], ["rejected", "Falsch"], ["corrected", "Anders"]].map(([verdict, label]) => {
+          const button = element("button", label);
+          button.type = "button";
+          button.setAttribute("aria-pressed", String(answers[record.id]?.verdict === verdict));
+          button.onclick = () => {
+            answers[record.id] = { verdict, correction: input.value };
+            for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
+            input.hidden = verdict !== "corrected";
+            save();
+            count();
+          };
+          return button;
+        });
+        input.oninput = () => { answers[record.id] = { verdict: "corrected", correction: input.value }; save(); };
+        card.append(...buttons, input);
+        list.append(card);
+      }
+    }
+    filter.onchange = render;
+    document.getElementById("export").onclick = () => {
+      const reviewer = document.getElementById("reviewer").value.trim();
+      const date = new Date().toISOString().slice(0, 10);
+      const result = Object.entries(answers)
+        .filter(([, a]) => a.verdict !== "corrected" || a.correction.trim())
+        .map(([id, a]) => ({ id, verdict: a.verdict, correction: a.verdict === "corrected" ? a.correction.trim() : undefined, reviewer, date }));
+      const link = element("a");
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(result, null, 2)], { type: "application/json" }));
+      link.download = "chur-review.json";
+      link.click();
+    };
+    count();
+    render();
+  </script>
+</body>
+</html>

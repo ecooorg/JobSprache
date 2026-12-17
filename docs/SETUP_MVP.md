@@ -13,7 +13,9 @@
 
 Expected: all three jobs are green, and `/api/health` on https://jobsprache-mvp.ecooorg.workers.dev shows version `0.1.2` or later with `"ok":true`.
 
-If the deploy job fails, open its log. A failed check after deployment rolls back to the previous version automatically.
+**Error `Token has no D1 access` (code 7403):** open https://dash.cloudflare.com/profile/api-tokens, choose **Edit** in the token menu, add `Account` / `D1` / `Edit`, check that your account is listed under account resources, and save. The token value stays the same, so the GitHub secret does not change. Then open the failed run in **Actions** and choose **Re-run failed jobs**.
+
+If the deploy job fails for another reason, open its log. A failed check after deployment rolls back to the previous version automatically.
 
 ## Later (paid stage)
 Secrets are entered only in Cloudflare (Worker, **Settings**, **Variables and Secrets**): `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `APP_PASSPHRASE`, `DIAG_KEY`. Set a spending limit in the provider account first. `APP_MODE` switches from `mock` to `live` only on the Owner's decision.
