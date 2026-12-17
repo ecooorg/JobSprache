@@ -1,7 +1,8 @@
 # Execution state
 
 - **Status:** `IN_PROGRESS` — version 0.7.5 is deployed and all release-blocking CI gates passed. The Owner controls the later learner pilot.
-- **Deployed application version:** `0.7.5` (GitHub Actions run `50148545013` PASS)\n- **Next candidate:** `0.7.6` (per-model attempt telemetry; CI verification pending)
+- **Deployed application version:** `0.7.5` (GitHub Actions run `50148545013` PASS)
+- **Next candidate:** `0.7.6` (per-model attempt telemetry; CI verification pending)
 - **Main code/operations checkpoint before this documentation-only refresh:** `3b9a8ed862ff8beb05c6ebf7b4f04e6165ac10bc`
 - **0.7.5 production release commit:** `cd1979a9e25e0bb26fb3eb38fbb3ad62d31ec9eb`
 - **0.7.4 baseline commit:** `e5ab4eba7fbf7ee854a47be705f68f9b9c8327fa`
