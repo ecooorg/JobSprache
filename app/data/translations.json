@@ -1,0 +1,346 @@
+{
+ "Aawändig": {
+  "de": "die Anwendung",
+  "ru": "приложение, программа"
+ },
+ "Abfròòg": {
+  "de": "die Abfrage",
+  "ru": "запрос"
+ },
+ "Aforderig": {
+  "de": "die Anforderung",
+  "ru": "требование"
+ },
+ "Betriibssüschteem": {
+  "de": "das Betriebssystem",
+  "ru": "операционная система"
+ },
+ "Daata": {
+  "de": "die Daten",
+  "ru": "данные"
+ },
+ "Daatabank": {
+  "de": "die Datenbank",
+  "ru": "база данных"
+ },
+ "Daataschutz": {
+  "de": "der Datenschutz",
+  "ru": "защита данных"
+ },
+ "Digitalisiarig": {
+  "de": "die Digitalisierung",
+  "ru": "цифровизация"
+ },
+ "Fähler": {
+  "de": "der Fehler",
+  "ru": "ошибка"
+ },
+ "Fäschtplatta": {
+  "de": "die Festplatte",
+  "ru": "жёсткий диск"
+ },
+ "Freigòòb": {
+  "de": "die Freigabe",
+  "ru": "разрешение, допуск, выпуск"
+ },
+ "gschpiichert": {
+  "de": "gespeichert",
+  "ru": "сохранено"
+ },
+ "Khaabel": {
+  "de": "das Kabel",
+  "ru": "кабель"
+ },
+ "Khompiuter": {
+  "de": "der Computer",
+  "ru": "компьютер"
+ },
+ "Laufziit": {
+  "de": "die Laufzeit",
+  "ru": "время работы"
+ },
+ "programmiara": {
+  "de": "programmieren",
+  "ru": "программировать"
+ },
+ "Quällcode": {
+  "de": "der Quellcode",
+  "ru": "исходный код"
+ },
+ "Rächaleischtig": {
+  "de": "die Rechenleistung",
+  "ru": "вычислительная мощность"
+ },
+ "Schnittschtell": {
+  "de": "die Schnittstelle",
+  "ru": "интерфейс"
+ },
+ "Schpiicher/schpiichera": {
+  "de": "der Speicher, speichern",
+  "ru": "память, сохранять"
+ },
+ "Täscht/täschta": {
+  "de": "der Test, testen",
+  "ru": "тест, тестировать"
+ },
+ "Überträägig": {
+  "de": "die Übertragung",
+  "ru": "передача"
+ },
+ "Verschlüsselig": {
+  "de": "die Verschlüsselung",
+  "ru": "шифрование"
+ },
+ "Zuagriff": {
+  "de": "der Zugriff",
+  "ru": "доступ"
+ },
+ "Khünstlichi Intelligänz": {
+  "de": "die künstliche Intelligenz",
+  "ru": "искусственный интеллект"
+ },
+ "Aalaag": {
+  "de": "die Anlage",
+  "ru": "установка"
+ },
+ "Aatriib": {
+  "de": "der Antrieb",
+  "ru": "привод"
+ },
+ "Aaschluss": {
+  "de": "der Anschluss",
+  "ru": "подключение, разъём"
+ },
+ "Bautail": {
+  "de": "das Bauteil",
+  "ru": "деталь, компонент"
+ },
+ "Belaschtig": {
+  "de": "die Belastung",
+  "ru": "нагрузка"
+ },
+ "Betriibsdruck": {
+  "de": "der Betriebsdruck",
+  "ru": "рабочее давление"
+ },
+ "Dräizahl": {
+  "de": "die Drehzahl",
+  "ru": "частота вращения"
+ },
+ "Durchmässer": {
+  "de": "der Durchmesser",
+  "ru": "диаметр"
+ },
+ "Getriib": {
+  "de": "das Getriebe",
+  "ru": "редуктор, коробка передач"
+ },
+ "Gschwindigkhait": {
+  "de": "die Geschwindigkeit",
+  "ru": "скорость"
+ },
+ "Gwicht": {
+  "de": "das Gewicht",
+  "ru": "вес"
+ },
+ "Gwind": {
+  "de": "das Gewinde",
+  "ru": "резьба"
+ },
+ "Halblaiter": {
+  "de": "der Halbleiter",
+  "ru": "полупроводник"
+ },
+ "Khondänsator": {
+  "de": "der Kondensator",
+  "ru": "конденсатор"
+ },
+ "Khonstrukzion": {
+  "de": "die Konstruktion",
+  "ru": "конструкция"
+ },
+ "Khraftwerk": {
+  "de": "das Kraftwerk",
+  "ru": "электростанция"
+ },
+ "Khüalig": {
+  "de": "die Kühlung",
+  "ru": "охлаждение"
+ },
+ "Laitig": {
+  "de": "die Leitung",
+  "ru": "провод, трубопровод"
+ },
+ "Maschiina": {
+  "de": "die Maschine",
+  "ru": "машина, станок"
+ },
+ "Mässgröössi": {
+  "de": "die Messgrösse",
+  "ru": "измеряемая величина"
+ },
+ "Platiina": {
+  "de": "die Platine",
+  "ru": "печатная плата"
+ },
+ "Räglig": {
+  "de": "die Regelung",
+  "ru": "регулирование"
+ },
+ "Riibig": {
+  "de": "die Reibung",
+  "ru": "трение"
+ },
+ "Schaltkhrais": {
+  "de": "der Schaltkreis",
+  "ru": "электрическая схема, контур"
+ },
+ "Schpannig": {
+  "de": "die Spannung",
+  "ru": "напряжение"
+ },
+ "Schruuba": {
+  "de": "die Schraube",
+  "ru": "винт, болт"
+ },
+ "Schtroom": {
+  "de": "der Strom",
+  "ru": "электрический ток"
+ },
+ "Schtüürig": {
+  "de": "die Steuerung",
+  "ru": "управление"
+ },
+ "Sänsor": {
+  "de": "der Sensor",
+  "ru": "датчик"
+ },
+ "Turbiina": {
+  "de": "die Turbine",
+  "ru": "турбина"
+ },
+ "Werkzüüg": {
+  "de": "das Werkzeug",
+  "ru": "инструмент"
+ },
+ "Wälla": {
+  "de": "die Welle",
+  "ru": "вал, волна"
+ },
+ "Abwiichig": {
+  "de": "die Abweichung",
+  "ru": "отклонение"
+ },
+ "Analüüsa": {
+  "de": "die Analyse",
+  "ru": "анализ"
+ },
+ "Atoom": {
+  "de": "das Atom",
+  "ru": "атом"
+ },
+ "Beobachtig": {
+  "de": "die Beobachtung",
+  "ru": "наблюдение"
+ },
+ "Berächnig": {
+  "de": "die Berechnung",
+  "ru": "расчёт"
+ },
+ "Bewiis": {
+  "de": "der Beweis",
+  "ru": "доказательство"
+ },
+ "Äxperimänt": {
+  "de": "das Experiment",
+  "ru": "эксперимент"
+ },
+ "Forschig": {
+  "de": "die Forschung",
+  "ru": "исследование"
+ },
+ "Füüsik": {
+  "de": "die Physik",
+  "ru": "физика"
+ },
+ "Glaiichig": {
+  "de": "die Gleichung",
+  "ru": "уравнение"
+ },
+ "Hüpothäsa": {
+  "de": "die Hypothese",
+  "ru": "гипотеза"
+ },
+ "Khomponänta": {
+  "de": "die Komponente",
+  "ru": "компонент"
+ },
+ "Khonzäntrazion": {
+  "de": "die Konzentration",
+  "ru": "концентрация"
+ },
+ "Laboor": {
+  "de": "das Labor",
+  "ru": "лаборатория"
+ },
+ "Lösig": {
+  "de": "die Lösung",
+  "ru": "решение, раствор"
+ },
+ "Mässig": {
+  "de": "die Messung",
+  "ru": "измерение"
+ },
+ "Molekhüül": {
+  "de": "das Molekül",
+  "ru": "молекула"
+ },
+ "Proob": {
+  "de": "die Probe",
+  "ru": "проба, образец"
+ },
+ "Reakzion": {
+  "de": "die Reaktion",
+  "ru": "реакция"
+ },
+ "Schtooff": {
+  "de": "der Stoff",
+  "ru": "вещество, материал"
+ },
+ "Tämparatuur": {
+  "de": "die Temperatur",
+  "ru": "температура"
+ },
+ "Theorii": {
+  "de": "die Theorie",
+  "ru": "теория"
+ },
+ "Umwält": {
+  "de": "die Umwelt",
+  "ru": "окружающая среда"
+ },
+ "Untersuachig": {
+  "de": "die Untersuchung",
+  "ru": "исследование, проверка"
+ },
+ "Verbindig": {
+  "de": "die Verbindung",
+  "ru": "соединение"
+ },
+ "Versuach": {
+  "de": "der Versuch",
+  "ru": "опыт, попытка"
+ },
+ "Wärmi": {
+  "de": "die Wärme",
+  "ru": "тепло"
+ },
+ "Wüssaschaft": {
+  "de": "die Wissenschaft",
+  "ru": "наука"
+ },
+ "Zämmasätzig": {
+  "de": "die Zusammensetzung",
+  "ru": "состав"
+ }
+}

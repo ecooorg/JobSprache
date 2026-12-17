@@ -144,6 +144,13 @@ for (const record of records) {
   });
 }
 
+// Missing German and Russian equivalents, written by the assistant; a source value always wins.
+const translations = JSON.parse(readFileSync(app("data/translations.json"), "utf8"));
+for (const record of merged.values()) {
+  const extra = translations[record.dialect];
+  if (extra && !record.ru) Object.assign(record, { de: record.de ?? extra.de, ru: extra.ru, translated: true });
+}
+
 for (const review of JSON.parse(readFileSync(app("data/reviews.json"), "utf8"))) {
   const record = merged.get(review.id);
   if (!record) throw new Error(`Review for unknown record ${review.id}`);

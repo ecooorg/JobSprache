@@ -1,9 +1,11 @@
 import scenarios from "../data/scenarios.json";
 import pkg from "../package.json";
-import { DAILY_TURN_CAP, MIN_PASSPHRASE, sameSecret, take } from "./access";
+import { DAILY_TURN_CAP, sameSecret, take } from "./access";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
+import { studyRoute } from "./study-routes";
 import { askGemini, cascade } from "./gemini";
+import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
 import { accessCode, keyName, LEARNERS } from "./learners";
 
 export interface Env {
@@ -27,44 +29,6 @@ export interface Env {
 }
 
 const VERSION: string = pkg.version;
-
-// Live only when both secrets exist and the passphrase is long enough.
-function isLive(env: Env): boolean {
-  return Boolean(env.GEMINI_API_KEY) && (env.APP_PASSPHRASE?.length ?? 0) >= MIN_PASSPHRASE;
-}
-
-function json(body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
-  });
-}
-
-// The secret sent in a header, after the per-address rate limit. An error response when limited.
-async function givenSecret(request: Request, env: Env, header: string): Promise<string | Response> {
-  if (env.AUTH_LIMIT) {
-    const key = request.headers.get("cf-connecting-ip") ?? "local";
-    if (!(await env.AUTH_LIMIT.limit({ key })).success) return json({ error: "slow_down" }, 429);
-  }
-  // Percent-encoded by the browser, so that any characters fit into a header.
-  const given = request.headers.get(header) ?? "";
-  try {
-    return decodeURIComponent(given);
-  } catch {
-    return given;
-  }
-}
-
-// Which learner is calling: 0 for the Owner's passphrase, 1-9 for an access code.
-async function learnerOf(request: Request, env: Env): Promise<number | Response> {
-  const given = await givenSecret(request, env, "x-passphrase");
-  if (given instanceof Response) return given;
-  const passphrase = env.APP_PASSPHRASE as string;
-  if (await sameSecret(given, passphrase)) return 0;
-  const learner = Number(/^([1-9])-/.exec(given)?.[1]);
-  if (learner && (await sameSecret(given, await accessCode(passphrase, env.GEMINI_API_KEY as string, learner)))) return learner;
-  return json({ error: "unauthorized" }, 401);
-}
 
 async function getLearners(request: Request, env: Env): Promise<Response> {
   if (!isLive(env)) return json({ error: "not_configured" }, 503);
@@ -116,24 +80,14 @@ async function postLog(request: Request, env: Env, url: URL): Promise<Response> 
 
 // {check: true} only verifies the passphrase; anything else is one dialogue turn.
 async function postTurn(request: Request, env: Env, url: URL): Promise<Response> {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
   if (!isLive(env)) return json({ error: "not_configured" }, 503);
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
   const key = env[keyName(learner) as keyof Env] as string | undefined;
   if (!key) return json({ error: "no_key" }, 503);
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_TURN_BYTES) return json({ error: "too_large" }, 413);
-  const raw = await request.text();
-  if (raw.length > MAX_TURN_BYTES) return json({ error: "too_large" }, 413);
-  let data: unknown;
-  try {
-    data = JSON.parse(raw);
-  } catch {
-    return json({ error: "bad_turn" }, 400);
-  }
-  if ((data as { check?: unknown } | null)?.check === true) return json({ ok: true });
+  const data = await readJson(request, url, MAX_TURN_BYTES);
+  if (data instanceof Response) return data;
+  if ((data as { check?: unknown }).check === true) return json({ ok: true });
   const turn = parseTurn(data);
   if (!turn) return json({ error: "bad_turn" }, 400);
   if (!env.DB) return json({ error: "no_database" }, 503);
@@ -159,6 +113,8 @@ export default {
       if (url.pathname === "/api/scenarios") return json(scenarios);
       if (url.pathname === "/api/turn") return await postTurn(request, env, url);
       if (url.pathname === "/api/learners") return await getLearners(request, env);
+      const study = await studyRoute(request, env, url);
+      if (study) return study;
       if (url.pathname === "/api/log") return await postLog(request, env, url);
       if (url.pathname === "/api/diag") {
         // Open while nothing paid is connected; afterwards it needs a key.
