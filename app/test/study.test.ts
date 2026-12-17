@@ -99,6 +99,14 @@ describe("study routes", () => {
     }
     expect((await call(live, "/api/lesson", { headers: { "x-passphrase": "1234567890" } })).status).toBe(200);
   });
+  it("enforces request limits in UTF-8 bytes, not JavaScript string units", async () => {
+    const e = env();
+    const response = await call(e, "/api/review", {
+      method: "POST",
+      body: JSON.stringify({ id: "review-emoji-0001", item: "😀".repeat(300), rating: 3 }),
+    });
+    expect(response.status).toBe(413);
+  });
   it("validates a review and refuses cross-origin changes", async () => {
     const e = env();
     const post = (body: unknown, headers = {}) =>
