@@ -122,6 +122,13 @@ describe("/api/turn", () => {
     const limited = env({ AUTH_LIMIT: { limit: async () => ({ success: false }) } });
     expect((await post(limited, turn)).status).toBe(429);
   });
+  it("uses the shared pool when key slot zero is not configured", async () => {
+    const upstream = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(answer("Gut."));
+    const e = env({ GEMINI_API_KEY: undefined, GEMINI_API_KEY_3: "third-slot-key" });
+    expect((await post(e, turn)).status).toBe(200);
+    expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": "third-slot-key" });
+    upstream.mockRestore();
+  });
   it("answers a turn and reports upstream failures without details", async () => {
     const upstream = vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(answer("Und dann?"));
     const e = env();
