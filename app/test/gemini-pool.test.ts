@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextGeminiKeys } from "../src/learners";
+import { nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
 import { askModels } from "../src/gemini";
 
 describe("shared Gemini key rotation", () => {
@@ -15,6 +15,22 @@ describe("shared Gemini key rotation", () => {
     expect(first.map((x) => x.slot)).toEqual(["owner", "learner_1", "learner_2"]);
     expect(second.map((x) => x.slot)).toEqual(["learner_1", "learner_2", "owner"]);
     expect(first.map((x) => x.key)).toEqual(["secret-a", "secret-b", "secret-c"]);
+  });
+
+  it("falls through failed credentials in the rotated order", async () => {
+    const keys = [
+      { slot: "learner_1", key: "bad" },
+      { slot: "learner_2", key: "good" },
+      { slot: "owner", key: "unused" },
+    ];
+    const tried: string[] = [];
+    const result = await withGeminiKeyFallback(keys, async (key, slot) => {
+      tried.push(slot);
+      if (key === "bad") throw new Error("key_rejected");
+      return "success";
+    });
+    expect(tried).toEqual(["learner_1", "learner_2"]);
+    expect(result).toEqual({ value: "success", slot: "learner_2" });
   });
 
   it("skips missing credentials without breaking rotation", () => {
