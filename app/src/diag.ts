@@ -75,7 +75,7 @@ export async function summary(db: D1Database) {
          SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
                 substr(message, instr(message, '|') + 1) AS model, value_ms
          FROM events
-         WHERE kind IN ('turn.model', 'analysis.model') AND instr(message, '|') > 0 AND ${LAST_DAY}
+         WHERE kind IN ('turn.model', 'analysis.model', 'live.model') AND instr(message, '|') > 0 AND ${LAST_DAY}
        ), ranked AS (
          SELECT kind, slot, model, value_ms,
                 ROW_NUMBER() OVER (PARTITION BY kind, slot, model ORDER BY value_ms) AS rn,
@@ -93,7 +93,7 @@ export async function summary(db: D1Database) {
       `SELECT kind, substr(message, 1, instr(message, '|') - 1) AS slot,
               substr(message, instr(message, '|') + 1) AS reason, COUNT(*) AS failures
        FROM events
-       WHERE kind IN ('turn.key_error', 'analysis.key_error') AND instr(message, '|') > 0 AND ${LAST_DAY}
+       WHERE kind IN ('turn.key_error', 'analysis.key_error', 'live.key_error') AND instr(message, '|') > 0 AND ${LAST_DAY}
        GROUP BY kind, slot, reason ORDER BY failures DESC`,
     )
     .all<{ kind: string; slot: string; reason: string; failures: number }>();
