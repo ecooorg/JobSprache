@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.7] - 2026-12-17
+### Change record
+Timed-out or explicitly stopped dialogue requests are now cancelled at the fetch layer before reconnect/retry, avoiding unnecessary upstream work where the provider request is still in flight. Production latency reporting now calculates the statistical median correctly for even-sized samples.
+
+### Technical record
+- Added AbortController ownership to session connect/send operations; stop, timeout and session teardown abort the active request.
+- Propagated AbortSignal through the turn-by-turn transport to fetch; a timed-out send is cancelled before one reconnect/retry is attempted.
+- Added regression tests for timeout cancellation, stop cancellation, retry behavior and fetch signal propagation.
+- Corrected post-deploy latency median calculation; added tests for odd/even/empty samples and input immutability.
+- Verification: CI_PENDING. Version 0.7.6 remains the deployed production version until 0.7.7 passes all gates and deployment smoke.
+
 ## [0.7.6] - 2026-12-17
 ### Change record
 Added per-model dialogue attempt telemetry so production latency and fallback behaviour can be diagnosed by key slot, model and outcome rather than only by final successful turn.
