@@ -1,6 +1,6 @@
 {
   "name": "jobsprache-mvp",
-  "version": "0.2.2",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -23,5 +23,8 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.175.0"
+  },
+  "dependencies": {
+    "ts-fsrs": "^6.0.1"
   }
 }

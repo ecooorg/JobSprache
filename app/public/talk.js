@@ -1,3 +1,4 @@
+import { bindCode } from "./code.js";
 import { createLiveTransport } from "./live-transport.js";
 import { sendLog } from "./log.js";
 import { createMockTransport } from "./mock-transport.js";
@@ -165,4 +166,5 @@ $("form").addEventListener("submit", async (event) => {
   await session?.say(text);
 });
 window.addEventListener("pagehide", () => session?.stop());
+bindCode($("passphrase"));
 loadScenarios();

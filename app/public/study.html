@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lessons – JobSprache GR</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <h1>Lessons</h1>
+  <p id="login" hidden>
+    <label for="passphrase">Passphrase or access code</label> <input id="passphrase" type="password" autocomplete="current-password">
+  </p>
+  <p><label for="topic">Topic</label> <select id="topic"></select> <button id="load" type="button">Start lesson</button></p>
+  <p id="status" aria-live="polite"></p>
+  <section id="card" hidden>
+    <p class="prompt" id="prompt"></p>
+    <button id="show" type="button">Show answer</button>
+    <div id="answer" hidden>
+      <p class="prompt"><span id="german"></span></p>
+      <p id="dialect"></p>
+      <button id="speak" type="button">Listen</button>
+      <p>
+        <button type="button" data-rating="1">Again</button>
+        <button type="button" data-rating="2">Hard</button>
+        <button type="button" data-rating="3">Good</button>
+        <button type="button" data-rating="4">Easy</button>
+      </p>
+    </div>
+  </section>
+  <h2>Progress</h2>
+  <p id="week"></p>
+  <table>
+    <thead><tr><th>Topic</th><th>Learned</th><th>Started</th><th>Words</th><th>Due</th></tr></thead>
+    <tbody id="progress"></tbody>
+  </table>
+  <p><button id="forget" type="button">Delete my learning data</button></p>
+  <p><a href="/">Back</a></p>
+  <script type="module" src="/study.js"></script>
+</body>
+</html>

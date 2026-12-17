@@ -2,6 +2,12 @@
 
 All notable changes to **KI-JobSprache GR** (`ecooorg/jobsprache`) are documented in this file.
 
+## [0.3.0] - 2026-12-17
+### Change record
+Lessons by topic with spaced repetition and progress for each learner; a learner can delete their data. 86 missing Russian (and German) equivalents were added by the assistant and are marked `translated`.
+### Technical record
+- `/study.html`, `src/study.ts` (ts-fsrs), `/api/lesson`, `/api/review`, `/api/progress`, `/api/forget`, migration `0003_study.sql`, `data/translations.json`; unit, API and browser tests PASS locally.
+
 ## [0.2.2] - 2026-12-17
 ### Change record
 `APP_PASSPHRASE` may now be 10 characters or longer (Owner request). Learner codes changed once: reissue them from `/learners.html`.
