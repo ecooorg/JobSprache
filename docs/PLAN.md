@@ -62,6 +62,7 @@ The production feature flag remains `STREAMING_VOICE_ENABLED=false`. The D1 prim
 5. **Privacy/legal:** complete Swiss legal review, provider DPAs/subprocessors/retention/location assessment, privacy notice, consent, deletion/retention and learner-age requirements.
 6. **Pilot:** after all gates above, run the two-week pilot for up to ten learners only after explicit Owner approval.
 7. **Publication hygiene:** remove third-party copyrighted books/source material from Git history before making the repository public.
-8. **Learning algorithm:** implement and validate proficiency-level placement/adaptation if it remains in scope.\n9. **Operational hardening:** decide whether provider smoke checks should block deployment, improve alert/monitor verification, and enable branch protection when available.
+8. **Learning algorithm:** implement and validate proficiency-level placement/adaptation if it remains in scope.
+9. **Operational hardening:** decide whether provider smoke checks should block deployment, improve alert/monitor verification, and enable branch protection when available.
 
 Historical milestones 0.3.0–0.7.4 are recorded in `CHANGELOG.md`; the detailed current state is in `ROADMAP.md`.
