@@ -134,13 +134,13 @@ describe("/api/turn", () => {
   it("rotates the shared key pool across learner accounts", async () => {
     const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer("Gut?"));
     const e = env({ GEMINI_API_KEY_3: "key-of-three" });
-    const code = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 3);
+    const code = await accessCode(live.APP_PASSPHRASE, 3);
     expect((await post(e, turn, code)).status).toBe(200);
     expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
-    const learnerFour = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 4);
+    const learnerFour = await accessCode(live.APP_PASSPHRASE, 4);
     expect((await post(e, turn, learnerFour)).status).toBe(200);
     expect(upstream.mock.calls[1][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
-    const learnerTen = await accessCode(live.APP_PASSPHRASE, live.GEMINI_API_KEY, 10);
+    const learnerTen = await accessCode(live.APP_PASSPHRASE, 10);
     expect(learnerTen.startsWith("10-")).toBe(true);
     expect((await post(e, turn, learnerTen)).status).toBe(200);
     expect(upstream.mock.calls[2][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
