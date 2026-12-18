@@ -8,7 +8,7 @@ import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
-import { accessCode, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
+import { accessCode, coolGeminiKey, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -53,7 +53,7 @@ async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims").first();
+      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims, (SELECT COUNT(*) FROM key_cooldowns) AS key_cooldowns").first();
       database = "ok";
     } catch {
       database = "error";
@@ -114,7 +114,10 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
           }, VERSION).catch(() => false);
           if (ctx) ctx.waitUntil(logged);
         }),
-      (slot, reason) => insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: `${slot}|${reason}`, value_ms: null }, VERSION),
+      async (slot, reason) => {
+        await coolGeminiKey(env.DB as D1Database, slot, reason);
+        await insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: `${slot}|${reason}`, value_ms: null }, VERSION);
+      },
     );
     const result = rotated.value;
     const ms = Date.now() - started;

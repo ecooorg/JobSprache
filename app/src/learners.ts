@@ -19,11 +19,32 @@ export async function accessCode(passphrase: string, learner: number): Promise<s
 }
 export interface GeminiKey { slot: string; key: string }
 
-// Atomically advances one shared cursor in D1. This coordinates every Worker isolate and all
-// learners. A request starts at the next configured key, then tries the rest of the pool.
+export const GEMINI_RATE_LIMIT_COOLDOWN_MS = 60_000;
+export const GEMINI_AUTH_COOLDOWN_MS = 15 * 60_000;
+
+// Cool down only provider-wide rate-limit/auth failures. Transient 5xx, network and timeout
+// failures remain eligible on the next turn. All cooldowns are global across learners/isolates.
+export async function coolGeminiKey(db: D1Database, slot: string, reason: string, now = Date.now()): Promise<boolean> {
+  const authFailure = /http_(401|403)/.test(reason);
+  const rateLimited = /http_429/.test(reason);
+  if (!authFailure && !rateLimited) return false;
+  const duration = authFailure ? GEMINI_AUTH_COOLDOWN_MS : GEMINI_RATE_LIMIT_COOLDOWN_MS;
+  await db.prepare(`INSERT INTO key_cooldowns (slot, until_ms, reason, updated_at)
+    VALUES (?, ?, ?, ?)
+    ON CONFLICT (slot) DO UPDATE SET
+      until_ms = MAX(key_cooldowns.until_ms, excluded.until_ms),
+      reason = excluded.reason,
+      updated_at = excluded.updated_at`)
+    .bind(slot, now + duration, authFailure ? "auth" : "rate_limit", now).run();
+  return true;
+}
+
+// Atomically advances one shared cursor in D1. Healthy slots are tried first; cooling slots
+// remain in the shared pool as fallback, ordered by earliest cooldown expiry.
 export async function nextGeminiKeys(
   db: D1Database,
   read: (name: string) => string | undefined,
+  now = Date.now(),
 ): Promise<GeminiKey[]> {
   const names = ["GEMINI_API_KEY", ...Array.from({ length: GEMINI_KEY_SLOTS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)];
   const configured = names.flatMap((name, index) => {
@@ -37,7 +58,14 @@ export async function nextGeminiKeys(
     .first<{ n: number }>();
   if (!row) throw new Error("key_rotation_unavailable");
   const start = (row.n - 1) % configured.length;
-  return [...configured.slice(start), ...configured.slice(0, start)];
+  const rotated = [...configured.slice(start), ...configured.slice(0, start)];
+  const coolingRows = await db.prepare("SELECT slot, until_ms FROM key_cooldowns WHERE until_ms > ?")
+    .bind(now).all<{ slot: string; until_ms: number }>();
+  const cooldowns = new Map((coolingRows.results ?? []).map((entry) => [entry.slot, entry.until_ms]));
+  const available = rotated.filter((entry) => !cooldowns.has(entry.slot));
+  const cooling = rotated.filter((entry) => cooldowns.has(entry.slot))
+    .sort((a, b) => (cooldowns.get(a.slot) ?? 0) - (cooldowns.get(b.slot) ?? 0));
+  return [...available, ...cooling];
 }
 
 export async function withGeminiKeyFallback<T>(

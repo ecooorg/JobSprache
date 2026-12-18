@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.7.8] - 2026-12-18
+### Change record
+The shared Gemini pool now temporarily deprioritises credentials after provider rate-limit or authentication failures, reducing repeated calls to known-unavailable keys without assigning keys or quotas to individual learners. Cooling keys remain available as fallback if the rest of the global pool fails.
+
+### Technical record
+- Added additive D1 migration `0008_key_cooldowns.sql` for globally shared key-slot cooldown state.
+- Prefer non-cooled slots in the existing atomic global rotation; retain cooled slots as fallback, ordered by earliest cooldown expiry.
+- Apply a 60-second cooldown after HTTP 429 and a 15-minute cooldown after HTTP 401/403. Transient 5xx, network and timeout errors do not cool a key.
+- Added deterministic tests for global ordering, fallback retention, expiry, authentication cooldown and transient-error handling.
+- Verification: CI_PENDING. Candidate version 0.7.8; deployment and live provider timings not yet confirmed.
+
 ## [0.7.7] - 2026-12-17
 ### Change record
 Timed-out or explicitly stopped dialogue requests are now cancelled at the fetch layer before reconnect/retry, avoiding unnecessary upstream work where the provider request is still in flight. Production latency reporting now calculates the statistical median correctly for even-sized samples.
@@ -9,7 +20,7 @@ Timed-out or explicitly stopped dialogue requests are now cancelled at the fetch
 - Propagated AbortSignal through the turn-by-turn transport to fetch; a timed-out send is cancelled before one reconnect/retry is attempted.
 - Added regression tests for timeout cancellation, stop cancellation, retry behavior and fetch signal propagation.
 - Corrected post-deploy latency median calculation; added tests for odd/even/empty samples and input immutability.
-- Verification: CI_PENDING. Version 0.7.6 remains the deployed production version until 0.7.7 passes all gates and deployment smoke.
+- Verification: GitHub Actions run `50158588816` PASS for structure/privacy/secret gates, lint, typecheck, data validation, unit tests, Chromium E2E, dependency audit and Wrangler dry-run; extended security run `50158588789` PASS. Quality evaluation reused the prior passing cache for unchanged evaluation inputs. Production deployment and smoke PASS; provider diagnostic warned: 6-turn median 1,006.5 ms, slowest 5,203 ms, with base key/model HTTP 429. Version 0.7.7 is deployed.
 
 ## [0.7.6] - 2026-12-17
 ### Change record
