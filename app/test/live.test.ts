@@ -254,7 +254,7 @@ describe("live transport", () => {
     expect(denied).toHaveBeenCalledTimes(1);
   });
   it("passes cancellation signals through to the dialogue fetch", async () => {
-    const send = vi.fn(async (_url: string, init: RequestInit) => Response.json({ ok: true }));
+    const send = vi.fn(async (_url: string, _init: RequestInit) => Response.json({ ok: true }));
     const transport = createLiveTransport(scenario, "p", send);
     const controller = new AbortController();
     await transport.connect({ signal: controller.signal });

@@ -1,7 +1,17 @@
 {
-  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "files": { "includes": ["**", "!node_modules", "!.wrangler", "!test-results", "!playwright-report", "!data/lexicon.json", "!review/review.html"] },
-  "linter": { "enabled": true, "rules": { "recommended": true } },
-  "formatter": { "enabled": false },
-  "assist": { "enabled": false }
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	"files": {
+		"includes": [
+			"**",
+			"!node_modules",
+			"!.wrangler",
+			"!test-results",
+			"!playwright-report",
+			"!data/lexicon.json",
+			"!review/review.html"
+		]
+	},
+	"linter": { "enabled": true, "rules": { "preset": "recommended" } },
+	"formatter": { "enabled": false },
+	"assist": { "enabled": false }
 }

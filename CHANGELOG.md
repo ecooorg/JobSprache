@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased] - 2026-12-18
+### Change record
+Tooling only, no application change: the linter configuration uses the current Biome format, the last lint warning is fixed, and the state documents record that 0.7.8 is deployed.
+
+### Technical record
+- `app/biome.json`: `biome migrate` (`rules.recommended` -> `rules.preset`); `app/public/stream.js` template literals; unused test parameter renamed in `app/test/live.test.ts`.
+- `docs/EXECUTION_STATE.md`, `docs/AUDIT_REPORT.md`: 0.7.8 deployed and verified (run `50242847418`); daily monitor dispatched by the `ecooorg-scheduler` worker.
+
 ## [0.7.8] - 2026-12-18
 ### Change record
 The shared Gemini pool now temporarily deprioritises credentials after provider rate-limit or authentication failures, reducing repeated calls to known-unavailable keys without assigning keys or quotas to individual learners. Cooling keys remain available as fallback if the rest of the global pool fails.

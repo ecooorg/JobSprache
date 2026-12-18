@@ -6,7 +6,7 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ## Executive summary
 
-**Version 0.7.7 is deployed. Version 0.7.8 adds global cooldown for shared Gemini keys after repeated 429/auth failures.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The live quality run on 100 sentences (50 seeded errors, 50 clean) reported 98% detection, 0% false alarms and 0% unanswered.
+**Version 0.7.8 is deployed (run `50242847418`): global cooldown for shared Gemini keys after repeated 429/auth failures.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The live quality run on 100 sentences (50 seeded errors, 50 clean) reported 98% detection, 0% false alarms and 0% unanswered.
 
 ### Verified release
 
@@ -101,7 +101,7 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 ## Prioritised technical work remaining
 
-1. Complete 0.7.8 CI, D1 migration and deployment verification. Observe whether global cooldown after repeated key-level 429/auth failures reduces failed attempts; use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
+1. 0.7.8 CI, D1 migration and deployment are verified (run `50242847418`). Observe whether global cooldown after repeated key-level 429/auth failures reduces failed attempts; use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
 2. Continue deterministic Gemini Live reconnect/session-resumption, interruption and fallback tests; keep production streaming disabled pending Owner-coordinated acceptance.
 3. Observe the production monitor's issue create/comment/recovery path in a controlled failure/recovery event.
 4. Continue health/migration and secret-scanning hardening; consider branch protection when repository permissions allow.

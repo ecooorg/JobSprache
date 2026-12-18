@@ -1,8 +1,8 @@
 # Execution state
 
-- **Status:** `IN_PROGRESS` — version 0.7.7 is deployed. Version 0.7.8 adds global Gemini key cooldowns and is awaiting CI/deployment verification. The Owner controls the later learner pilot.
-- **Deployed application version:** `0.7.7` (GitHub Actions run `50158588816` PASS; source commit `376498470df5531c4dd9c28e4e59fe7456b1bffc`)
-- **Next candidate:** `0.7.8` (global cooldown for repeatedly rate-limited or rejected shared Gemini credentials).
+- **Status:** `IN_PROGRESS` — version 0.7.8 (global Gemini key cooldowns) is deployed and verified. The Owner controls the later learner pilot.
+- **Deployed application version:** `0.7.8` (GitHub Actions run `50242847418` PASS incl. D1 migration, deploy and production smoke; source commit `00d50f5b9ae659ce22699b874129a2cc1c4c2d12`; redeployed unchanged by run `50248985935`, 2026-12-18)
+- **Next candidate:** none scheduled. The daily production monitor (`monitor.yml`) is dispatched at 05:50 UTC by the `ecooorg-scheduler` Cloudflare worker, because GitHub never fired its cron.
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev
 - **Verified 0.7.7 deployment:** run `50158588816`, 2026-12-17. Structure/privacy/secret gates, lint, TypeScript, data check, unit tests, Chromium E2E, dependency audit and Wrangler dry-run passed. Extended provider-secret scan and monitor issue-handler tests passed in run `50158588789`. D1 migrations, Worker deployment and production smoke passed; rollback was not needed. The feedback-quality job reused its previous successful cache because judged inputs were unchanged.
 - **0.7.7 production provider diagnostic:** all numbered slots 1–9 passed their individual check; the base `GEMINI_API_KEY` received HTTP 429. Six live turns succeeded. Correct median total-turn time was 1,006.5 ms; slowest was 5,203 ms. The provider diagnostic is warning-only (`continue-on-error`) and did not block a healthy Worker deployment. This is a six-turn total-turn sample, not first-audio latency.
@@ -10,6 +10,6 @@
 - **Current runtime configuration:** streaming voice remains disabled (`STREAMING_VOICE_ENABLED=false`); turn-by-turn Gemini remains the learner-facing voice path. The D1 database is in Western Europe (WEUR), not Swiss-hosted.
 - **Delivered foundations:** automated release pipeline and rollback; diagnostics and shared D1-backed Gemini key rotation; 100-sentence live quality gate; core stage 5 (FSRS repetition, learner-separated progress, Russian feedback and next-scenario selection by term coverage); 10 modules/scenarios; PWA/offline shell; feature-flagged streaming prototype; request cancellation and correct latency median in 0.7.7.
 - **Owner-owned before external use:** native-speaker review and recordings; Swiss privacy/legal and processor-contract review; data-location/retention decisions; participant notice/consent and learner-age requirements; licensing/rights clearance; physical-device acceptance requiring Owner-held devices; explicit pilot approval. These do not block technical development.
-- **Next technical priority:** verify 0.7.8 global cooldown ordering and D1 migration in CI, then observe production provider timings to see whether avoiding repeated 429 slots improves total-turn latency. Continue deterministic Gemini Live reconnect/interruption/fallback tests and operational monitoring. Keep streaming disabled until Owner-coordinated real-provider/device acceptance.
+- **Next technical priority:** 0.7.8 cooldown ordering and D1 migration are verified in CI; observe production provider timings to see whether avoiding repeated 429 slots improves total-turn latency. Continue deterministic Gemini Live reconnect/interruption/fallback tests and operational monitoring. Keep streaming disabled until Owner-coordinated real-provider/device acceptance.
 
 See `docs/AUDIT_REPORT.md` for the full audit and prioritised remaining work.
