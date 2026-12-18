@@ -75,11 +75,11 @@ function pcm16(samples) {
 function flushTranscript() {
   if (currentInput.trim() && currentInput.trim() !== "Start the workplace practice conversation now.") {
     history.push({ role: "user", text: currentInput.trim().slice(0, 1000) });
-    addLine("You: " + currentInput.trim());
+    addLine(`You: ${currentInput.trim()}`);
   }
   if (currentOutput.trim()) {
     history.push({ role: "model", text: currentOutput.trim().slice(0, 1000) });
-    addLine("Coach: " + currentOutput.trim());
+    addLine(`Coach: ${currentOutput.trim()}`);
   }
   currentInput = "";
   currentOutput = "";
@@ -178,7 +178,7 @@ async function startMicrophone() {
     $("state").textContent = "listening";
   } catch (error) {
     $("state").textContent = "microphone unavailable";
-    addLine("Microphone error: " + (error instanceof Error ? error.message : "unknown"));
+    addLine(`Microphone error: ${error instanceof Error ? error.message : "unknown"}`);
   }
 }
 
@@ -216,12 +216,12 @@ async function analyseConversation() {
     $("summary").textContent = result.summary;
     $("mistakes").replaceChildren(...result.mistakes.map((mistake) => {
       const item = document.createElement("li");
-      item.textContent = mistake.said + " → " + mistake.better + ". " + mistake.why;
+      item.textContent = `${mistake.said} → ${mistake.better}. ${mistake.why}`;
       return item;
     }));
-    $("terms").textContent = "Terms used: " + (result.used.join(", ") || "none") + ". Not yet: " + (result.missed.join(", ") || "none") + ".";
+    $("terms").textContent = `Terms used: ${result.used.join(", ") || "none"}. Not yet: ${result.missed.join(", ") || "none"}.`;
   } catch (error) {
-    $("summary").textContent = "Feedback unavailable: " + (error instanceof Error ? error.message : "unknown");
+    $("summary").textContent = `Feedback unavailable: ${error instanceof Error ? error.message : "unknown"}`;
   }
 }
 
