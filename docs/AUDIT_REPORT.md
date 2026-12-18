@@ -6,10 +6,11 @@ Reviewed the main-branch tree, README/AGENTS/CHANGELOG, plans and operational do
 
 ## Executive summary
 
-**Version 0.7.6 is deployed and all four CI jobs passed. Version 0.7.7 is in progress: cancellation of timed-out/stopped dialogue requests and statistically correct latency reporting.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The live quality run on 100 sentences (50 seeded errors, 50 clean) reported 98% detection, 0% false alarms and 0% unanswered.
+**Version 0.7.7 is deployed. Version 0.7.8 adds global cooldown for shared Gemini keys after repeated 429/auth failures.** The Owner is responsible for all legal, linguistic, rights, consent and pilot-readiness matters before external use; these do not block technical development. The live quality run on 100 sentences (50 seeded errors, 50 clean) reported 98% detection, 0% false alarms and 0% unanswered.
 
 ### Verified release
 
+- Version 0.7.7 source commit `376498470df5531c4dd9c28e4e59fe7456b1bffc`; GitHub Actions run `50158588816` passed structure/privacy/secret gates, app checks, dependency audit, browser tests, migration, deployment and production smoke. The extended security run `50158588789` passed. The provider diagnostic was warning-only and reported a six-turn median of 1,006.5 ms and a 5,203 ms slowest turn.
 - Version 0.7.6 release commit: `c7eed6036d6ceb0a2fbd63fa33aa1d7c914c5b2b`; GitHub Actions run `50152816263` passed all four jobs. The previous 0.7.5 release is recorded in CHANGELOG.md.
 - GitHub Actions run: `50152816263`; all four jobs passed, including deployment and production smoke. The Worker smoke passed; the optional provider diagnostic was warning-only.
 - 71 unit tests and 27 Chromium E2E tests passed; data check, lint, typecheck and Wrangler dry-run passed.
@@ -100,7 +101,7 @@ Historical CHANGELOG entries describing per-learner keys are intentionally histo
 
 ## Prioritised technical work remaining
 
-1. Complete 0.7.7 CI/quality/deployment verification. Use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
+1. Complete 0.7.8 CI, D1 migration and deployment verification. Observe whether global cooldown after repeated key-level 429/auth failures reduces failed attempts; use talk.first_audio, talk.reply, turn.model and turn.attempt measurements to reduce total turn latency below 1,000 ms without weakening quality or silently multiplying provider spend.
 2. Continue deterministic Gemini Live reconnect/session-resumption, interruption and fallback tests; keep production streaming disabled pending Owner-coordinated acceptance.
 3. Observe the production monitor's issue create/comment/recovery path in a controlled failure/recovery event.
 4. Continue health/migration and secret-scanning hardening; consider branch protection when repository permissions allow.

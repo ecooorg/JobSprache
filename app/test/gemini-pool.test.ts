@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
+import { coolGeminiKey, GEMINI_AUTH_COOLDOWN_MS, GEMINI_RATE_LIMIT_COOLDOWN_MS, nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
 import { testDb } from "./d1";
 import { askModels, requestBody } from "../src/gemini";
 
@@ -32,6 +32,31 @@ describe("shared Gemini key rotation", () => {
     expect(first.map((x) => x.slot)).toEqual(["key_0", "key_1", "key_2"]);
     expect(second.map((x) => x.slot)).toEqual(["key_1", "key_2", "key_0"]);
     expect(first.map((x) => x.key)).toEqual(["secret-a", "secret-b", "secret-c"]);
+  });
+
+  it("moves a 429-cooled key behind healthy keys without removing it from the shared pool", async () => {
+    const { db } = testDb();
+    const values = { GEMINI_API_KEY: "secret-a", GEMINI_API_KEY_1: "secret-b", GEMINI_API_KEY_2: "secret-c" };
+    const read = (name: string) => values[name as keyof typeof values];
+    const now = 1_000_000;
+    expect(await coolGeminiKey(db, "key_0", "gemini-3.1-flash-lite: http_429", now)).toBe(true);
+    const duringCooldown = await nextGeminiKeys(db, read, now + 1);
+    expect(duringCooldown.map((entry) => entry.slot)).toEqual(["key_1", "key_2", "key_0"]);
+    expect(duringCooldown).toHaveLength(3);
+    const afterCooldown = await nextGeminiKeys(db, read, now + GEMINI_RATE_LIMIT_COOLDOWN_MS + 1);
+    expect(afterCooldown.map((entry) => entry.slot)).toEqual(["key_2", "key_0", "key_1"]);
+  });
+
+  it("uses a longer cooldown for rejected credentials and ignores transient failures", async () => {
+    const { db } = testDb();
+    const values = { GEMINI_API_KEY: "secret-a", GEMINI_API_KEY_1: "secret-b" };
+    const read = (name: string) => values[name as keyof typeof values];
+    const now = 2_000_000;
+    expect(await coolGeminiKey(db, "key_0", "gemini: http_403", now)).toBe(true);
+    expect(await coolGeminiKey(db, "key_1", "gemini: http_503", now)).toBe(false);
+    const rows = await db.prepare("SELECT slot, until_ms, reason FROM key_cooldowns ORDER BY slot").all<{ slot: string; until_ms: number; reason: string }>();
+    expect(rows.results).toEqual([{ slot: "key_0", until_ms: now + GEMINI_AUTH_COOLDOWN_MS, reason: "auth" }]);
+    expect((await nextGeminiKeys(db, read, now + 1)).map((entry) => entry.slot)).toEqual(["key_1", "key_0"]);
   });
 
   it("falls through failed credentials in the rotated order", async () => {
