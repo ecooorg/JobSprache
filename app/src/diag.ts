@@ -1,5 +1,9 @@
 // Diagnostic event log backed by D1. No IP addresses or user identifiers are stored.
 export const DAILY_EVENT_CAP = 2000;
+// Events posted to the public /api/log endpoint have their own, smaller daily budget, so an anonymous sender can never
+// use up the budget of the Worker's own diagnostics (audit 2026-12-18, JS-02).
+export const PUBLIC_DAILY_EVENT_CAP = 1000;
+export type EventSource = "server" | "client";
 export const MAX_BODY_BYTES = 4096;
 const MAX_MESSAGE = 300;
 const LEVELS = ["info", "warn", "error"] as const;
@@ -37,14 +41,20 @@ export function parseEvent(raw: string): ClientEvent | null {
 }
 
 // Returns false when the diagnostic daily cap is reached. This is not a learner usage quota.
-export async function insertEvent(db: D1Database, e: ClientEvent, version: string): Promise<boolean> {
+export async function insertEvent(
+  db: D1Database,
+  e: ClientEvent,
+  version: string,
+  source: EventSource = "server",
+): Promise<boolean> {
+  const cap = source === "client" ? PUBLIC_DAILY_EVENT_CAP : DAILY_EVENT_CAP;
   const result = await db
     .prepare(
-      `INSERT INTO events (level, kind, message, value_ms, version)
-       SELECT ?1, ?2, ?3, ?4, ?5
-       WHERE (SELECT COUNT(*) FROM events WHERE ts >= strftime('%Y-%m-%dT00:00:00.000Z', 'now')) < ?6`,
+      `INSERT INTO events (level, kind, message, value_ms, version, source)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?7
+       WHERE (SELECT COUNT(*) FROM events WHERE source = ?7 AND ts >= strftime('%Y-%m-%dT00:00:00.000Z', 'now')) < ?6`,
     )
-    .bind(e.level, e.kind, e.message, e.value_ms, version, DAILY_EVENT_CAP)
+    .bind(e.level, e.kind, e.message, e.value_ms, version, cap, source)
     .run();
   return result.meta.changes > 0;
 }

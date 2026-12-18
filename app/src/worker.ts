@@ -7,13 +7,14 @@ import { liveRoute, liveTicketRoute } from "./live-route";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
-import { givenSecret, isLive, json, learnerOf, readJson } from "./http";
+import { givenSecret, isLive, json, learnerOf, readBody, readJson } from "./http";
 import { accessCode, coolGeminiKey, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
   DB?: D1Database;
   AUTH_LIMIT?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
+  LOG_LIMIT?: { limit: (options: { key: string }) => Promise<{ success: boolean }> };
   GEMINI_API_KEY?: string;
   GEMINI_API_KEY_1?: string;
   GEMINI_API_KEY_2?: string;
@@ -74,14 +75,22 @@ async function postLog(request: Request, env: Env, url: URL): Promise<Response> 
   const origin = request.headers.get("origin");
   if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
   if (!env.DB) return json({ error: "no_database" }, 503);
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY_BYTES) {
-    return json({ error: "too_large" }, 413);
+  // public and unauthenticated: limit per address before any body is read, then read at most MAX_BODY_BYTES
+  if (env.LOG_LIMIT) {
+    const key = request.headers.get("cf-connecting-ip") ?? "local";
+    if (!(await env.LOG_LIMIT.limit({ key })).success) return json({ error: "slow_down" }, 429);
   }
-  const raw = await request.text();
-  if (new TextEncoder().encode(raw).length > MAX_BODY_BYTES) return json({ error: "too_large" }, 413);
+  const bytes = await readBody(request, MAX_BODY_BYTES);
+  if (bytes instanceof Response) return bytes;
+  let raw: string;
+  try {
+    raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return json({ error: "bad_event" }, 400);
+  }
   const event = parseEvent(raw);
   if (!event) return json({ error: "bad_event" }, 400);
-  const stored = await insertEvent(env.DB, event, VERSION);
+  const stored = await insertEvent(env.DB, event, VERSION, "client");
   return stored ? json({ ok: true }, 201) : json({ error: "daily_cap" }, 429);
 }
 

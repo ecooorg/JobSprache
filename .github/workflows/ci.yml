@@ -21,7 +21,7 @@ jobs:
     outputs:
       code: ${{ steps.scope.outputs.code }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
           fetch-depth: 0
 
@@ -76,8 +76,8 @@ jobs:
       run:
         working-directory: app
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         with:
           node-version: "24"
           cache: npm
@@ -90,7 +90,7 @@ jobs:
       - run: npm audit --audit-level=high
       - name: Cache Playwright browsers
         id: playwright-cache
-        uses: actions/cache@v5
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: ~/.cache/ms-playwright
           key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
@@ -103,7 +103,7 @@ jobs:
           fi
       - run: npm run test:e2e
       - run: npx wrangler deploy --dry-run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
           name: browser-test-traces
@@ -137,15 +137,15 @@ jobs:
       GEMINI_API_KEY_9: ${{ secrets.GEMINI_API_KEY_9 }}
       MODELS: gemini-3.1-flash-lite,gemini-3.5-flash-lite
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
       # Skipped only when this exact set of prompts, models and sentences has passed before.
       - name: Look for an earlier pass
         id: passed
-        uses: actions/cache/restore@v5
+        uses: actions/cache/restore@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: app/.quality-ok
           key: quality-${{ hashFiles('app/src/analysis.ts', 'app/src/gemini.ts', 'app/data/scenarios.json', 'app/data/forbidden.json', 'app/data/eval.json', 'app/test/eval/**', '.github/workflows/ci.yml') }}
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         if: steps.passed.outputs.cache-hit != 'true'
         with:
           node-version: "24"
@@ -163,7 +163,7 @@ jobs:
           fi
       - name: Remember the pass
         if: steps.passed.outputs.cache-hit != 'true' && hashFiles('app/.quality-ok') != ''
-        uses: actions/cache/save@v5
+        uses: actions/cache/save@caa296126883cff596d87d8935842f9db880ef25 # v5
         with:
           path: app/.quality-ok
           key: ${{ steps.passed.outputs.cache-primary-key }}
@@ -194,9 +194,9 @@ jobs:
             echo "::warning title=NOT DEPLOYED::Secret CLOUDFLARE_API_TOKEN is missing, see docs/SETUP_MVP.md"
             echo "**NOT DEPLOYED:** secret CLOUDFLARE_API_TOKEN is missing." >> "$GITHUB_STEP_SUMMARY"
           fi
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         if: steps.token.outputs.present == 'true'
-      - uses: actions/setup-node@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
         if: steps.token.outputs.present == 'true'
         with:
           node-version: "24"
