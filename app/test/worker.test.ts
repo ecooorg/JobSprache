@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DAILY_EVENT_CAP, scrub } from "../src/diag";
+import { DAILY_EVENT_CAP, PUBLIC_DAILY_EVENT_CAP, insertEvent, scrub } from "../src/diag";
 import pkg from "../package.json";
 import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
@@ -55,11 +55,40 @@ describe("event log", () => {
     expect((await post(env, event, { origin: "https://evil.test" })).status).toBe(403);
     expect((await call(env, "/api/log")).status).toBe(405);
   });
-  it("stops at the daily cap", async () => {
+  it("stops public events at their own daily cap, which never blocks the Worker's own events", async () => {
+    const { db, sqlite } = testDb();
+    const insert = sqlite.prepare("INSERT INTO events (level, kind, message, version, source) VALUES ('info','t','t','t','client')");
+    for (let i = 0; i < PUBLIC_DAILY_EVENT_CAP; i++) insert.run();
+    expect((await post(makeEnv({ DB: db }), event)).status).toBe(429);
+    expect(await insertEvent(db, { level: "warn", kind: "turn.key_error", message: "key_0|http_429", value_ms: null }, "t")).toBe(true);
+  });
+  it("stops the Worker's own events at the server cap", async () => {
     const { db, sqlite } = testDb();
     const insert = sqlite.prepare("INSERT INTO events (level, kind, message, version) VALUES ('info','t','t','t')");
     for (let i = 0; i < DAILY_EVENT_CAP; i++) insert.run();
-    expect((await post(makeEnv({ DB: db }), event)).status).toBe(429);
+    expect(await insertEvent(db, { level: "info", kind: "t", message: "t", value_ms: null }, "t")).toBe(false);
+    expect((await post(makeEnv({ DB: db }), event)).status).toBe(201);
+  });
+  it("rejects an oversized body that has no Content-Length before reading it all", async () => {
+    let pulled = 0;
+    const body = new ReadableStream<Uint8Array>({
+      pull(controller) {
+        pulled++;
+        if (pulled > 1000) return controller.close();
+        controller.enqueue(new TextEncoder().encode("x".repeat(1024)));
+      },
+    });
+    const res = await call(makeEnv(), "/api/log", { method: "POST", body, duplex: "half" } as RequestInit);
+    expect(res.status).toBe(413);
+    expect(pulled).toBeLessThan(20);
+  });
+  it("limits the public log per address before reading the body", async () => {
+    let read = false;
+    const body = new ReadableStream<Uint8Array>({ pull: () => { read = true; } }, { highWaterMark: 0 });
+    const env = makeEnv({ LOG_LIMIT: { limit: async () => ({ success: false }) } });
+    const res = await call(env, "/api/log", { method: "POST", body, duplex: "half" } as RequestInit);
+    expect(res.status).toBe(429);
+    expect(read).toBe(false);
   });
   it("removes query strings from URLs", () => {
     expect(scrub("failed https://a.test/p?token=secret#x now")).toBe("failed https://a.test/p now");

@@ -44,11 +44,9 @@ export async function learnerOf(request: Request, env: Env): Promise<number | Re
   return json({ error: "unauthorized" }, 401);
 }
 
-// Reads a same-origin JSON POST body, or returns the error response.
-export async function readJson(request: Request, url: URL, maxBytes: number): Promise<unknown> {
-  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
-  const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+// Reads at most maxBytes of the body as it streams in and cancels the stream past the limit, so neither a missing nor
+// a false Content-Length makes the Worker buffer a large body. Returns the bytes or a 413 response.
+export async function readBody(request: Request, maxBytes: number): Promise<Uint8Array | Response> {
   const declaredLength = request.headers.get("content-length");
   if (declaredLength && /^\d+$/.test(declaredLength) && Number(declaredLength) > maxBytes) {
     return json({ error: "too_large" }, 413);
@@ -74,6 +72,16 @@ export async function readJson(request: Request, url: URL, maxBytes: number): Pr
     bytes.set(chunk, offset);
     offset += chunk.byteLength;
   }
+  return bytes;
+}
+
+// Reads a same-origin JSON POST body, or returns the error response.
+export async function readJson(request: Request, url: URL, maxBytes: number): Promise<unknown> {
+  if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+  const origin = request.headers.get("origin");
+  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+  const bytes = await readBody(request, maxBytes);
+  if (bytes instanceof Response) return bytes;
   try {
     const raw = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
     return JSON.parse(raw) ?? {};

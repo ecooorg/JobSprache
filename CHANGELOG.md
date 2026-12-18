@@ -1,10 +1,14 @@
 # Changelog
 
-## [Unreleased] - 2026-12-18
+## [0.7.9] - 2026-12-18
 ### Change record
-Tooling only, no application change: the linter configuration uses the current Biome format, the last lint warning is fixed, and the state documents record that 0.7.8 is deployed.
+Audit fixes (external audit 2026-12-18): the public diagnostic log can no longer be flooded or made to read a large request, and anonymous events can no longer use up the budget of the app's own diagnostics. Also tooling: current Biome config, lint clean, GitHub Actions pinned to commits, state documents record that 0.7.8 is deployed.
 
 ### Technical record
+- `app/src/http.ts` `readBody`: streams at most the limit and cancels the stream past it (no reliance on Content-Length); `readJson` uses it.
+- `app/src/worker.ts` `postLog`: per-address `LOG_LIMIT` (60/min, `app/wrangler.toml`) before any body is read, then `readBody(4096)`; JS-01.
+- `app/migrations/0009_event_source.sql` + `app/src/diag.ts`: `events.source`; public events have their own daily cap (`PUBLIC_DAILY_EVENT_CAP` = 1000), the Worker's own events keep 2000; JS-02. Tests in `app/test/worker.test.ts`.
+- `.github/workflows/*.yml`: every action pinned to a full commit SHA with its tag in a comment; JS-03.
 - `app/biome.json`: `biome migrate` (`rules.recommended` -> `rules.preset`); `app/public/stream.js` template literals; unused test parameter renamed in `app/test/live.test.ts`.
 - `docs/EXECUTION_STATE.md`, `docs/AUDIT_REPORT.md`: 0.7.8 deployed and verified (run `50242847418`); daily monitor dispatched by the `ecooorg-scheduler` worker.
 
