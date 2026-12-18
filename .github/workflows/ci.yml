@@ -14,8 +14,34 @@ jobs:
   gates:
     name: Structure, privacy and secret gates
     runs-on: ubuntu-latest
+    # A newer push supersedes a run still in progress on the same ref (saves Actions minutes).
+    concurrency:
+      group: ci-gates-${{ github.ref }}
+      cancel-in-progress: true
+    outputs:
+      code: ${{ steps.scope.outputs.code }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      # Markdown-only changes need the gates below but not browser tests, quality run or deploy.
+      - name: Detect markdown-only change
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          code=true
+          base="$BEFORE"
+          [ "$EVENT" = "pull_request" ] && base="$PR_BASE"
+          if [ "$EVENT" != "workflow_dispatch" ] && [ -n "$base" ] && [ "$base" != "0000000000000000000000000000000000000000" ] \
+             && git cat-file -e "$base^{commit}" 2>/dev/null; then
+            if ! git diff --name-only "$base" HEAD | grep -qvE '(\.md|^LICENSE)$'; then code=false; fi
+          fi
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "Code changed: $code"
 
       - name: Required documents exist
         run: |
@@ -39,8 +65,13 @@ jobs:
 
   app:
     name: App lint, types, tests, browser tests
+    needs: gates
+    if: needs.gates.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    concurrency:
+      group: ci-app-${{ github.ref }}
+      cancel-in-progress: true
     defaults:
       run:
         working-directory: app
@@ -57,7 +88,19 @@ jobs:
       - run: npm run data:check
       - run: npm test
       - run: npm audit --audit-level=high
-      - run: npx playwright install --with-deps chromium
+      - name: Cache Playwright browsers
+        id: playwright-cache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('app/package-lock.json') }}
+      - name: Install Playwright browser
+        run: |
+          if [ "${{ steps.playwright-cache.outputs.cache-hit }}" = "true" ]; then
+            npx playwright install-deps chromium
+          else
+            npx playwright install --with-deps chromium
+          fi
       - run: npm run test:e2e
       - run: npx wrangler deploy --dry-run
       - uses: actions/upload-artifact@v4
@@ -72,7 +115,7 @@ jobs:
   quality:
     name: Feedback quality on reference sentences
     needs: [gates, app]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.gates.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     concurrency:
@@ -128,7 +171,7 @@ jobs:
   deploy:
     name: Deploy, verify, roll back on failure
     needs: [gates, app, quality]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.gates.outputs.code == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
