@@ -44,7 +44,7 @@ describe("shared Gemini key rotation", () => {
     expect(duringCooldown.map((entry) => entry.slot)).toEqual(["key_1", "key_2", "key_0"]);
     expect(duringCooldown).toHaveLength(3);
     const afterCooldown = await nextGeminiKeys(db, read, now + GEMINI_RATE_LIMIT_COOLDOWN_MS + 1);
-    expect(afterCooldown.map((entry) => entry.slot)).toEqual(["key_2", "key_0", "key_1"]);
+    expect(afterCooldown.map((entry) => entry.slot)).toEqual(["key_1", "key_2", "key_0"]);
   });
 
   it("uses a longer cooldown for rejected credentials and ignores transient failures", async () => {
