@@ -30,4 +30,4 @@ The app runs on Cloudflare Workers and D1. It uses the simulator when live secre
 
 The production D1 primary is in Western Europe (WEUR), with no jurisdiction constraint. The current deployment is not Swiss-hosted. Review [the privacy/legal checklist](docs/LEGAL_REVIEW_CHECKLIST.md) before making data-residency claims or starting a learner pilot.
 
-The long-term concept is described in [German](docs/ki_jobsprache_gr_de.md) and [Russian](docs/ki_jobsprache_gr_ru.md).
+The long-term concept is described in the [long-term specification](docs/LONG_TERM_SPECIFICATION.md).

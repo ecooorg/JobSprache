@@ -103,7 +103,7 @@ are updated, CI is green and the report is written.
 
 ### First steps
 
-1. Read this file, then `docs/EXECUTION_STATE.md` (live state and next action) and the relevant part of `docs/ki_jobsprache_gr_de.md`; `docs/PLAN.md` wins over the long-term specification.
+1. Read this file, then `docs/EXECUTION_STATE.md` (live state and next action) and the relevant part of `docs/LONG_TERM_SPECIFICATION.md`; `docs/PLAN.md` wins over the long-term specification.
 2. Product: **KI-JobSprache GR**, *Bündnerdeutsch für Technik & Industrie — Dialäkt-Coach für d'Werkstatt*. It combines strict technical and privacy safeguards with continuous autonomous delivery for a single-owner workflow without a local terminal.
 3. Before every commit run the checklist at the end of these rules. CI (`.github/workflows/ci.yml`) also runs `.github/scripts/agents-core-check.mjs`, which verifies the Shared Core by hash.
 
@@ -121,7 +121,7 @@ This refines Core C1 for JobSprache; item 1 is the limit that Core C1 places on 
 1. **Technical Security, Privacy & Credentials Boundary.** Never expose API keys, secrets, passwords or connection strings; never bypass authentication; never transmit biometric webcam video to any server (`revDSG` Zero-Biometrics invariant).
 2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; note the superseded rule in `CHANGELOG.md` and update the affected document in the same delivery.
 3. **This `AGENTS.md`.** Governs assistant conduct, hard gates, session protocol, versioning and delivery.
-4. **Canonical Specification (`docs/ki_jobsprache_gr_de.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with `docs/PLAN.md`, the plan wins.
+4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with `docs/PLAN.md`, the plan wins.
 5. **Implementation, Automated Tests & Runtime Evidence.** Governs claims about what is actually built and verified.
 6. **Historical Records & Previous Assistant Messages.** Context only; never treat an unverified claim from an earlier message as ground truth.
 
@@ -132,7 +132,7 @@ Do not duplicate status across files or invent competing authorities:
 |---|---|---|
 | Assistant governance, hard gates, CI/Navigator protocol | `AGENTS.md` | Binding operational rules. |
 | Current work plan | `docs/PLAN.md` | Stages, completion criteria, targets. |
-| Long-term specification and budget | `docs/ki_jobsprache_gr_de.md` | Mirrored in `docs/ki_jobsprache_gr_ru.md`; vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
+| Long-term specification and budget | `docs/LONG_TERM_SPECIFICATION.md` | One English document (it replaced the former German original and its Russian mirror); vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
 | Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
 | Full audit and prioritised findings | `docs/AUDIT_REPORT.md` | Audit findings and remaining engineering/operational gates; implementation claims still require runtime evidence. |
@@ -173,8 +173,8 @@ docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term
 
 #### Language & Encoding Rules
 - UTF-8 everywhere; keep umlauts and dialect spellings verbatim.
-- **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification exists only as `docs/ki_jobsprache_gr_de.md` (German) and its mirror `docs/ki_jobsprache_gr_ru.md` (Russian). Treat both as legacy source text kept as found. Open work: replace them with one English specification and update the links in the same change; until then do not edit them for any other reason.
-- **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation, so their language is a product behavior set in code (currently Russian for the Owner's learner). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
+- **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md`.
+- **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation (Owner decision 2026-12-19): they may be in the learner's language, set in code (currently Russian). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
 - **Replies to the Owner:** the language the Owner writes in (Core C6).
 - **Original source material** (for example the glossary and learning books in `app/data/sources`) may be in any language and is stored as found (Core C6).
 
@@ -204,7 +204,7 @@ See Core C6.
 
 When the Owner authorizes a multi-step build or update, execute continuously across all unblocked tasks without unnecessary pauses:
 
-1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/ki_jobsprache_gr_de.md`.
+1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/LONG_TERM_SPECIFICATION.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., Worker routes, D1 migrations, UI and CI) and advance them coherently.
 3. **Implementation & Offline Verification:**
    - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live calls in CI are the post-deploy diagnostics (one minimal request per model and key, one typed and one spoken turn) and the quality gate (100 reference sentences using the shared Gemini key pool, run when the judged files change). Never lower the gate in `app/test/eval/score.ts` to get a green run.
