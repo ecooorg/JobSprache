@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] - 2026-12-19
+### Change record
+AGENTS.md now starts with the rules shared by all ecooorg repositories (Shared Core v1: data in GitHub, Actions minutes, safety, honesty, working with the Owner, delivery), followed by the JobSprache project rules, which keep all previous content. The data-in-GitHub rule exposes two open items: no automatic D1 backup yet, and the `archive` branch is not yet copied to the private data repository.
+### Technical record
+Changed: `AGENTS.md`, `.github/scripts/agents-core-check.mjs` (new, hash check of the Core), `.github/workflows/ci.yml` (runs the check in the gates job). No app code or version change. CI_PENDING.
+
 ## [0.7.9] - 2026-12-18
 ### Change record
 Audit fixes (external audit 2026-12-18): the public diagnostic log can no longer be flooded or made to read a large request, and anonymous events can no longer use up the budget of the app's own diagnostics. Also tooling: current Biome config, lint clean, GitHub Actions pinned to commits, state documents record that 0.7.8 is deployed.

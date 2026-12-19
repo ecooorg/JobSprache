@@ -49,6 +49,9 @@ jobs:
             [ -f "$f" ] || { echo "ERROR: missing $f"; exit 1; }
           done
 
+      - name: AGENTS.md Shared Core check
+        run: node .github/scripts/agents-core-check.mjs AGENTS.md
+
       - name: Privacy gate (no camera or screen capture in the app)
         run: |
           if grep -rnwiE "video|mediapipe|face_mesh|getDisplayMedia" app/src app/public; then
