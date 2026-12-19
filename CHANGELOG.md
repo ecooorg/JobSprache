@@ -3,6 +3,7 @@
 ## [Unreleased] - 2026-12-19
 ### Change record
 AGENTS.md now starts with the rules shared by all ecooorg repositories (Shared Core v1: data in GitHub, Actions minutes, safety, honesty, working with the Owner, delivery), followed by the JobSprache project rules, which keep all previous content. The data-in-GitHub rule exposes two open items: no automatic D1 backup yet, and the `archive` branch is not yet copied to the private data repository.
+Shared Core v2 (2026-12-19): precedence limit for security, private data repositories may hold any data in full, Releases are not main, no retention periods, one commit per logical change. JobSprache rules now follow Core C6 for language (documentation English; the German and Russian specifications are legacy source text, replacement is open work), tell the assistant to ask for write access instead of handing over files, and no longer forbid keeping transcripts in the private data repository.
 ### Technical record
 Changed: `AGENTS.md`, `.github/scripts/agents-core-check.mjs` (new, hash check of the Core), `.github/workflows/ci.yml` (runs the check in the gates job). No app code or version change. CI_PENDING.
 
