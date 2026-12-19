@@ -245,3 +245,13 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 - [ ] No unverified dialect form presented as fact?
 - [ ] Version, `CHANGELOG.md` and `docs/EXECUTION_STATE.md` updated?
 - [ ] `npm run check` and `npm run test:e2e` pass in `app/`?
+
+## Recommended connectors — JobSprache
+
+Connectors the AI assistant should have enabled for this project:
+
+- **github**: commit directly to main (rule 0), read workflow runs and files
+- **Cloudflare**: Worker `jobsprache-mvp` and D1 `jobsprache-db`: deployments, data checks, logs
+- **Firecrawl, Exa, Tavily**: research of technical German and Graubünden dialect sources; original external source material is stored as found
+
+Check what is actually connected with `ListConnectors` at the start of a session; if a needed connector is missing, say which one in one line instead of asking the owner to edit files. Bright Data is not a connector here: its key is a Worker secret (`BRIGHTDATA_API_KEY`) and it is reached only through the Mosaic Worker. Secret values are never printed or committed.
