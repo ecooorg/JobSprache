@@ -41,7 +41,7 @@ The 0.7.6 production smoke exercised six turns: 1,519, 1,050, 946, 1,726, 2,635 
 - No technical Churerdeutsch words were found in primary sources; native-speaker review is required.
 - Whisper transcripts are close to Standard German and are not a dialect corpus.
 - Voice cost per minute depends strongly on session length. All learners intentionally share all provider keys and quotas; there are no per-learner limits or budget partitions. Provider billing and legal terms remain applicable.
-- Unused original books and the transcription tool were moved to the `archive` branch. Two source files remain in `app/data/sources` as importer inputs; their licensing/redistribution rights and historical copies must be checked before any public release.
+- Unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/` (the former `archive` branch, deleted 2026-12-19). Two source files remain in `app/data/sources` as importer inputs; their licensing/redistribution rights and historical copies must be checked before any public release.
 - The current D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
 - The CI workflow uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24; confirm the 0.7.5 run.
 - The provider diagnostic step after deploy is marked `continue-on-error`; a provider smoke failure warns but does not itself roll back the Worker.
