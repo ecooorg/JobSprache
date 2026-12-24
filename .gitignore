@@ -5,3 +5,7 @@ node_modules/
 test-results/
 playwright-report/
 .quality-ok
+
+# Importer sources live in the private ecooorg/JobSprache-data (sources/).
+app/data/sources/
+.private-data/

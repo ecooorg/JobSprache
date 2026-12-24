@@ -1,6 +1,6 @@
 # Execution state
 
-- **Status:** `IN_PROGRESS` — version 0.7.8 (global Gemini key cooldowns) is deployed and verified; 0.7.9 (audit fixes for the public diagnostic log) deploys through CI. The Owner controls the later learner pilot.
+- **Status:** `IN_PROGRESS` — 0.7.10 moves the importer sources to the private data repository (CI_PENDING). Next: new interface from the Owner-approved mockups (2026-12-24), published on GitHub Pages with the Worker as API.
 - **Deployed application version:** `0.7.8` (GitHub Actions run `50242847418` PASS incl. D1 migration, deploy and production smoke; source commit `00d50f5b9ae659ce22699b874129a2cc1c4c2d12`; redeployed unchanged by run `50248985935`, 2026-12-18)
 - **Next candidate:** none scheduled. The daily production monitor (`monitor.yml`) is dispatched at 05:50 UTC by the `ecooorg-scheduler` Cloudflare worker, because GitHub never fired its cron.
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev

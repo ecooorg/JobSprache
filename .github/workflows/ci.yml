@@ -88,6 +88,21 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      # The importer sources are not public: they are read from the private data repository.
+      - name: Fetch importer sources
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ecooorg/JobSprache-data
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
+          path: .private-data
+          sparse-checkout: sources
+          persist-credentials: false
+      - name: Place importer sources
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p app/data/sources
+          cp .private-data/sources/*_*.md app/data/sources/
+          rm -rf .private-data
       - run: npm run data:check
       - run: npm test
       - run: npm audit --audit-level=high
