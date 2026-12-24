@@ -1,7 +1,7 @@
 import scenarios from "../data/scenarios.json";
 import { insertEvent } from "./diag";
 import { isLive, json, learnerOf } from "./http";
-import { nextGeminiKeys } from "./learners";
+import { nextGeminiKeys } from "./keys";
 import type { Env } from "./worker";
 
 const PROTOCOL = "jobsprache.v1";

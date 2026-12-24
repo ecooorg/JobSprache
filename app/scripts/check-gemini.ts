@@ -1,7 +1,7 @@
 // Post-deploy diagnostic. One minimal request per model and per key, then one typed and one
 // spoken turn through production. Prints key names and status codes, never values.
 import { askGemini, cascade } from "../src/gemini.ts";
-import { keyName, GEMINI_KEY_SLOTS } from "../src/learners.ts";
+import { keyName, GEMINI_KEY_SLOTS } from "../src/keys.ts";
 import { encodeWav } from "../web/src/lib/wav.js";
 import { median } from "../src/stats.ts";
 

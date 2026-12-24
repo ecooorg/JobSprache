@@ -5,7 +5,7 @@ import cases from "../../data/eval.json";
 import scenarios from "../../data/scenarios.json";
 import { analyse, type Mistake } from "../../src/analysis";
 import { cascade, type Turn } from "../../src/gemini";
-import { keyName, GEMINI_KEY_SLOTS, withGeminiKeyFallback } from "../../src/learners";
+import { keyName, GEMINI_KEY_SLOTS, withGeminiKeyFallback } from "../../src/keys";
 import { score } from "./score";
 
 const MIN_KEY_CYCLE_MS = 10_000; // two model calls per case; keep each shared key near 12 requests/minute

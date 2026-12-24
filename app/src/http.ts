@@ -1,7 +1,8 @@
 // Responses, the live-mode switch and caller identification shared by all routes.
 import { MIN_PASSPHRASE, sameSecret } from "./access";
 import { sameOrAllowed } from "./cors";
-import { accessCode, GEMINI_KEY_SLOTS, keyName, LEARNER_COUNT } from "./learners";
+import { keyNames } from "./keys";
+import { accessCode, LEARNER_COUNT } from "./learners";
 import type { Env } from "./worker";
 
 export function json(body: unknown, status = 200): Response {
@@ -13,7 +14,7 @@ export function json(body: unknown, status = 200): Response {
 
 // Live mode requires any one shared Gemini key and the app passphrase; no key slot is privileged.
 export function isLive(env: Env): boolean {
-  const hasKey = Array.from({ length: GEMINI_KEY_SLOTS }, (_, slot) => Boolean(env[keyName(slot) as keyof Env])).some(Boolean);
+  const hasKey = keyNames.some((name) => Boolean(env[name as keyof Env]));
   return hasKey && (env.APP_PASSPHRASE?.length ?? 0) >= MIN_PASSPHRASE;
 }
 
