@@ -53,6 +53,7 @@ Not planned now: avatar, camera, pronunciation scoring, a separate voice server.
 ## For the native-speaker stage
 
 - All 217 entries of `app/data/reviews.json` say "approved" by a native speaker (reported 2026-12-17), while the Owner said on 2026-12-24 that a native speaker will check the material later. Confirm which is true before relying on these approvals.
+- The 217 dialect words were checked against the written Chur sources on 2026-12-24 (`dictionary/word-check.md` in `ecooorg/JobSprache-data`): 111 confirmed, 27 need another form, 9 another meaning, 29 are plausible, 41 have no source. The app data is unchanged.
 - The 506 English meanings in `app/data/glosses-en.json` are machine-written.
 - 8 German words appear in more than one record; 71 taught records have a dialect form and no German.
 - No technical Churerdeutsch words were found in primary sources.
