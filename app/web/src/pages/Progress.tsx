@@ -37,7 +37,8 @@ export function ProgressPage() {
           Last 7 days: {progress.week.reviews} reviews, {progress.week.remembered} remembered.
         </p>
       )}
-      <div className="scroll">
+      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a table wider than the screen must be scrollable by keyboard */}
+      <section className="scroll" tabIndex={0} aria-label="Progress by topic">
         <table>
           <thead>
             <tr>
@@ -60,7 +61,7 @@ export function ProgressPage() {
             ))}
           </tbody>
         </table>
-      </div>
+      </section>
       <p aria-live="polite" id="progress-status">
         {status}
       </p>
