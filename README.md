@@ -2,7 +2,7 @@
 
 German and Churerdeutsch coach for technical work. App: <https://ecooorg.github.io/JobSprache/>.
 
-Rules: [AGENTS.md](AGENTS.md). History: [CHANGELOG.md](CHANGELOG.md). One topic, one document:
+Rules: [AGENTS.md](AGENTS.md). Version: [VERSION](VERSION); history: Git commits. One topic, one document:
 
 | Document | Topic |
 |---|---|
