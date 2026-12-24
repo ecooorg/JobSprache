@@ -1,8 +1,8 @@
 // Diagnostic event log backed by D1. No IP addresses or user identifiers are stored.
-export const DAILY_EVENT_CAP = 2000;
+export const DAILY_EVENT_CAP = 20_000; // ten learners practising daily stay well below this
 // Events posted to the public /api/log endpoint have their own, smaller daily budget, so an anonymous sender can never
 // use up the budget of the Worker's own diagnostics (audit 2026-12-18, JS-02).
-export const PUBLIC_DAILY_EVENT_CAP = 1000;
+export const PUBLIC_DAILY_EVENT_CAP = 5000;
 export type EventSource = "server" | "client";
 export const MAX_BODY_BYTES = 4096;
 const MAX_MESSAGE = 300;

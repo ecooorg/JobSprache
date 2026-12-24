@@ -1,6 +1,7 @@
 // Responses, the live-mode switch and caller identification shared by all routes.
 import { MIN_PASSPHRASE, sameSecret } from "./access";
 import { sameOrAllowed } from "./cors";
+import { reserveAttempt } from "./attempts";
 import { keyNames } from "./keys";
 import { learnerByPassword } from "./learners";
 import type { Env } from "./worker";
@@ -37,9 +38,17 @@ export async function givenSecret(request: Request, env: Env, header: string): P
 export async function learnerOf(request: Request, env: Env): Promise<number | Response> {
   const given = await givenSecret(request, env, "x-passphrase");
   if (given instanceof Response) return given;
-  if (await sameSecret(given, env.APP_PASSPHRASE as string)) return 0;
-  const learner = given && env.DB ? await learnerByPassword(env.DB, given) : null;
-  return learner ? learner.id : json({ error: "unauthorized" }, 401);
+  const attempt = env.DB ? await reserveAttempt(env.DB, request, env.APP_PASSPHRASE as string) : null;
+  if (env.DB && !attempt) return json({ error: "slow_down" }, 429);
+  let learner: number | null = null;
+  if (await sameSecret(given, env.APP_PASSPHRASE as string)) learner = 0;
+  else if (given && env.DB) learner = (await learnerByPassword(env.DB, given))?.id ?? null;
+  if (learner === null) {
+    await attempt?.failed();
+    return json({ error: "unauthorized" }, 401);
+  }
+  await attempt?.succeeded();
+  return learner;
 }
 
 // Reads at most maxBytes of the body as it streams in and cancels the stream past the limit, so neither a missing nor

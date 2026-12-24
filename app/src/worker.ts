@@ -42,7 +42,7 @@ async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims, (SELECT COUNT(*) FROM key_cooldowns) AS key_cooldowns, (SELECT COUNT(*) FROM learners) AS learners, (SELECT COUNT(*) FROM learner_passwords) AS passwords").first();
+      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims, (SELECT COUNT(*) FROM key_cooldowns) AS key_cooldowns, (SELECT COUNT(*) FROM learners) AS learners, (SELECT COUNT(*) FROM learner_passwords) AS passwords, (SELECT COUNT(*) FROM auth_attempts) AS attempts").first();
       database = "ok";
     } catch {
       database = "error";

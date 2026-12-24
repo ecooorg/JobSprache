@@ -6,7 +6,7 @@ import { join } from "node:path";
 
 // Secrets never go to GitHub: session tokens of login tickets and in-flight claims, and password hashes.
 // After a restore the learner accounts and progress are back; the Owner gives out new passwords.
-export const EXCLUDED_TABLES = ["analysis_claims", "learner_passwords", "live_tickets"];
+export const EXCLUDED_TABLES = ["analysis_claims", "auth_attempts", "learner_passwords", "live_tickets"];
 const PAGE = 500;
 export const ROWS_PER_FILE = 50_000; // keeps every file far below GitHub's size limit
 const BATCH_CHARS = 50_000;
