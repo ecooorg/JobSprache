@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { apiFetch, type Health, type Scenario, sendLog } from "./api.ts";
-import { LANGUAGES } from "../../src/languages.ts";
-import { initialLanguage, StoreContext, useStored } from "./store.ts";
+import { StoreContext, useStored } from "./store.ts";
 import { Admin } from "./pages/Admin.tsx";
 import { Dictionary } from "./pages/Dictionary.tsx";
 import { Lessons } from "./pages/Lessons.tsx";
@@ -27,7 +26,6 @@ export function App() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [code, setCode] = useStored("code", "", () => sessionStorage);
   const [draft, setDraft] = useState(code);
-  const [lang, setLang] = useStored("jobsprache.lang", initialLanguage());
 
   useEffect(() => {
     const change = () => setPage(route());
@@ -56,7 +54,7 @@ export function App() {
   const live = health?.mode === "live";
 
   return (
-    <StoreContext value={{ health, offline, scenarios, code, setCode, lang, setLang, ready: Boolean(health) && (!live || Boolean(code)) }}>
+    <StoreContext value={{ health, offline, scenarios, code, setCode, ready: Boolean(health) && (!live || Boolean(code)) }}>
       <div className="layout">
         <nav aria-label="Main">
           <div className="brand">JobSprache GR</div>
@@ -67,16 +65,7 @@ export function App() {
               </a>
             ))}
           </div>
-          <label className="field">
-            <span>Explanations in</span>
-            <select id="lang" value={lang} onChange={(e) => setLang(e.target.value)}>
-              {Object.entries(LANGUAGES).map(([id, l]) => (
-                <option key={id} value={id}>
-                  {l.own}
-                </option>
-              ))}
-            </select>
-          </label>
+          <p className="muted small">For another language, use the translate function of your browser.</p>
           <p id="status" className={offline || health?.ok === false ? "status bad" : "status"}>
             {offline ? "Server is not responding" : health ? `${health.ok ? "OK" : "Problem"}, version ${health.version}` : "Checking the server …"}
           </p>

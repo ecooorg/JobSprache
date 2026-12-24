@@ -3,7 +3,8 @@ export interface LexiconRecord {
   id: string;
   kind: string;
   de: string | null;
-  ru: string | null;
+  ru: string | null; // meaning as found in the source
+  en?: string | null; // meaning shown to learners
   dialect: string | null;
   topic: string;
   label: string;
@@ -15,7 +16,7 @@ export interface LexiconRecord {
 // D is never taught. C only after a native speaker approved or corrected it.
 export function teachable(record: LexiconRecord): boolean {
   if (record.usage !== "ok" || record.label === "D" || record.review === "rejected") return false;
-  if (!record.ru) return false; // nothing is taught without a Russian explanation
+  if (!record.en) return false; // nothing is taught without an English explanation
   if (record.review === "approved" || record.review === "corrected") return true;
   return ["STD", "A", "B"].includes(record.label);
 }

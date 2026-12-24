@@ -77,7 +77,7 @@ export async function liveTicketRoute(request: Request, env: Env, url: URL): Pro
     `Your role: ${scenario.role}`,
     `Goals: ${scenario.goals.join("; ")}`,
     `Important terms: ${scenario.terms.join(", ")}`,
-    `Useful vocabulary: ${scenario.vocabulary.map(([de, ru]) => `${de} (${ru})`).join("; ")}`,
+    `Useful vocabulary: ${scenario.vocabulary.map(([de]) => de).join("; ")}`,
   ].join("\n");
 }
 

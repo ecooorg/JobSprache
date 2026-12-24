@@ -12,14 +12,14 @@ const scheduler = fsrs({ enable_fuzz: false });
 export interface Item {
   item: string;
   topic: string;
-  ru: string;
+  en: string;
   de: string | null;
   dialect: string | null;
 }
 
 export const items: Item[] = (lexicon as LexiconRecord[])
   .filter(teachable)
-  .map((r) => ({ item: r.id, topic: r.topic, ru: r.ru as string, de: r.de, dialect: r.dialect }));
+  .map((r) => ({ item: r.id, topic: r.topic, en: r.en as string, de: r.de, dialect: r.dialect }));
 const byId = new Map(items.map((i) => [i.item, i]));
 
 const day = (now: Date) => now.toISOString().slice(0, 10);
@@ -117,7 +117,7 @@ async function mistakeItems(db: D1Database, learner: number): Promise<Item[]> {
     .prepare("SELECT item, said, better, why FROM mistakes WHERE learner = ?1 ORDER BY count DESC, item")
     .bind(learner)
     .all<{ item: string; said: string; better: string; why: string }>();
-  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, ru: `Исправьте: «${m.said}». ${m.why}`, de: m.better, dialect: null }));
+  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, en: `Correct this: «${m.said}». ${m.why}`, de: m.better, dialect: null }));
 }
 
 async function itemId(said: string, better: string): Promise<string> {

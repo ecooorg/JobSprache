@@ -17,8 +17,10 @@ describe("lexicon data", () => {
       expect(r.dialect || r.de).toBeTruthy();
     }
   });
-  it("gives a Russian explanation for everything that can be taught", () => {
-    expect(taught.filter((r) => !r.ru).map(text)).toEqual([]);
+  it("gives an English explanation for everything that can be taught", () => {
+    expect(taught.filter((r) => !r.en).map(text)).toEqual([]);
+    const releasable = records.filter((r) => r.ru && r.usage === "ok" && ["STD", "A", "B"].includes(r.label));
+    expect(releasable.filter((r) => !r.en).map(text)).toEqual([]);
   });
   it("uses Swiss spelling and leaves no markup", () => {
     expect(records.filter((r) => /ß|\*\*|\|/.test(`${r.dialect} ${r.de} ${r.ru}`)).map(text)).toEqual([]);

@@ -24,7 +24,7 @@ const ACTIVE = (state: string) => !["idle", "ended", "error"].includes(state);
 const hashParam = (name: string) => new URLSearchParams(location.hash.split("?")[1] ?? "").get(name);
 
 export function Practice() {
-  const { health, scenarios, code, lang, ready } = useStore();
+  const { health, scenarios, code, ready } = useStore();
   const live = health?.mode === "live";
   const [scenarioId, setScenarioId] = useState(() => hashParam("scenario") ?? "");
   const [state, setState] = useState("idle");
@@ -39,8 +39,8 @@ export function Practice() {
   const run = useRef(0);
   const turnStarted = useRef(0);
   const log = useRef<HTMLUListElement>(null);
-  const settings = useRef({ aloud, live, lang });
-  settings.current = { aloud, live, lang };
+  const settings = useRef({ aloud, live });
+  settings.current = { aloud, live };
   const translated = useRef(new WeakSet<Message>());
   const microphone = useMicrophone(session, live);
   const useHandsFree = handsFree ? handsFree === "yes" : live;
@@ -81,12 +81,12 @@ export function Practice() {
       translated.current.add(message);
       const store = (translation: string) =>
         setMessages((all) => all.map((m) => (m === message ? { ...m, translation } : m)));
-      api<{ translation: string }>("/api/translate", code, { text: message.text, lang }).then(
+      api<{ translation: string }>("/api/translate", code, { text: message.text }).then(
         (r) => store(r.translation),
         (e: Error) => sendLog("warn", "talk.translate", e.message),
       );
     }
-  }, [messages, translate, lang, live, code]);
+  }, [messages, translate, live, code]);
 
   async function analyse(transport: ReturnType<typeof createLiveTransport>, sessionId: string, id: number) {
     if (!transport.history().some((t: { role: string }) => t.role === "user")) return;
@@ -110,9 +110,7 @@ export function Practice() {
     window.speechSynthesis?.cancel();
     const failures = Number(new URLSearchParams(location.search).get("fail") ?? 0);
     const transport = live
-      ? createLiveTransport({ ...scenario }, code, (url: string, init: RequestInit) =>
-          apiFetch(url, url === "/api/analyze" ? { ...init, body: JSON.stringify({ ...JSON.parse(init.body as string), lang: settings.current.lang }) } : init),
-        )
+      ? createLiveTransport({ ...scenario }, code, (url: string, init: RequestInit) => apiFetch(url, init))
       : createMockTransport(scenario, { failures });
     const sessionId = crypto.randomUUID();
     session.current = createSession({
@@ -180,7 +178,7 @@ export function Practice() {
         </header>
         <p className="muted small">
           {live
-            ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. On a free key Google may also use it to improve its products. Corrected phrases are saved for your lessons."
+            ? "Speak or type in German. Each answer you speak is sent to Google Gemini as a short recording and is not stored by this app. How Google may use it depends on the plan of the key. Corrected phrases are saved for your lessons."
             : "Simulator: replies are scripted and speech is not recognised yet."}
         </p>
         <div className="row small">
@@ -192,7 +190,7 @@ export function Practice() {
           </label>
           {live && (
             <label className="check">
-              <input type="checkbox" checked={translate === "yes"} onChange={(e) => setTranslate(e.target.checked ? "yes" : "no")} /> Show translation
+              <input type="checkbox" checked={translate === "yes"} onChange={(e) => setTranslate(e.target.checked ? "yes" : "no")} /> English translation
             </label>
           )}
         </div>
@@ -203,7 +201,9 @@ export function Practice() {
             <li key={i} className={m.who}>
               <div className="said">
                 <span className="sr-only">{m.who === "you" ? "You" : "Coach"}: </span>
-                {m.text}
+                <span lang="de-CH" translate={m.who === "coach" ? "no" : undefined}>
+                  {m.text}
+                </span>
               </div>
               {m.who === "coach" && translate === "yes" && m.translation && <div className="muted">{m.translation}</div>}
               {m.who === "coach" && (
@@ -226,7 +226,7 @@ export function Practice() {
             <ul id="mistakes">
               {feedback.mistakes?.map((m) => (
                 <li key={m.said} className="mistake">
-                  <strong>
+                  <strong lang="de-CH" translate="no">
                     {m.said} → {m.better}
                   </strong>
                   <div>{m.why}</div>
@@ -277,7 +277,9 @@ export function Practice() {
           <h2>Your goals</h2>
           <ul className="plain">
             {scenario.goals.map((goal) => (
-              <li key={goal}>{goal}</li>
+              <li key={goal} lang="de-CH">
+                {goal}
+              </li>
             ))}
           </ul>
           <h2>Useful words</h2>
@@ -285,7 +287,7 @@ export function Practice() {
             {scenario.terms.map((term) => {
               const used = said.some((line) => containsForm(line, term.replace(/^(der|die|das) /, "")));
               return (
-                <li key={term} className={used ? "used" : ""}>
+                <li key={term} className={used ? "used" : ""} lang="de-CH" translate="no">
                   {term}
                   {used ? " ✓" : ""}
                 </li>

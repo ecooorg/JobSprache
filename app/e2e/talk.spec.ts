@@ -18,7 +18,7 @@ test("a practice session survives a dropped connection and can be stopped", asyn
   expect(errors).toEqual([]);
 });
 
-test("live mode sends the passphrase, shows translations and feedback in the chosen language", async ({ page }) => {
+test("live mode sends the passphrase, shows English translation and feedback", async ({ page }) => {
   await page.route("**/api/health", (route) => route.fulfill({ json: { ok: true, mode: "live" } }));
   await page.route("**/api/progress", (route) =>
     route.fulfill({ json: { topics: [], week: { reviews: 0, remembered: 0 }, next: "", practised: 0 } }),
@@ -30,13 +30,11 @@ test("live mode sends the passphrase, shows translations and feedback in the cho
   });
   const translated: string[] = [];
   await page.route("**/api/translate", (route) => {
-    const { text, lang } = route.request().postDataJSON();
+    const { text } = route.request().postDataJSON();
     translated.push(text);
-    return route.fulfill({ json: { translation: `${lang}: ${translated.length}` } });
+    return route.fulfill({ json: { translation: `translation ${translated.length}` } });
   });
-  let feedbackLanguage = "";
   await page.route("**/api/analyze", (route) => {
-    feedbackLanguage = route.request().postDataJSON().lang;
     return route.fulfill({
       json: { summary: "Fine.", mistakes: [{ said: "Hier.", better: "Er ist hier.", why: "A full sentence." }], used: [], missed: ["die Gefahr"] },
     });
@@ -44,7 +42,6 @@ test("live mode sends the passphrase, shows translations and feedback in the cho
   await page.goto("/#/practice");
   await page.getByLabel("Passphrase or access code").fill("test passphrase");
   await page.getByRole("button", { name: "Sign in" }).click();
-  await page.locator("#lang").selectOption("en");
   await page.getByLabel("Read replies aloud").uncheck();
   await page.getByLabel("Hands-free").uncheck();
   await page.getByRole("button", { name: "Start" }).click();
@@ -52,12 +49,11 @@ test("live mode sends the passphrase, shows translations and feedback in the cho
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.locator("#log li")).toHaveCount(3);
   expect(sent).toEqual(["test%20passphrase", "test%20passphrase"]);
-  await expect(page.locator("#log li.coach").last()).toContainText("en: 2");
+  await expect(page.locator("#log li.coach").last()).toContainText("translation 2");
   expect(translated).toHaveLength(2); // once per reply
   await page.getByRole("button", { name: "Stop", exact: true }).click();
   await expect(page.locator("#mistakes li")).toContainText("Hier. → Er ist hier.");
   await expect(page.locator("#mistakes li")).toContainText("A full sentence.");
-  expect(feedbackLanguage).toBe("en");
 });
 
 test("a spoken sentence is sent as a WAV recording", async ({ page }) => {
