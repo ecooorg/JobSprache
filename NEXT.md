@@ -11,7 +11,7 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 
 ## Current state
 
-- **Deployed:** 0.10.0 (see the latest CI run on `main`).
+- **Deployed:** 1.0.0 (see the latest CI run on `main`).
 - **Addresses:** learners use https://jobsprache-mvp.ecooorg.workers.dev. The copy at https://ecooorg.github.io/JobSprache/ shares its web address with the Owner's other GitHub Pages sites, so it is not the address given to learners.
 - **Data:** nightly database backup and log archive in the private `ecooorg/JobSprache-data`; D1 restore rehearsed 2026-12-24 (run `51646681674`).
 - **Voice:** turn-by-turn Gemini. Streaming is disabled: no Live model is available on the project keys.

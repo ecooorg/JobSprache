@@ -155,6 +155,7 @@ Modelled on the Aether repositories (Owner, 2026-12-24). The project is develope
 9. Learners are given the `workers.dev` address, not the shared `github.io` address (2026-12-24).
 10. Chur German in the app is only what the written Chur sources confirm; unconfirmed and wrong words were removed. It is taught in 40 lessons of 35 to 45 new words and several phrases each (2026-12-24).
 11. Interface (2026-12-24): one clear next step while every lesson stays open to choose, at most five destinations, short parts, large buttons, no points, streaks or characters. Three interfaces (A, B, C) can be switched in the app until the Owner chooses one.
+12. Versioning as in Aether, starting at `1.0.0` (2026-12-25).
 
 ### First steps
 
@@ -235,7 +236,13 @@ See Core C6.
 - D1 migrations must be additive, because a code rollback does not revert them.
 
 #### 5.2 Version
-See Core C8. `1.0.0` is the production release.
+See Core C8. The standard is the one of the Aether repositories. `1.0.0` (Owner, 2026-12-25) is the starting point of the numbering; it does not mean that learners may start (section 3, rule 7). Which number changes:
+
+- **MAJOR:** learners or stored data are affected in an incompatible way, for example progress is not carried over or an API route changes its meaning.
+- **MINOR:** a new function, screen or set of lessons.
+- **PATCH:** a correction without a new function.
+
+`ecooorg/JobSprache-data` has its own `VERSION`, starting at `1.0.0`; the two numbers are independent.
 
 #### 5.3 Commit Messages
 Commits are the history (Core C7). The subject says what changed; the body says why, how it was verified (`PASS` / `NOT_RUN` / `CI_PENDING`) and known limits.
