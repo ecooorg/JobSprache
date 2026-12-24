@@ -16,6 +16,16 @@ describe("lessons and repetition", () => {
     expect((await lesson(db, 0, "all", day1)).fresh).toBe(0);
     expect((await lesson(db, 0, "all", later(1))).fresh).toBe(NEW_PER_DAY);
   });
+  it("offers a chosen lesson in full, in its order, whatever was learned today", async () => {
+    const { db } = testDb();
+    for (const [n, card] of (await lesson(db, 0, "all", day1)).cards.entries()) await review(db, 0, answer(n, card.item), day1);
+    const chosen = items.filter((i) => i.topic === "chur-02");
+    expect(chosen.length).toBeGreaterThan(35);
+    expect((await lesson(db, 0, "chur-02", day1)).cards.map((c) => c.item)).toEqual(chosen.map((c) => c.item));
+    await review(db, 0, answer(99, chosen[0].item, 4), day1);
+    expect((await lesson(db, 0, "chur-02", day1)).cards.map((c) => c.item)).toEqual(chosen.slice(1).map((c) => c.item));
+    expect((await progress(db, 0, day1)).topics[1]).toMatchObject({ topic: "chur-02", total: chosen.length, started: 1 });
+  });
   it("brings a word back later each time it is remembered, and sooner after a lapse", async () => {
     const { db } = testDb();
     const { item } = items[0];

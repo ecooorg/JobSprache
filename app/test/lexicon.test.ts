@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import forbidden from "../data/forbidden.json";
+import lessons from "../data/lessons.json";
 import lexicon from "../data/lexicon.json";
 import scenarios from "../data/scenarios.json";
 import { containsForm, type LexiconRecord, teachable } from "../src/lexicon";
@@ -25,9 +26,30 @@ describe("lexicon data", () => {
   it("uses Swiss spelling and leaves no markup", () => {
     expect(records.filter((r) => /ß|\*\*|\|/.test(`${r.dialect} ${r.de} ${r.ru}`)).map(text)).toEqual([]);
   });
-  it("imported all twelve lessons and the Chur dictionary", () => {
+  it("imported all twelve lessons of the textbook and no dialect", () => {
     expect(new Set(records.filter((r) => r.topic.startsWith("lesson-")).map((r) => r.topic)).size).toBe(12);
-    expect(records.filter((r) => r.label === "B").length).toBeGreaterThan(50);
+    expect(records.filter((r) => r.dialect).map((r) => r.id)).toEqual([]);
+  });
+});
+
+// The words are private and CI logs are public: a failure names ids, never words.
+describe("Chur German lessons", () => {
+  const all = lessons.flatMap((l) => l.items);
+  it("has 40 lessons with a title, 35 to 45 new words and several phrases each", () => {
+    expect(lessons.map((l) => l.lesson)).toEqual(Array.from({ length: 40 }, (_, i) => i + 1));
+    for (const l of lessons) {
+      const words = l.items.filter((i) => i.kind === "word").length;
+      expect(l.title.length, `title of lesson ${l.lesson}`).toBeGreaterThan(3);
+      expect(words, `words in lesson ${l.lesson}`).toBeGreaterThanOrEqual(35);
+      expect(words, `words in lesson ${l.lesson}`).toBeLessThanOrEqual(45);
+      expect(l.items.length - words, `phrases in lesson ${l.lesson}`).toBeGreaterThanOrEqual(3);
+    }
+  });
+  it("teaches every word once, in German, dialect and English, and no forbidden form", () => {
+    expect(new Set([...all, ...records].map((i) => i.id)).size).toBe(all.length + records.length);
+    expect(new Set(all.map((i) => `${i.dialect}|${i.de}`)).size).toBe(all.length);
+    expect(all.filter((i) => !i.dialect || !i.de || !i.en || /ß|\*|\|/.test(i.dialect + i.de)).map((i) => i.id)).toEqual([]);
+    expect(all.filter((i) => forbidden.some((f) => containsForm(i.dialect, f.form))).map((i) => i.id)).toEqual([]);
   });
 });
 

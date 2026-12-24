@@ -1,19 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { api, type Progress, sendLog, speak, topicName } from "../api.ts";
+import { api, type Entry, type Progress, sendLog, speak, topicName } from "../api.ts";
 import { useStore } from "../store.ts";
-
-interface Item {
-  item: string;
-  en: string;
-  de: string | null;
-  dialect: string | null;
-}
 
 export function Lessons() {
   const { scenarios, code, ready } = useStore();
   const [topic, setTopic] = useState(() => new URLSearchParams(location.hash.split("?")[1] ?? "").get("topic") ?? "all");
   const [progress, setProgress] = useState<Progress | null>(null);
-  const [queue, setQueue] = useState<Item[]>([]);
+  const [queue, setQueue] = useState<Entry[]>([]);
+  const [entries, setEntries] = useState<Entry[]>([]);
   const [shown, setShown] = useState(false);
   const [status, setStatus] = useState("");
   const saving = useRef(false);
@@ -28,10 +22,12 @@ export function Lessons() {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: reload when the learner changes
   useEffect(() => {
-    if (ready) load().catch(fail);
+    if (!ready) return;
+    load().catch(fail);
+    api<Entry[]>("/api/dictionary", code).then(setEntries, fail);
   }, [ready, code]);
 
-  function next(rest: Item[]) {
+  function next(rest: Entry[]) {
     pending.current = "";
     setQueue(rest);
     setShown(false);
@@ -45,7 +41,7 @@ export function Lessons() {
   async function begin() {
     try {
       await load();
-      next((await api<{ cards: Item[] }>(`/api/lesson?topic=${encodeURIComponent(topic)}`, code)).cards);
+      next((await api<{ cards: Entry[] }>(`/api/lesson?topic=${encodeURIComponent(topic)}`, code)).cards);
     } catch (error) {
       fail(error as Error);
     }
@@ -67,7 +63,8 @@ export function Lessons() {
     }
   }
 
-  const topics = progress?.topics.map((t) => t.topic) ?? [];
+  const topics = progress?.topics ?? [];
+  const contents = entries.filter((e) => e.topic === topic);
 
   return (
     <>
@@ -75,10 +72,14 @@ export function Lessons() {
       <div className="row">
         <label className="field grow">
           <span>Topic</span>
-          <select id="topic" value={topic} onChange={(e) => setTopic(e.target.value)}>
+          <select id="topic" value={topic} onChange={(e) => {
+              setTopic(e.target.value);
+              setQueue([]);
+              setStatus("");
+            }}>
             <option value="all">All topics</option>
             {topics.map((t) => (
-              <option key={t} value={t}>
+              <option key={t.topic} value={t.topic}>
                 {topicName(t, scenarios)}
               </option>
             ))}
@@ -99,8 +100,11 @@ export function Lessons() {
               <p className="prompt answer" lang="de-CH" translate="no">
                 {card.de}
               </p>
-              {card.dialect && <p className="muted">
-                  Chur: <span translate="no">{card.dialect}</span>
+              {card.dialect && <p className="prompt">
+                  Chur:{" "}
+                  <span lang="gsw" translate="no">
+                    {card.dialect}
+                  </span>
                 </p>}
               <div className="row">
                 <button type="button" onClick={() => speak(card.de ?? card.dialect ?? "")}>
@@ -125,6 +129,37 @@ export function Lessons() {
           )}
         </section>
       )}
+      {!card &&
+        [
+          ["word", "Words"],
+          ["phrase", "Phrases"],
+        ].map(([kind, heading]) => {
+          const list = contents.filter((e) => e.kind === kind);
+          return (
+            list.length > 0 && (
+              <section key={kind}>
+                <h2>
+                  {heading} ({list.length})
+                </h2>
+                <ul className="plain contents">
+                  {list.map((e) => (
+                    <li key={e.item}>
+                      {e.dialect && (
+                        <strong lang="gsw" translate="no">
+                          {e.dialect}
+                        </strong>
+                      )}
+                      <span lang="de-CH" translate="no">
+                        {e.de}
+                      </span>
+                      <span className="muted">{e.en}</span>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )
+          );
+        })}
     </>
   );
 }

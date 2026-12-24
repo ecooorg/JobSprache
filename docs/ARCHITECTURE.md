@@ -49,7 +49,12 @@ The password travels in the `x-passphrase` header, percent-encoded. From the Pag
 | `analysis_claims`, `live_tickets` | Short-lived tokens | no |
 | `usage` | Unused, kept because migrations are additive | yes |
 
-The Owner is learner 0. Words come from `app/data/`: `lexicon.json` (built by the importer from private sources), `glosses-en.json`, `reviews.json`, `forbidden.json`, `scenarios.json`. A record is taught only with an English meaning, not rejected, not label D; label C only after approval.
+The Owner is learner 0. Words come from two places:
+
+- **Swiss Standard German:** `app/data/lexicon.json`, built by the importer from the private textbook and `scenarios.json`, with English meanings from `glosses-en.json`. A record is taught only with an English meaning.
+- **Chur German:** `app/data/lessons.json`, 40 lessons (1430 words, 158 phrases). The file is not in this repository: it is built in `ecooorg/JobSprache-data` from the checked dictionary (`python3 lessons/source/build.py`), and CI copies it in before the tests and before the deployment. It is part of the Worker, so the words are served only to signed-in users. After a change in the data repository run the CI workflow here by hand to deploy it.
+
+`forbidden.json` lists forms that no lesson and no coach reply may contain. `npm run data:check` also writes `app/review/review.html` (not tracked), the page on which a native speaker checks the lesson words; a copy is in the data repository. The browser voice reads the German text, not the dialect.
 
 ## Sign-in
 
@@ -81,7 +86,7 @@ Browser states: `idle`, `connecting`, `listening`, `thinking`, `reconnecting`, `
 - The model proposes corrections; only those that quote the learner word for word and change something are kept, then a second model call examines them. At most 8. The used and missing scenario terms are decided by code.
 - One result per conversation id; a claim (5 min) stops a second simultaneous analysis. History: up to 60 lines of 1,000 characters.
 - Each mistake becomes a card that is due at once.
-- FSRS without fuzz: due cards first, then up to 10 new words a day (UTC), 30 cards per lesson. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
+- FSRS without fuzz: due cards first, then new ones. A chosen topic is offered in full; "All topics" adds up to 10 new words a day (UTC) and stops at 30 cards. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
 - The next scenario is an unpractised one, then the one with the smallest share of terms used and the oldest result.
 
 ## Limits and timeouts

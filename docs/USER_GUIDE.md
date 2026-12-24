@@ -11,7 +11,10 @@
    - **Repeat** and **Slower** replay a reply. **Read replies aloud** and **English translation** can be switched off.
    - **Stop** ends the conversation and shows the feedback. It also ends after ten minutes.
    - If a reply is lost, say or type it again.
-4. **Lessons:** press **Start lesson**, think of the German, press **Show answer**, then rate: Again, Hard, Good or Easy.
+4. **Lessons:** choose a topic. Lessons 1 to 40 teach Chur German with 35 to 45 words and a few phrases each; the list shows them in Chur German, German and English.
+   - Press **Start lesson**, think of the German and Chur German, press **Show answer**, then rate: Again, Hard, Good or Easy. You can stop at any time; the next start continues with what is left.
+   - **All topics** repeats what is due and adds up to 10 new words a day.
+   - Lessons 39 and 40 contain insults and strong words: understand them, do not use them.
 5. **Dictionary:** search in German, dialect or English. English meanings are machine-written and not yet reviewed.
 6. **Progress:** words by topic. **Delete my learning data** removes it from the app; the Owner's private backups keep earlier copies.
 

@@ -85,24 +85,14 @@ jobs:
           node-version: "24"
           cache: npm
           cache-dependency-path: app/package-lock.json
+      # The sources and lessons are not public: they are read from the private data repository.
+      - name: Fetch private inputs
+        uses: ./.github/actions/private-inputs
+        with:
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
-      # The importer sources are not public: they are read from the private data repository.
-      - name: Fetch importer sources
-        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with:
-          repository: ecooorg/JobSprache-data
-          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
-          path: .private-data
-          sparse-checkout: sources
-          persist-credentials: false
-      - name: Place importer sources
-        working-directory: ${{ github.workspace }}
-        run: |
-          mkdir -p app/data/sources
-          cp .private-data/sources/*_*.md app/data/sources/
-          rm -rf .private-data
       - run: npm run data:check
       - run: npm test
       - run: npm audit --audit-level=high
@@ -126,13 +116,7 @@ jobs:
         env:
           PAGES_BASE: /JobSprache/
           VITE_API_URL: https://jobsprache-mvp.ecooorg.workers.dev
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
-        if: failure()
-        with:
-          name: browser-test-traces
-          path: app/test-results
-          retention-days: 7
-          if-no-files-found: ignore
+      # Browser traces are not uploaded: they hold private lesson words and artifacts of this repository are public.
 
   # A live check through the shared ten-slot key pool: a feedback regression blocks deployment.
   quality:
@@ -237,6 +221,12 @@ jobs:
       - name: Apply database migrations
         if: steps.token.outputs.present == 'true'
         run: npx wrangler d1 migrations apply jobsprache-db --remote
+      # The sources and lessons are not public: they are read from the private data repository.
+      - name: Fetch private inputs
+        if: steps.token.outputs.present == 'true'
+        uses: ./.github/actions/private-inputs
+        with:
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
       - name: Build the web app
         if: steps.token.outputs.present == 'true'
         run: npm run build
