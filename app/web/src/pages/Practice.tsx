@@ -1,8 +1,8 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { API, api, apiFetch, type Progress, sendLog, speak } from "../api.ts";
-import { createLiveTransport } from "../lib/live-transport.js";
-import { createMockTransport } from "../lib/mock-transport.js";
-import { createSession } from "../lib/session.js";
+import { createLiveTransport, type LiveTransport } from "../lib/live-transport.ts";
+import { createMockTransport } from "../lib/mock-transport.ts";
+import { createSession, type State } from "../lib/session.ts";
 import { useStore, useStored } from "../store.ts";
 import { containsForm } from "../../../src/lexicon.ts";
 import { useMicrophone } from "./microphone.ts";
@@ -27,7 +27,7 @@ export function Practice() {
   const { health, scenarios, code, ready } = useStore();
   const live = health?.mode === "live";
   const [scenarioId, setScenarioId] = useState(() => hashParam("scenario") ?? "");
-  const [state, setState] = useState("idle");
+  const [state, setState] = useState<State>("idle");
   const [messages, setMessages] = useState<Message[]>([]);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
   const [notice, setNotice] = useState("");
@@ -88,8 +88,8 @@ export function Practice() {
     }
   }, [messages, translate, live, code]);
 
-  async function analyse(transport: ReturnType<typeof createLiveTransport>, sessionId: string, id: number) {
-    if (!transport.history().some((t: { role: string }) => t.role === "user")) return;
+  async function analyse(transport: LiveTransport, sessionId: string, id: number) {
+    if (!transport.history().some((t) => t.role === "user")) return;
     setFeedback({ summary: "Checking your German …" });
     try {
       const result = (await transport.analyze(sessionId)) as Feedback;
@@ -116,11 +116,11 @@ export function Practice() {
     session.current = createSession({
       transport,
       timeoutMs: live ? 20_000 : undefined,
-      onState: (next: string) => {
+      onState: (next: State) => {
         setState(next);
         if (!ACTIVE(next)) {
           microphone.stop();
-          if (live) analyse(transport as ReturnType<typeof createLiveTransport>, sessionId, id);
+          if (live) analyse(transport as LiveTransport, sessionId, id);
         }
       },
       onMessage: (who: Message["who"], message: string) => {

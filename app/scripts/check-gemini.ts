@@ -2,7 +2,7 @@
 // spoken turn through production. Prints key names and status codes, never values.
 import { askGemini, cascade } from "../src/gemini.ts";
 import { keyName, GEMINI_KEY_SLOTS } from "../src/keys.ts";
-import { encodeWav } from "../web/src/lib/wav.js";
+import { encodeWav } from "../web/src/lib/wav.ts";
 import { median } from "../src/stats.ts";
 
 const models = cascade(process.env.MODELS);

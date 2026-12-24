@@ -1,9 +1,11 @@
 // Local end-of-speech detection from a microphone level (0..1). Nothing is recorded or sent.
+export type VadEvent = { type: "start" } | { type: "noise" } | { type: "end"; durationMs: number };
+
 export function createVad({ threshold = 0.04, silenceMs = 700, minSpeechMs = 250 } = {}) {
-  let startedAt = null;
+  let startedAt: number | null = null;
   let lastVoiceAt = 0;
   return {
-    push(level, now) {
+    push(level: number, now: number): VadEvent | null {
       if (level >= threshold) {
         lastVoiceAt = now;
         if (startedAt === null) {

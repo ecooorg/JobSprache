@@ -1,8 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import scenarios from "../data/scenarios.json";
-import { createMockTransport } from "../web/src/lib/mock-transport.js";
-import { createSession, REPLY_TIMEOUT_MS, SESSION_LIMIT_MS } from "../web/src/lib/session.js";
-import { createVad } from "../web/src/lib/vad.js";
+import { createMockTransport } from "../web/src/lib/mock-transport.ts";
+import { createSession, REPLY_TIMEOUT_MS, SESSION_LIMIT_MS } from "../web/src/lib/session.ts";
+import { createVad } from "../web/src/lib/vad.ts";
 
 const scenario = scenarios[0];
 type Transport = ReturnType<typeof createMockTransport>;

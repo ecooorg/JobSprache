@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { createSession, SESSION_LIMIT_MS } from "../web/src/lib/session.js";
+import { createSession, SESSION_LIMIT_MS } from "../web/src/lib/session.ts";
 
 afterEach(() => vi.useRealTimers());
 
