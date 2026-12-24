@@ -17,6 +17,14 @@ Expected: structure/privacy/secret gates, app checks, live quality gate and depl
 
 If the deploy job fails after deployment, the smoke-check failure triggers an automatic rollback. The optional provider diagnostic step currently uses `continue-on-error`; inspect its warnings rather than assuming a provider-check failure would roll back the Worker.
 
+## Private data repository and GitHub Pages
+
+`FOR_NAVIGATOR`: done once.
+
+1. GitHub → your account → Settings → Developer settings → Fine-grained tokens → **Generate new token**. Resource owner `ecooorg`, only repository `JobSprache-data`, permission Contents: **Read and write**. Do not paste the token into any chat.
+2. https://github.com/ecooorg/JobSprache/settings/secrets/actions → **New repository secret**, name `JOBSPRACHE_DATA_TOKEN`. CI reads the importer sources with it; the nightly backup writes with it.
+3. https://github.com/ecooorg/JobSprache/settings/pages → **Source: GitHub Actions**.
+
 ## Live dialogue
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
@@ -28,7 +36,7 @@ Learners (`FOR_NAVIGATOR`): sign in to the app with `APP_PASSPHRASE`, open **Adm
 
 After 60 wrong passwords in one minute from one network address, sign-in from that address is refused until the next minute. Right passwords do not count, so a class behind one address is not slowed down.
 
-The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner. The current production smoke log exercised the nine numbered slots; it did not show the base `GEMINI_API_KEY` slot, so check the configured secrets in GitHub before assuming all ten are active.
+The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner. Before learners start, the pool must be on the paid tier.
 
 ## Local development
 
@@ -44,6 +52,6 @@ CI uses Node 24 because `ts-fsrs@6.0.1` declares Node >=24. Live model checks re
 
 ## Backups and logs
 
-`FOR_CI`: `data-backup.yml` runs nightly. It copies every D1 table to `backup/` and the workflow logs to `logs/` in the private `ecooorg/JobSprache-data` (failed runs in full, successful runs as a summary). It needs the secret `JOBSPRACHE_DATA_TOKEN` with Contents read and write on that repository.
+`FOR_CI`: `data-backup.yml` runs nightly. It copies every D1 table to `backup/` and the workflow logs to `logs/` in the private `ecooorg/JobSprache-data` (failed runs in full, successful runs as a summary). Recovery and the excluded tables are described in [AGENTS.md](../AGENTS.md).
 
-The verified state is in [EXECUTION_STATE](EXECUTION_STATE.md).
+The current state is in [NEXT.md](../NEXT.md).

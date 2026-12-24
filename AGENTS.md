@@ -116,16 +116,54 @@ changes it. Tags and releases need the Owner's permission.
 
 ## Project rules — JobSprache (KI-JobSprache GR)
 
+German and Churerdeutsch conversation coach for technical work. Code and public data are in this public repository; private data is in `ecooorg/JobSprache-data`. Current state and next work: [NEXT.md](NEXT.md).
+
+### Documentation contract
+
+Modelled on the Aether repositories (Owner, 2026-12-24). The project is developed and operated by AI agents; the Owner directs it through chat.
+
+- `AGENTS.md` is the first and only entry point: rules, Owner decisions and the document map. There is no README.
+- One topic, one document, and every live document is in the map below. A document does not restate these rules or repeat the status kept in `NEXT.md`.
+- Code, tests, workflows and runtime evidence outrank documentation. A mismatch is a defect: fix it in the same change.
+- Superseded documents move verbatim to `ecooorg/JobSprache-data` under `archive/superseded-docs/`. No changelog, audit or status reports here.
+- `app/test/docs.test.ts` checks the map and the links.
+
+| Document | Authority |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Rules, Owner decisions, document map |
+| [NEXT.md](NEXT.md) | Current state, order of work, queue, targets, open items |
+| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the application works |
+| [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Using the app, for learners and the Owner |
+| [docs/SETUP_MVP.md](docs/SETUP_MVP.md) | Secrets, deployment, backups and logs |
+| [docs/STREAMING_DESIGN.md](docs/STREAMING_DESIGN.md) | Streaming voice (disabled) |
+| [docs/VOICE_BENCHMARK.md](docs/VOICE_BENCHMARK.md) | Voice model comparison protocol |
+| [docs/PRONUNCIATION_EVALUATION.md](docs/PRONUNCIATION_EVALUATION.md) | Pronunciation evaluation protocol |
+| [docs/PILOT_PLAN.md](docs/PILOT_PLAN.md) | Pilot plan (Owner) |
+| [docs/LEGAL_REVIEW_CHECKLIST.md](docs/LEGAL_REVIEW_CHECKLIST.md) | Legal review before external use (Owner) |
+| [docs/LONG_TERM_SPECIFICATION.md](docs/LONG_TERM_SPECIFICATION.md) | Long-term vision, not a description of the app |
+
+### Owner decisions
+
+1. Priorities: full functionality, reliable algorithms and code, quality of results, response speed, automatic diagnostics, automated development (2026-12-17).
+2. Order (2026-12-24): first code and documentation in ideal condition, with a very high-quality mechanism; then testing; native-speaker and content work after that. Learners start only after the product is complete and tested and the Owner authorises the pilot.
+3. Technical dialect: technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar.
+4. Deployment through GitHub Actions, only after the required checks pass.
+5. English interface and explanations; learning content in German and dialect; learners translate further with their browser (2026-12-24).
+6. All learners and the Owner share one pool of all Gemini keys; keys rotate. Only `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` are available on them and their limits suffice; no Live model. The paid tier is taken when the app starts working with learners (2026-12-24).
+7. Each learner signs in with an own password; progress is separated by learner and visible to the Owner (2026-12-24).
+8. Learners are adults aged 20 to 60 from several countries (2026-12-24).
+9. Learners are given the `workers.dev` address, not the shared `github.io` address (2026-12-24).
+
 ### First steps
 
-1. Read this file, then `docs/EXECUTION_STATE.md` (live state and next action) and the relevant part of `docs/LONG_TERM_SPECIFICATION.md`; `docs/PLAN.md` wins over the long-term specification.
+1. Read this file, then `NEXT.md` and `docs/ARCHITECTURE.md`. The Owner decisions above win over the long-term specification.
 2. Product: **KI-JobSprache GR**, *Bündnerdeutsch für Technik & Industrie — Dialäkt-Coach für d'Werkstatt*. It combines strict technical and privacy safeguards with continuous autonomous delivery for a single-owner workflow without a local terminal.
 3. Before every commit run the checklist at the end of these rules. CI (`.github/workflows/ci.yml`) also runs `.github/scripts/agents-core-check.mjs`, which verifies the Core block by hash.
 
 ### Project notes on Core C2 (data in GitHub)
 
 - **Workflow logs:** the `logs` job of `data-backup.yml` copies them nightly to `ecooorg/JobSprache-data` under `logs/workflow-logs/`.
-- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/`; the two source documents are in the private `ecooorg/JobSprache-data` under `sources/`. CI copies them to `app/data/sources/` (ignored by Git) with the read-only secret `JOBSPRACHE_DATA_TOKEN`.
+- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/`; the two source documents are in the private `ecooorg/JobSprache-data` under `sources/`. CI copies them to `app/data/sources/` (ignored by Git) with the secret `JOBSPRACHE_DATA_TOKEN`.
 - **Database backup (Core C2):** `.github/workflows/data-backup.yml` copies every D1 table into `ecooorg/JobSprache-data` under `backup/` nightly, with a manifest of row counts and checksums, and checks that the files restore; it refuses to overwrite a copy when the database has fewer events. The production monitor opens an issue when the copy is older than 36 hours. `live_tickets` and `analysis_claims` are left out (session tokens), so is `auth_attempts` (short-lived sign-in counters), and so is `learner_passwords` (password hashes; after a restore the Owner gives out new passwords). A run with `rehearse_d1` restores into a temporary D1 database and records the date in `backup/rehearsal.json`. Recovery: `node app/scripts/data-restore.mjs <backup-dir> <empty-database-id>` with `CLOUDFLARE_API_TOKEN`. It needs `JOBSPRACHE_DATA_TOKEN` with write access to the data repository. The former `archive` branch (unused original books, transcription tool) is kept in the private `ecooorg/JobSprache-data` under `archive/` (2026-12-19); `main` is the only branch here (Core C2). Learner data (feedback, progress) is personal: it goes only to the private repository.
 - Backups and exports in `ecooorg/JobSprache-data` may hold any data in full, including voice audio and complete transcripts (Core C2). Today the application itself stores no audio and no full transcript (section 3, rule 2); that is a product decision, not a limit on the data repository.
 
@@ -137,25 +175,12 @@ This refines Core C1 for JobSprache; item 1 is the limit that Core C1 places on 
 1. **Technical Security, Privacy & Credentials Boundary.** Never expose API keys, secrets, passwords or connection strings; never bypass authentication; never transmit biometric webcam video to any server (`revDSG` Zero-Biometrics invariant).
 2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; state the superseded rule in the commit message and update the affected document in the same delivery.
 3. **This `AGENTS.md`.** Governs assistant conduct, hard gates, session protocol, versioning and delivery.
-4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with `docs/PLAN.md`, the plan wins.
+4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with the Owner decisions in this file, the decisions win.
 5. **Implementation, Automated Tests & Runtime Evidence.** Governs claims about what is actually built and verified.
 6. **Historical Records & Previous Assistant Messages.** Context only; never treat an unverified claim from an earlier message as ground truth.
 
-#### 1.2 Canonical Authority Map (Single Source of Truth)
-Do not duplicate status across files or invent competing authorities:
-
-| Subject | Canonical File | Scope & Boundary |
-|---|---|---|
-| Assistant governance, hard gates, CI/Navigator protocol | `AGENTS.md` | Binding operational rules. |
-| Current work plan | `docs/PLAN.md` | Stages, completion criteria, targets. |
-| Long-term specification and budget | `docs/LONG_TERM_SPECIFICATION.md` | One English document (it replaced the former German original and its Russian mirror); vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
-| Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
-| Product version | `VERSION` | Only source (Core C8). |
-| Change history | Git commits and CI runs | No changelog file (Core C7). |
-| Document index | `README.md` | One document per topic. Superseded documents are moved to the private `ecooorg/JobSprache-data` under `archive/superseded-docs/`; no new audit or status reports here. |
-| Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
-| Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
-| Deployment | `app/wrangler.toml`, `.github/workflows/ci.yml` | Cloudflare Worker `jobsprache-mvp`, D1 `jobsprache-db`. |
+#### 1.2 Sources outside the document map
+`VERSION` is the only product version (Core C8). `app/migrations/` defines the database (additive). `app/data/` holds vocabulary records with source and reliability label. `app/wrangler.toml` and `.github/workflows/` define deployment. Change history is Git commits and CI runs.
 
 ### 2. Owner Environment & Interaction Modes
 
@@ -174,16 +199,16 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 1. **Audio first:** never block audio playback on text, database or analysis work. Targets (not measurements): median time to first reply audio below 1000 ms, later below 550 ms.
 2. **Voice data and shared provider pool:** in live mode one spoken sentence is sent to Google Gemini for that turn; the app stores no audio and no full transcript. Feedback and learning progress remain separated by learner and can be deleted by that learner. Learners are added by the Owner in the app and sign in with their own generated password; only its hash is stored, and progress follows the learner, not the password. All learners and the Owner share one global pool containing every configured `GEMINI_API_KEY` and `GEMINI_API_KEY_1`…`_9`; no key is assigned to a learner, and there are no per-learner API quotas, budgets, spending partitions or key-isolation rules. On provider errors or quota exhaustion, the next key in the global pool is tried. This shared-pool policy also applies to future paid keys. The global rotation cursor is stored atomically in D1, so keys rotate on every request; a rate-limited or rejected key is cooled down for everybody. These keys give access to `gemini-3.1-flash-lite` and `gemini-3.5-flash-lite` only, and their limits are sufficient (Owner, 2026-12-24): no other model may be configured, and a test enforces this for the text and turn-by-turn voice paths. Provider billing, terms and legal obligations still apply; verify the relevant paid-service requirements before other people use the app. What counts for the terms is where a learner is, not their citizenship.
 3. **No camera data:** the app is audio-only. Any future face tracking must run entirely in the browser and needs an explicit Owner decision.
-4. **Current platform (Owner decision, 2026-12-17):** single-user MVP on Cloudflare Workers and D1. LiveKit, Exoscale and Swiss-only data residency are deferred. The Owner owns all legal, privacy, contractual, data-residency, linguistic/native-speaker, participant-consent, rights-clearance and pilot-authorization decisions. The Owner will resolve them before use by other people; they are not blockers for ongoing technical development.
+4. **Current platform (Owner decision, 2026-12-17):** Cloudflare Workers and D1, for the Owner and learners with own passwords. LiveKit, Exoscale and Swiss-only data residency are deferred. The Owner owns all legal, privacy, contractual, data-residency, linguistic/native-speaker, participant-consent, rights-clearance and pilot-authorization decisions. The Owner will resolve them before use by other people; they are not blockers for ongoing technical development.
 5. **Dialect fidelity:** the technical dialect means technical terms in Swiss Standard German inside sentences with verified Churerdeutsch pronunciation and grammar. Never invent dialect words. Glossary label D is never taught; label C only when marked as a hypothesis. Technical and industrial topics make up 80% of the content.
-6. **Claims match reality:** README and status documents describe only what exists and was verified.
+6. **Claims match reality:** documents describe only what exists and was verified.
 7. **Owner responsibility boundary:** all non-technical readiness matters (including native-speaker validation, legal/privacy review, processor contracts, participant notices/consent, data-location acceptability, copyright/licensing decisions and permission to start a learner pilot) are owned and resolved by the Owner before external use. The assistant must record this boundary, must not present those items as pending engineering work, and must continue all independent technical work without waiting for them. Ask the Owner only when a technical implementation genuinely requires a new product, billing or destructive-data decision.
 
 ### 4. Repository Layout & Language Conventions
 
 ```text
 app/        Cloudflare Worker, web app (web/, also on GitHub Pages), D1 migrations, tests, scripts; data/sources/ (not tracked) feeds the importer
-docs/       PLAN, EXECUTION_STATE, setup guide, long-term specification, test protocols
+docs/       one document per topic (see the document map)
 .github/    CI with automatic deployment and daily monitor
             (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs are under `sources/` there as well)
 ```
@@ -217,13 +242,13 @@ Commits are the history (Core C7). The subject says what changed; the body says 
 
 When the Owner authorizes a multi-step build or update, execute continuously across all unblocked tasks without unnecessary pauses:
 
-1. **Orientation:** Read `AGENTS.md`, `docs/EXECUTION_STATE.md`, and the relevant section of `docs/LONG_TERM_SPECIFICATION.md`.
+1. **Orientation:** Read `AGENTS.md`, `NEXT.md`, and `docs/ARCHITECTURE.md`.
 2. **Parallel Work Plan:** Identify independent workstreams (e.g., Worker routes, D1 migrations, UI and CI) and advance them coherently.
 3. **Implementation & Offline Verification:**
    - All automated tests (lint, type check, unit and browser tests) must run **offline** using deterministic mocks/fixtures. The only live calls in CI are the post-deploy diagnostics (one minimal request per model and key, one typed and one spoken turn) and the quality gate (100 reference sentences using the shared Gemini key pool, run when the judged files change). Never lower the gate in `app/test/eval/score.ts` to get a green run.
    - Keep the static privacy gate (audio only) and the secret scan passing.
-4. **Update Checkpoint (`docs/EXECUTION_STATE.md`):**
-   - Maintain `docs/EXECUTION_STATE.md` with exact status (`IN_PROGRESS`, `BLOCKED`, or `COMPLETE`), latest commit SHA, CI workflow run IDs/conclusions, remaining tasks in priority order, and the exact next concrete action.
+4. **Update Checkpoint (`NEXT.md`):**
+   - Maintain `NEXT.md`: deployed version and CI run, remaining tasks in priority order, blockers.
 5. **Failure Recovery:**
    - If a test or CI workflow fails, inspect the complete error log, diagnose the root cause, apply the smallest safe fix, and re-verify on the new commit SHA. Never delete, weaken or skip a check to force a green badge.
 6. **Genuine Blockers Only:**
@@ -241,7 +266,7 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 - [ ] Audio path not blocked by background work?
 - [ ] No camera data, no secrets?
 - [ ] No unverified dialect form presented as fact?
-- [ ] `VERSION` (if shipped behaviour changed) and `docs/EXECUTION_STATE.md` updated?
+- [ ] `VERSION` (if shipped behaviour changed), `NEXT.md` and the affected document updated?
 - [ ] `npm run check` and `npm run test:e2e` pass in `app/`?
 
 ## Recommended connectors — JobSprache
@@ -252,4 +277,4 @@ Connectors the AI assistant should have enabled for this project:
 - **Cloudflare**: Worker `jobsprache-mvp` and D1 `jobsprache-db`: deployments, data checks, logs
 - **Firecrawl, Exa, Tavily**: research of technical German and Graubünden dialect sources; original external source material is stored as found
 
-Check what is actually connected with `ListConnectors` at the start of a session; if a needed connector is missing, say which one in one line instead of asking the owner to edit files. Bright Data is not a connector here: its key is a Worker secret (`BRIGHTDATA_API_KEY`) and it is reached only through the Mosaic Worker. Secret values are never printed or committed.
+Check what is actually connected with `ListConnectors` at the start of a session; if a needed connector is missing, say which one in one line instead of asking the owner to edit files. Secret values are never printed or committed.

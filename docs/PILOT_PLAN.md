@@ -4,7 +4,7 @@
 
 ## Pilot shape
 
-- Participants: up to ten learners, plus the Owner as administrator.
+- Participants: up to ten adult learners (20 to 60 years) from several countries, plus the Owner as administrator.
 - Duration: two weeks after all pre-pilot acceptance checks pass.
 - Platform: learner's own phone/tablet or laptop; Android Chrome and iOS Safari must be tested on real devices first.
 - Scope: ten workplace scenarios, turn-by-turn dialogue, lesson cards, FSRS repetition and feedback in English.
@@ -16,14 +16,15 @@
 1. Swiss privacy/legal checklist signed off; data locations and processor contracts approved.
 2. Learner information and consent notice published, including shared provider pool and third-party audio processing.
 3. Native Churerdeutsch speaker has reviewed the phrase set and reference recordings.
-4. Current and streaming voice modes tested on real Android/iOS devices, including interruption, reconnect and text fallback.
+4. The turn-by-turn voice mode tested on real Android/iOS devices, including interruption, reconnect and text fallback; streaming too if it is ever enabled.
 5. No open critical/high security, privacy or reliability defects.
 6. CI, quality gate and production health are green.
+7. The Gemini key pool is on the paid tier.
 
 ## Test sessions
 
 Each learner completes:
-- one baseline placement conversation;
+- one first conversation as a baseline (the app has no placement test);
 - at least three workplace scenarios (handover, safety/Not-Halt, technical fault);
 - two lesson/repetition sessions;
 - one ten-minute conversation, including at least one interruption and a recovery from a network interruption if the streaming prototype is enabled.

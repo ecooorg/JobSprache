@@ -2,6 +2,8 @@
 
 Status: prepared; listening and native-speaker scoring are still pending. This document records candidates and a reproducible comparison protocol. Prices were checked on 17 December 2026 and must be refreshed before a purchasing decision.
 
+**Availability:** the project keys give no access to a Gemini Live model (Owner, 2026-12-24). A Live candidate can be measured only with other access.
+
 ## Fixed phrase set
 
 `app/data/voice-eval.json` contains 20 clean German phrases, two per each of the ten scenarios. The same text, order, microphone setup and output device must be used for every candidate. Each phrase still needs an authentic Churerdeutsch reference recording and native-speaker review; no synthetic recording is labelled as a reference.
