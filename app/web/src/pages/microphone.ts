@@ -2,9 +2,9 @@
 // In the simulator nothing leaves the device; in live mode that sentence is sent as one recording.
 import { type RefObject, useEffect, useRef, useState } from "react";
 import { sendLog } from "../api.ts";
-import type { createSession } from "../lib/session.js";
-import { createVad } from "../lib/vad.js";
-import { toBase64Wav } from "../lib/wav.js";
+import type { createSession } from "../lib/session.ts";
+import { createVad } from "../lib/vad.ts";
+import { toBase64Wav } from "../lib/wav.ts";
 
 type Session = ReturnType<typeof createSession>;
 

@@ -3,9 +3,9 @@ import { acceptableReply, parseTurn } from "../src/dialogue";
 import { addLearner } from "../src/learners";
 import { connectionFromProtocols, consumeLiveTicket } from "../src/live-route";
 import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
-import { createLiveTransport } from "../web/src/lib/live-transport.js";
-import { createSession } from "../web/src/lib/session.js";
-import { encodeWav } from "../web/src/lib/wav.js";
+import { createLiveTransport } from "../web/src/lib/live-transport.ts";
+import { createSession } from "../web/src/lib/session.ts";
+import { encodeWav } from "../web/src/lib/wav.ts";
 import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
 

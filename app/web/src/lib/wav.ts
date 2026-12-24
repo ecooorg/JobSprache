@@ -1,9 +1,9 @@
 // Turns a browser recording into 16 kHz mono WAV, a format the voice service accepts.
 export const RATE = 16000;
 
-export function encodeWav(samples, rate = RATE) {
+export function encodeWav(samples: Float32Array, rate = RATE): Uint8Array {
   const view = new DataView(new ArrayBuffer(44 + samples.length * 2));
-  const text = (at, value) => {
+  const text = (at: number, value: string) => {
     for (let i = 0; i < value.length; i++) view.setUint8(at + i, value.charCodeAt(i));
   };
   text(0, "RIFF");
@@ -24,7 +24,7 @@ export function encodeWav(samples, rate = RATE) {
   return new Uint8Array(view.buffer);
 }
 
-export async function toBase64Wav(blob, context) {
+export async function toBase64Wav(blob: Blob, context: BaseAudioContext): Promise<string> {
   const decoded = await context.decodeAudioData(await blob.arrayBuffer());
   const offline = new OfflineAudioContext(1, Math.ceil(decoded.duration * RATE), RATE);
   const source = offline.createBufferSource();

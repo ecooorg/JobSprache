@@ -1,11 +1,24 @@
 // Conversation state machine, independent of the page and of the voice provider.
 // A transport has connect(), send(text or {audio}) -> reply text or {heard, reply}, and close().
+import type { Reply, Transport, TurnInput } from "./types.ts";
+
+export type State = "idle" | "connecting" | "listening" | "thinking" | "reconnecting" | "ended" | "error";
+
+export interface SessionOptions {
+  transport: Transport;
+  onState: (state: State) => void;
+  onMessage: (who: "you" | "coach", text: string) => void;
+  onEvent: (level: string, kind: string, message: string, ms?: number) => void;
+  timeoutMs?: number;
+  now?: () => number;
+}
+
 export const SESSION_LIMIT_MS = 10 * 60 * 1000;
 export const REPLY_TIMEOUT_MS = 8000;
 
-function withTimeout(promise, ms) {
-  let timer;
-  const timeout = new Promise((_, reject) => {
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
     timer = setTimeout(() => reject(new Error("timeout")), ms);
   });
   return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
@@ -18,18 +31,18 @@ export function createSession({
   onEvent,
   timeoutMs = REPLY_TIMEOUT_MS,
   now = () => performance.now(),
-}) {
-  let state = "idle";
+}: SessionOptions) {
+  let state: State = "idle";
   let generation = 0; // replies from an earlier session are ignored
-  let limitTimer;
-  let activeController;
+  let limitTimer: ReturnType<typeof setTimeout> | undefined;
+  let activeController: AbortController | undefined;
 
-  const set = (next) => {
+  const set = (next: State) => {
     state = next;
     onState(next);
   };
 
-  function end(next = "ended") {
+  function end(next: State = "ended") {
     generation++;
     clearTimeout(limitTimer);
     activeController?.abort();
@@ -38,7 +51,7 @@ export function createSession({
     set(next);
   }
 
-  async function invoke(operation) {
+  async function invoke<T>(operation: (signal: AbortSignal) => Promise<T>): Promise<T> {
     const controller = new AbortController();
     activeController = controller;
     try {
@@ -51,13 +64,13 @@ export function createSession({
     }
   }
 
-  async function request(text, id) {
+  async function request(text: TurnInput, id: number): Promise<Reply> {
     try {
       return await invoke((signal) => transport.send(text, { signal }));
     } catch (error) {
       // A wrong passphrase or a used-up cap will not get better by reconnecting.
-      if (id !== generation || error.fatal) throw error;
-      onEvent("warn", "talk.reconnect", error.message);
+      if (id !== generation || (error as { fatal?: boolean }).fatal) throw error;
+      onEvent("warn", "talk.reconnect", (error as Error).message);
       set("reconnecting");
       transport.close();
       await invoke((signal) => transport.connect({ signal }));
@@ -66,7 +79,7 @@ export function createSession({
     }
   }
 
-  async function turn(text) {
+  async function turn(text: TurnInput) {
     const id = generation;
     const started = now();
     onEvent("info", "talk.turn.start", "started", 0);
@@ -81,9 +94,9 @@ export function createSession({
       set("listening");
     } catch (error) {
       if (id !== generation) return;
-      onEvent("error", "talk.failed", error.message);
+      onEvent("error", "talk.failed", (error as Error).message);
       end("error");
-      onEvent("info", "talk.ended", error.message);
+      onEvent("info", "talk.ended", (error as Error).message);
     }
   }
 
@@ -99,7 +112,7 @@ export function createSession({
         await invoke((signal) => transport.connect({ signal }));
       } catch (error) {
         if (id !== generation) return;
-        onEvent("error", "talk.connect", error.message);
+        onEvent("error", "talk.connect", (error as Error).message);
         end("error");
         return;
       }
@@ -108,14 +121,14 @@ export function createSession({
       await turn("");
     },
     // Both return false when the session is not ready for a new turn.
-    async say(text) {
+    async say(text: string) {
       const clean = text.trim();
       if (state !== "listening" || !clean) return false;
       onMessage("you", clean);
       await turn(clean);
       return true;
     },
-    async sayAudio(audio) {
+    async sayAudio(audio: string) {
       if (state !== "listening" || !audio) return false;
       await turn({ audio });
       return true;

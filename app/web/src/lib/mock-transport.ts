@@ -1,15 +1,20 @@
+import type { Transport, TurnInput } from "./types.ts";
+
 // Scripted stand-in for the voice provider. It does not understand what was said.
-export function createMockTransport(scenario, { delayMs = 250, failures = 0 } = {}) {
+export function createMockTransport(
+  scenario: { opening: string; terms: string[] },
+  { delayMs = 250, failures = 0 } = {},
+): Transport {
   let turn = 0;
   let remaining = failures;
   let open = false;
-  const wait = () => new Promise((resolve) => setTimeout(resolve, delayMs));
+  const wait = () => new Promise<void>((resolve) => setTimeout(resolve, delayMs));
   return {
     async connect() {
       await wait();
       open = true;
     },
-    async send(text) {
+    async send(text: TurnInput) {
       await wait();
       if (!open) throw new Error("not_connected");
       if (text && remaining > 0) {
