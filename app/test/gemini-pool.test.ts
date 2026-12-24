@@ -87,6 +87,33 @@ describe("shared Gemini key rotation", () => {
   });
 });
 
+describe("key fallback limits", () => {
+  const keys = Array.from({ length: 10 }, (_, i) => ({ slot: `key_${i}`, key: `k${i}` }));
+  const run = async (reason: string) => {
+    let calls = 0;
+    await expect(withGeminiKeyFallback(keys, async () => {
+      calls++;
+      throw new Error(reason);
+    })).rejects.toThrow(reason);
+    return calls;
+  };
+
+  it("tries every key when the keys are refused or limited, and only two on other failures", async () => {
+    expect(await run("m: http_429")).toBe(10);
+    expect(await run("m: http_403")).toBe(10);
+    expect(await run("m: rejected_reply")).toBe(2);
+    expect(await run("m: http_503")).toBe(2);
+  });
+
+  it("gives up before the browser stops waiting", async () => {
+    const started = Date.now();
+    await expect(
+      withGeminiKeyFallback(keys, () => new Promise(() => {}), undefined, 30),
+    ).rejects.toThrow("deadline");
+    expect(Date.now() - started).toBeLessThan(1000);
+  });
+});
+
 describe("dialogue request budget", () => {
   it("keeps the generated reply budget compact for short spoken turns", () => {
     const body = requestBody({ system: "short", history: [], input: { text: "Hallo" } });

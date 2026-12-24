@@ -57,18 +57,39 @@ export async function nextGeminiKeys(
   return [...available, ...cooling];
 }
 
+// The browser waits 20 s for a reply, so the server must give up before that.
+export const REPLY_DEADLINE_MS = 16_000;
+// A refused or rate-limited key is the key's fault and the next one is tried at once. Any other
+// failure would most likely repeat, so only one more key is spent on it.
+const KEY_FAULT = /http_(401|403|429)/;
+const MAX_OTHER_FAILURES = 2;
+
+function before<T>(work: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error("deadline")), ms);
+  });
+  return Promise.race([work, limit]).finally(() => clearTimeout(timer));
+}
+
 export async function withGeminiKeyFallback<T>(
   keys: GeminiKey[],
   run: (key: string, slot: string) => Promise<T>,
   onFailure?: (slot: string, reason: string) => unknown,
+  deadlineMs = REPLY_DEADLINE_MS,
 ): Promise<{ value: T; slot: string }> {
   const failures: string[] = [];
+  const end = Date.now() + deadlineMs;
+  let others = 0;
   for (const entry of keys) {
+    const left = end - Date.now();
+    if (left <= 0 || others >= MAX_OTHER_FAILURES) break;
     try {
-      return { value: await run(entry.key, entry.slot), slot: entry.slot };
+      return { value: await before(run(entry.key, entry.slot), left), slot: entry.slot };
     } catch (error) {
       const reason = error instanceof Error ? error.message.slice(0, 120) : "error";
       failures.push(`${entry.slot}:${reason}`);
+      if (!KEY_FAULT.test(reason)) others++;
       try {
         await onFailure?.(entry.slot, reason);
       } catch {
