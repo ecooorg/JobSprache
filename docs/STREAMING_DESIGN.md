@@ -22,6 +22,7 @@ Status: implemented behind a server-side feature flag; disabled by default. The 
 
 ## Known limitations and acceptance gates
 
+- The project keys give no access to any Live model (Owner, 2026-12-24), so this path cannot run.
 - The live route has not yet completed an end-to-end production-key session test through Cloudflare Workers. The flag therefore remains off.
 - Physical Android/iOS microphone, speaker, Bluetooth and network interruption tests are pending.
 - Session resumption is implemented but has not been verified against a real Gemini Live session; reconnect may fail if the provider does not accept the handle for the selected project/key.

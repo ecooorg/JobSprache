@@ -10,6 +10,9 @@
 - To limit password guessing, D1 holds a shortened keyed hash of the network address with a counter per minute. Rows older than five minutes are deleted at later sign-ins; the table is not backed up.
 - The experimental streaming path (disabled by default) issues a 60-second single-use WebSocket ticket. Only a SHA-256 hash and expiry are stored in D1; the passphrase and Gemini API key are not stored in the ticket table. Live audio is forwarded to Gemini and not recorded by JobSprache; post-session transcripts are used in memory for feedback, while only corrections/progress are persisted.
 - Provider credentials are one shared pool for the Owner and all learners. There are no per-learner key assignments, provider quotas or budget partitions, including for future paid keys. Learning records remain separate by learner. Each learner is stored with a name chosen by the Owner and a password hash; the Owner sees every learner's progress and collected mistakes in the app, so the learner notice must say so.
+- Learners are adults aged 20 to 60 from several countries; the paid Gemini tier is taken before they start (Owner, 2026-12-24). The terms depend on where a learner is, not on citizenship.
+- The nightly backup copies learner names, progress and mistakes into the private GitHub repository and never removes earlier copies. Deleting learning data in the app does not remove it from those copies; the learner notice must say so.
+- Browser translation can send the page text, including a learner's mistakes, to the browser vendor.
 - The current Worker and D1 deployment must not be described as Swiss-hosted without evidence of actual data-location settings and provider processing locations.
 
 ## Data-location finding
@@ -29,7 +32,7 @@ Before making a Swiss-hosting claim:
 - Identify the data controller and publish a contact address.
 - Define the exact purpose and lawful basis for learner accounts, progress, corrections, speech input and diagnostics.
 - Give learners clear notice before collecting data: what is sent to which providers, purposes, locations, retention, deletion, and their rights.
-- Check whether any learners are minors and what consent/guardian requirements apply.
+- Only adults are planned; decide how this is assured.
 - Review whether a data protection impact assessment is required based on scale, sensitivity, new technology and risk.
 - Sign and review data-processing agreements with Cloudflare, Google and any chosen speech provider; review sub-processors, transfer mechanisms, security controls, breach notice, deletion, and model-training terms.
 - Verify the exact Google Gemini service and region used by the current API keys. Do not assume that a Google Cloud EU region or paid tier automatically applies to Google AI Studio API-key traffic.
@@ -47,7 +50,7 @@ Before making a Swiss-hosting claim:
 - [ ] D1 and model processing locations documented and acceptable.
 - [ ] Privacy notice and learner consent flow published.
 - [ ] Retention schedule and deletion test completed.
-- [ ] Learner age/guardian requirements resolved.
+- [ ] Adult-only participation assured.
 - [ ] Security review of learner passwords, shared credentials, logs and admin diagnostics completed.
 - [ ] Pilot data collection and opt-out procedure documented.
 

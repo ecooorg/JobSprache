@@ -7,13 +7,17 @@ const root = fileURLToPath(new URL("../../", import.meta.url));
 const docs = readdirSync(resolve(root, "docs")).filter((name) => name.endsWith(".md"));
 
 describe("documentation", () => {
-  it("lists every document in the README index", () => {
-    const readme = readFileSync(resolve(root, "README.md"), "utf8");
-    expect(docs.filter((name) => !readme.includes(`(docs/${name})`))).toEqual([]);
+  it("lists every document in the AGENTS.md map", () => {
+    const agents = readFileSync(resolve(root, "AGENTS.md"), "utf8");
+    expect(["NEXT.md", ...docs.map((name) => `docs/${name}`)].filter((file) => !agents.includes(`](${file})`))).toEqual([]);
+  });
+
+  it("has no README beside AGENTS.md", () => {
+    expect(existsSync(resolve(root, "README.md"))).toBe(false);
   });
 
   it("has no broken relative links", () => {
-    const broken = ["README.md", ...docs.map((name) => `docs/${name}`)].flatMap((file) =>
+    const broken = ["AGENTS.md", "NEXT.md", ...docs.map((name) => `docs/${name}`)].flatMap((file) =>
       [...readFileSync(resolve(root, file), "utf8").matchAll(/\]\((?![a-z]+:|#)([^)#]+)/g)]
         .filter(([, target]) => !existsSync(resolve(root, dirname(file), target)))
         .map(([, target]) => `${file}: ${target}`),
