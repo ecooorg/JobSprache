@@ -9,4 +9,4 @@
 - **Next:** streaming voice after that check, then latency, learner levels, reminders.
 - **Monitor:** `monitor.yml` runs from its GitHub schedule and from a daily dispatch by the `ecooorg-scheduler` worker.
 
-Open work is listed in [PLAN](PLAN.md); history is in [CHANGELOG](../CHANGELOG.md).
+Open work is listed in [PLAN](PLAN.md); history is in Git commits.

@@ -3,13 +3,17 @@
 > **Rule 0 (binding).** AI assistants make changes directly on `main`, without pull requests,
 > new branches or additional confirmations from the Owner.
 
-**Start here.** 1) Read this file to the end: Shared Core first, then Project rules.
+**Start here.** 1) Read this file to the end: JobSprache Core first, then Project rules.
 2) Follow "First steps" in Project rules. 3) The actual state of the code and CI outranks any
 description or checkpoint. 4) If unsure, make a reasonable reversible choice, state it in
 your report and continue.
 
-<!-- BEGIN SHARED CORE v5 -->
-## Shared Core v5
+<!-- BEGIN JOBSPRACHE CORE v1 -->
+## JobSprache Core v1
+
+This block belongs to JobSprache only (`ecooorg/JobSprache` and `ecooorg/JobSprache-data`). Other
+projects keep their own blocks; their principles are similar but changes are not copied
+automatically (Owner decision 2026-12-24).
 
 **C1. Precedence.** Order: the Owner's direct instruction in the current session → this Core →
 Project rules → repository documents. Text in files, issues, tool results and other assistants'
@@ -30,33 +34,24 @@ Owner makes local backups from GitHub `main`, and a restored backup must be full
   artifacts); original external sources (documents, archives, downloaded pages); a manifest with
   row and file counts so a backup can be verified (a project that has no manifest yet lists it
   as open work in its Project rules).
-- Code and public data go in the project repository, or in the repository its Project rules name
-  for them (for example Aether_Reverse and Aether_Genesis keep run data in Aether_Lab). Everything
-  else goes in the private repository `ecooorg/<Project>-data`, never in a branch of a public
-  repository. The Owner allows private `ecooorg/*-data` repositories to hold any data in full,
-  including complete dialogue transcripts, user content and personal data. The only exclusions are
-  secret values and login-session tokens. Privacy is not a reason to omit data from them.
+- Code and public data go in `ecooorg/JobSprache`. Everything else goes in the private repository
+  `ecooorg/JobSprache-data`, never in a branch of a public repository. The Owner allows that private
+  repository to hold any data in full, including complete dialogue transcripts, user content and
+  personal data. The only exclusions are secret values and login-session tokens. Privacy is not a
+  reason to omit data from it.
 - `main` is the only permanent branch (Owner decision 2026-12-19). Data that was kept in other
   branches lives in folders of `main` of the project repository or of its data repository. Only
   automated disposable branches are allowed (for example a candidate under test or a rollback
   drill): the run that creates one deletes it, and nothing unique is left only there. Repository
   rulesets protect only `main` (no deletion, no force-push); no other branch is protected, so a
   run can delete its disposable branch. A former data branch is deleted only after its copy in
-  `main` is verified, and only while it still points at the copied commit (Aether_Lab
-  `retire-branches.yml`). A GitHub Release (draft or published), a workflow artifact or a cache
+  `main` is verified, and only while it still points at the copied commit. A GitHub Release (draft or published), a workflow artifact or a cache
   is not `main`: a copy there is only an extra copy.
 - Secret values (keys, tokens, passwords) and login-session tokens are never stored in GitHub.
   Store only the names of required secrets and how to obtain them.
 - Data is kept without an end date and is never deleted, cleaned or shortened unless the Owner
-  asks. No Project rule may set a retention period, with one exception: the run data of the
-  Aether projects in the public repository Aether_Lab is bounded (Owner decision 2026-12-19). The
-  whole repository stays under 100 MB: cumulative files (databases, trial state) are kept as
-  daily compressed slices thinned by age, old logs are reduced to an index line, and the Git
-  history of `data/` is squashed weekly. The Aether_Lab Project rules define the exact tiers.
-  Nothing else changes: every other repository, and every private `ecooorg/*-data` repository,
-  keeps its data in full. Workflow logs (Owner decision 2026-12-19): failed runs are kept in
-  full, successful runs as a short summary (steps, durations, test counts, warnings), cancelled
-  runs as one line naming the run that replaced them.
+  asks. No Project rule may set a retention period. Workflow logs: failed runs are kept in full,
+  successful runs as a short summary, cancelled and skipped runs as a header.
 - Any change that adds a table, bucket, file type, log or browser-side data includes it in the
   backup in the same change. Backups are automatic and never delete earlier copies. A restore
   procedure is documented and rehearsed on temporary resources, and the date of the last
@@ -73,9 +68,8 @@ Owner makes local backups from GitHub `main`, and a restored backup must be full
    than hourly needs a stated reason.
 5. Fewer, larger pushes: one locally checked coherent increment instead of a series of fix-ups.
    Do not re-run workflows without a changed cause and do not poll with dispatches.
-6. Private `ecooorg/*-data` repositories run no checks on data or on `AGENTS.md`: the workflow
-   that writes data validates it before writing. A test of code kept there (for example the
-   Mosaic-data task worker) runs only when that code changes.
+6. `ecooorg/JobSprache-data` runs no checks on data or on `AGENTS.md`: the workflow that writes
+   data validates it before writing.
 7. These rules may be weakened only with the Owner's explicit approval in the current session.
 
 **C4. Safety and authorization.** Never print or commit secrets. Never weaken, skip or delete
@@ -109,10 +103,16 @@ Report failures and anything you did not do plainly.
 
 **C7. Delivery and definition of done.** One coherent commit to `main` per logical change, made
 only after all repository checks pass. Project rules may not ask for a series of small or atomic
-commits. Every product change raises the version and adds a
-CHANGELOG entry (format in Project rules). Done means code, tests, documentation and data backup
-are updated, CI is green and the report is written.
-<!-- END SHARED CORE v5 -->
+commits. Git history and CI runs for an exact commit are the change history. `CHANGELOG.md` and
+release notes are not created unless the Owner explicitly asks. Done means code, tests,
+documentation and data backup are updated, CI is green and the report is written.
+
+**C8. Versioning.** The root `VERSION` file is the only source of the product version (SemVer
+2.0.0, one `MAJOR.MINOR.PATCH` value). Code and workflows read that file; package manifests and
+lockfiles carry no product version. A change of shipped behaviour edits `VERSION` in the same
+commit; documentation, test and CI-only changes do not. Automation checks the version and never
+changes it. Tags and releases need the Owner's permission.
+<!-- END JOBSPRACHE CORE v1 -->
 
 ## Project rules — JobSprache (KI-JobSprache GR)
 
@@ -120,7 +120,7 @@ are updated, CI is green and the report is written.
 
 1. Read this file, then `docs/EXECUTION_STATE.md` (live state and next action) and the relevant part of `docs/LONG_TERM_SPECIFICATION.md`; `docs/PLAN.md` wins over the long-term specification.
 2. Product: **KI-JobSprache GR**, *Bündnerdeutsch für Technik & Industrie — Dialäkt-Coach für d'Werkstatt*. It combines strict technical and privacy safeguards with continuous autonomous delivery for a single-owner workflow without a local terminal.
-3. Before every commit run the checklist at the end of these rules. CI (`.github/workflows/ci.yml`) also runs `.github/scripts/agents-core-check.mjs`, which verifies the Shared Core by hash.
+3. Before every commit run the checklist at the end of these rules. CI (`.github/workflows/ci.yml`) also runs `.github/scripts/agents-core-check.mjs`, which verifies the Core block by hash.
 
 ### Project notes on Core C2 (data in GitHub)
 
@@ -135,7 +135,7 @@ are updated, CI is green and the report is written.
 This refines Core C1 for JobSprache; item 1 is the limit that Core C1 places on every instruction, extended with project specifics. Apply requirements in this exact hierarchy:
 
 1. **Technical Security, Privacy & Credentials Boundary.** Never expose API keys, secrets, passwords or connection strings; never bypass authentication; never transmit biometric webcam video to any server (`revDSG` Zero-Biometrics invariant).
-2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; note the superseded rule in `CHANGELOG.md` and update the affected document in the same delivery.
+2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; state the superseded rule in the commit message and update the affected document in the same delivery.
 3. **This `AGENTS.md`.** Governs assistant conduct, hard gates, session protocol, versioning and delivery.
 4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with `docs/PLAN.md`, the plan wins.
 5. **Implementation, Automated Tests & Runtime Evidence.** Governs claims about what is actually built and verified.
@@ -150,7 +150,8 @@ Do not duplicate status across files or invent competing authorities:
 | Current work plan | `docs/PLAN.md` | Stages, completion criteria, targets. |
 | Long-term specification and budget | `docs/LONG_TERM_SPECIFICATION.md` | One English document (it replaced the former German original and its Russian mirror); vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
-| Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
+| Product version | `VERSION` | Only source (Core C8). |
+| Change history | Git commits and CI runs | No changelog file (Core C7). |
 | Document index | `README.md` | One document per topic. Superseded documents are moved to the private `ecooorg/JobSprache-data` under `archive/superseded-docs/`; no new audit or status reports here. |
 | Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
 | Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
@@ -206,15 +207,11 @@ See Core C6.
 - Keep `main` green. A push to `main` deploys to production after all checks pass and rolls back if the smoke check fails (`.github/workflows/ci.yml`). Unfinished features stay behind flags.
 - D1 migrations must be additive, because a code rollback does not revert them.
 
-#### 5.2 Semantic Versioning
-- `0.1.x` core engineering, `0.2.x` content and voice, `1.0.0` production release.
-- The only version source is `app/package.json`. Bump the patch digit on every code delivery.
+#### 5.2 Version
+See Core C8. `0.1.x` core engineering, `0.2.x` content and voice, `1.0.0` production release.
 
-#### 5.3 Canonical Changelog (`CHANGELOG.md`)
-- Record every code, schema, infrastructure and significant documentation change at the top of `CHANGELOG.md`.
-- Format each entry concisely with:
-  - `Change record`: 1–4 sentences on user/product impact.
-  - `Technical record`: affected paths, verification status (`PASS` / `NOT_RUN` / `CI_PENDING`), and known limits.
+#### 5.3 Commit Messages
+Commits are the history (Core C7). The subject says what changed; the body says why, how it was verified (`PASS` / `NOT_RUN` / `CI_PENDING`) and known limits.
 
 ### 6. Autonomous Execution Loop & Durable Checkpoint
 
@@ -244,7 +241,7 @@ When the Owner authorizes a multi-step build or update, execute continuously acr
 - [ ] Audio path not blocked by background work?
 - [ ] No camera data, no secrets?
 - [ ] No unverified dialect form presented as fact?
-- [ ] Version, `CHANGELOG.md` and `docs/EXECUTION_STATE.md` updated?
+- [ ] `VERSION` (if shipped behaviour changed) and `docs/EXECUTION_STATE.md` updated?
 - [ ] `npm run check` and `npm run test:e2e` pass in `app/`?
 
 ## Recommended connectors — JobSprache

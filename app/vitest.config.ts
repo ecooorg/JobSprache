@@ -1,2 +1,4 @@
 import { defineConfig } from "vitest/config";
-export default defineConfig({ test: { include: ["test/**/*.test.ts"], root: "." } });
+import { versionText } from "./version-plugin.ts";
+
+export default defineConfig({ plugins: [versionText], test: { include: ["test/**/*.test.ts"], root: "." } });

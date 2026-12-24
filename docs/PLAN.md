@@ -12,7 +12,7 @@ Approved by the Owner on 2026-12-17. Priorities: full functionality, reliable al
 
 ## Stages
 
-Current versions and measurements are in [EXECUTION_STATE](EXECUTION_STATE.md) and [CHANGELOG](../CHANGELOG.md).
+Current versions and measurements are in [EXECUTION_STATE](EXECUTION_STATE.md) and the Git history.
 
 | # | Stage | Built | Open engineering work |
 |---|---|---|---|

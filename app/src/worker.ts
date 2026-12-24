@@ -1,5 +1,5 @@
 import scenarios from "../data/scenarios.json";
-import pkg from "../package.json";
+import versionFile from "../../VERSION";
 import { sameSecret } from "./access";
 import { analyzeRoute } from "./analysis-route";
 import { crossOrigin, preflight, sameOrAllowed, withCors } from "./cors";
@@ -35,7 +35,7 @@ export interface Env {
   LIVE_VOICE_MODEL?: string;
 }
 
-const VERSION: string = pkg.version;
+const VERSION = versionFile.trim();
 
 async function getLearners(request: Request, env: Env): Promise<Response> {
   if (!isLive(env)) return json({ error: "not_configured" }, 503);

@@ -5,6 +5,12 @@ main = "src/worker.ts"
 compatibility_date = "2026-12-01"
 workers_dev = true
 
+# The product version is the repository root VERSION file, bundled as text.
+[[rules]]
+type = "Text"
+globs = ["**/VERSION"]
+fallthrough = true
+
 [assets]
 directory = "./dist"
 binding = "ASSETS"

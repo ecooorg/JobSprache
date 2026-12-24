@@ -45,11 +45,11 @@ jobs:
 
       - name: Required documents exist
         run: |
-          for f in README.md AGENTS.md CHANGELOG.md docs/PLAN.md docs/EXECUTION_STATE.md; do
+          for f in README.md AGENTS.md VERSION docs/PLAN.md docs/EXECUTION_STATE.md; do
             [ -f "$f" ] || { echo "ERROR: missing $f"; exit 1; }
           done
 
-      - name: AGENTS.md Shared Core check
+      - name: AGENTS.md Core check
         run: node .github/scripts/agents-core-check.mjs AGENTS.md
 
       - name: Privacy gate (no camera or screen capture in the app)

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { DAILY_EVENT_CAP, PUBLIC_DAILY_EVENT_CAP, insertEvent, scrub } from "../src/diag";
-import pkg from "../package.json";
+import versionFile from "../../VERSION";
 import worker, { type Env } from "../src/worker";
 import { testDb } from "./d1";
 
@@ -19,7 +19,7 @@ describe("health", () => {
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({
       ok: true,
-      version: pkg.version,
+      version: versionFile.trim(),
       commit: "abc",
       mode: "mock",
       checks: { database: "ok" },

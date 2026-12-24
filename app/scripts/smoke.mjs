@@ -2,7 +2,7 @@
 import { readFileSync } from "node:fs";
 
 const [base, commit] = process.argv.slice(2);
-const { version } = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
+const version = readFileSync(new URL("../../VERSION", import.meta.url), "utf8").trim();
 
 async function check() {
   const get = (path) => fetch(new URL(path, base), { signal: AbortSignal.timeout(10_000), cache: "no-store" });
