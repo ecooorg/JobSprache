@@ -1,6 +1,6 @@
 // Offline shell: the network always wins; the cache only serves pages when there is no connection.
 // Nothing under /api/ is ever cached.
-const CACHE = "shell";
+const CACHE = "jobsprache-shell";
 
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", (event) => event.waitUntil(self.clients.claim()));

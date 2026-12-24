@@ -1,14 +1,15 @@
 {
   "name": "jobsprache-mvp",
-  "version": "0.7.10",
+  "version": "0.7.11",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "lint": "biome lint src test e2e public scripts",
+    "build": "vite build",
+    "dev": "vite build && wrangler dev",
+    "deploy": "vite build && wrangler deploy",
+    "lint": "biome lint src test e2e public web scripts",
     "eval": "vitest run --config vitest.eval.config.ts",
     "gemini:check": "node --experimental-strip-types scripts/check-gemini.ts",
     "test:e2e": "playwright test",
@@ -21,11 +22,17 @@
     "@cloudflare/workers-types": "^5.20261216.1",
     "@playwright/test": "^1.63.0",
     "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "typescript": "^5.9.3",
+    "vite": "^8.4.6",
     "vitest": "^5.1.2",
     "wrangler": "^4.175.0"
   },
   "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "ts-fsrs": "^6.0.1"
   }
 }

@@ -11,9 +11,14 @@ async function check() {
   if (commit && (health.commit !== commit || health.version !== version)) {
     throw new Error(`expected ${version}/${commit}, got ${health.version}/${health.commit}`);
   }
-  for (const path of ["/", "/diag.html", "/talk.html", "/app.js", "/diag.js", "/talk.js", "/session.js", "/live-transport.js", "/wav.js", "/learners.html", "/learners.js", "/study.html", "/study.js", "/code.js", "/manifest.webmanifest", "/sw.js", "/icon-192.png", "/api/scenarios"]) {
+  for (const path of ["/", "/diag.html", "/diag.js", "/learners.html", "/learners.js", "/stream.html", "/stream.js", "/code.js", "/log.js", "/style.css", "/manifest.webmanifest", "/sw.js", "/icon-192.png", "/api/scenarios"]) {
     const res = await get(path);
     if (!res.ok) throw new Error(`${path} returned ${res.status}`);
+  }
+  // The app's scripts and styles carry content hashes, so they are read from the page.
+  const page = await (await get("/")).text();
+  for (const [, path] of page.matchAll(/(?:src|href)="(\/assets\/[^"]+)"/g)) {
+    if (!(await get(path)).ok) throw new Error(`${path} is missing`);
   }
 }
 

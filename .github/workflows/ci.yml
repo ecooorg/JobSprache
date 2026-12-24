@@ -54,7 +54,7 @@ jobs:
 
       - name: Privacy gate (no camera or screen capture in the app)
         run: |
-          if grep -rnwiE "video|mediapipe|face_mesh|getDisplayMedia" app/src app/public; then
+          if grep -rnwiE "video|mediapipe|face_mesh|getDisplayMedia" app/src app/public app/web; then
             echo "PRIVACY VIOLATION: the app must stay audio-only."
             exit 1
           fi
@@ -120,7 +120,12 @@ jobs:
             npx playwright install --with-deps chromium
           fi
       - run: npm run test:e2e
-      - run: npx wrangler deploy --dry-run
+      - run: npm run build && npx wrangler deploy --dry-run
+      # The GitHub Pages build must also work before anything is deployed.
+      - run: npm run build
+        env:
+          PAGES_BASE: /JobSprache/
+          VITE_API_URL: https://jobsprache-mvp.ecooorg.workers.dev
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: failure()
         with:
@@ -232,6 +237,9 @@ jobs:
       - name: Apply database migrations
         if: steps.token.outputs.present == 'true'
         run: npx wrangler d1 migrations apply jobsprache-db --remote
+      - name: Build the web app
+        if: steps.token.outputs.present == 'true'
+        run: npm run build
       - name: Deploy
         id: deploy
         if: steps.token.outputs.present == 'true'
@@ -286,3 +294,53 @@ jobs:
       - name: Roll back
         if: failure() && steps.deploy.outcome == 'success'
         run: npx wrangler rollback --yes --message "Smoke check failed for $GITHUB_SHA"
+
+  # The same web app on GitHub Pages, calling the Worker. Published only after the Worker is verified.
+  pages:
+    name: Publish to GitHub Pages
+    needs: [gates, deploy]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.gates.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - run: npm run build
+        env:
+          PAGES_BASE: /JobSprache/
+          VITE_API_URL: https://jobsprache-mvp.ecooorg.workers.dev
+      - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        with:
+          path: app/dist
+      - id: pages
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
+      - name: Verify the published page
+        working-directory: ${{ github.workspace }}
+        env:
+          PAGE: ${{ steps.pages.outputs.page_url }}
+        run: |
+          for attempt in 1 2 3 4 5 6; do
+            curl -fsS "$PAGE" | grep -q "JobSprache GR" && exit 0
+            sleep 10
+          done
+          echo "::error::$PAGE does not serve the app"
+          exit 1

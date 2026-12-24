@@ -4,6 +4,7 @@ import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
 import { cascade, type Turn, withRetry } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
+import { languageName } from "./languages";
 import { nextGeminiKeys, withGeminiKeyFallback } from "./learners";
 import { claimSession, releaseSessionClaim, saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
@@ -16,7 +17,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (learner instanceof Response) return learner;
   const body = await readJson(request, url, MAX_BYTES);
   if (body instanceof Response) return body;
-  const { sessionId, scenarioId, history } = body as Record<string, unknown>;
+  const { sessionId, scenarioId, history, lang } = body as Record<string, unknown>;
   const scenario = scenarios.find((s) => s.id === scenarioId);
   const valid =
     Array.isArray(history) &&
@@ -45,7 +46,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
       (key, slot) =>
         analyse(key, models, scenario, turns, undefined, 5000, (model, ms) =>
           insertEvent(env.DB as D1Database, { level: "info", kind: "analysis.model", message: `${slot}|${model}`, value_ms: ms }, version),
-        ),
+        languageName(lang)),
       (slot, reason) =>
         insertEvent(env.DB as D1Database, { level: "warn", kind: "analysis.key_error", message: `${slot}|${reason}`, value_ms: null }, version),
     );

@@ -9,3 +9,6 @@ playwright-report/
 # Importer sources live in the private ecooorg/JobSprache-data (sources/).
 app/data/sources/
 .private-data/
+
+# Web app build output
+app/dist/

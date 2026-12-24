@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.11] - 2026-12-24
+### Change record
+New interface from the Owner-approved mockups: Today, Practice, Lessons, Dictionary, Progress and Admin. New: dictionary search, hands-free mode, repeat and slower playback, translation of coach replies, and a choice of the language for translations and feedback (interface stays English; dictionary and lesson prompts stay Russian as in the source). Also published at https://ecooorg.github.io/JobSprache/ with the Worker as API.
+### Technical record
+React + Vite + TypeScript in `app/web/`, built to `app/dist/` (served by the Worker) and, with `PAGES_BASE` and `VITE_API_URL`, for GitHub Pages (new `pages` job after the verified deploy). Worker: `/api/translate`, `/api/dictionary`, `lang` on `/api/analyze`, `practised` in progress, CORS for `https://ecooorg.github.io` only, on app routes only. Old `talk`, `study` and home pages removed; diagnostics, access codes and streaming voice stay as Worker pages. Privacy gate now also scans `app/web`. Local lint, types, 90 unit tests, 39 browser tests: PASS. Real microphone and live provider on the Owner's device: NOT_RUN. CI_PENDING.
+
 ## [0.7.10] - 2026-12-24
 ### Change record
 The two importer source documents are no longer in the public repository (Owner decision 2026-12-24). They are kept in the private `ecooorg/JobSprache-data` under `sources/`. Generated files (`lexicon.json`, `review.html`) and the Git history still contain their content.

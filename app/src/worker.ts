@@ -2,10 +2,12 @@ import scenarios from "../data/scenarios.json";
 import pkg from "../package.json";
 import { sameSecret } from "./access";
 import { analyzeRoute } from "./analysis-route";
+import { crossOrigin, preflight, sameOrAllowed, withCors } from "./cors";
 import { insertEvent, MAX_BODY_BYTES, parseEvent, summary } from "./diag";
 import { liveRoute, liveTicketRoute } from "./live-route";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
+import { translateRoute } from "./translate";
 import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readBody, readJson } from "./http";
 import { accessCode, coolGeminiKey, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
@@ -73,7 +75,7 @@ async function health(env: Env) {
 async function postLog(request: Request, env: Env, url: URL): Promise<Response> {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+  if (!sameOrAllowed(origin, url)) return json({ error: "forbidden" }, 403);
   if (!env.DB) return json({ error: "no_database" }, 503);
   // public and unauthenticated: limit per address before any body is read, then read at most MAX_BODY_BYTES
   if (env.LOG_LIMIT) {
@@ -146,39 +148,45 @@ export default {
   async fetch(request: Request, env: Env, ctx?: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
     if (!url.pathname.startsWith("/api/")) return env.ASSETS.fetch(request);
-    try {
-      if (url.pathname === "/api/live-ticket") return await liveTicketRoute(request, env, url);
-      if (url.pathname === "/api/live") return await liveRoute(request, env, url, VERSION);
-      if (url.pathname === "/api/health") {
-        const report = await health(env);
-        return json(report, report.ok ? 200 : 503);
-      }
-      if (url.pathname === "/api/scenarios") return json(scenarios);
-      if (url.pathname === "/api/analyze") return await analyzeRoute(request, env, url, VERSION);
-      if (url.pathname === "/api/turn") return await postTurn(request, env, url, ctx);
-      if (url.pathname === "/api/learners") return await getLearners(request, env);
-      const study = await studyRoute(request, env, url);
-      if (study) return study;
-      if (url.pathname === "/api/log") return await postLog(request, env, url);
-      if (url.pathname === "/api/diag") {
-        // Open while nothing paid is connected; afterwards it needs a key.
-        if (isLive(env)) {
-          const given = await givenSecret(request, env, "x-diag-key");
-          if (given instanceof Response) return given;
-          let allowed = false;
-          for (const secret of [env.DIAG_KEY, env.APP_PASSPHRASE]) {
-            if (secret && (await sameSecret(given, secret))) allowed = true;
-          }
-          if (!allowed) return json({ error: "unauthorized" }, 401);
-        }
-        const report = await health(env);
-        const events = env.DB && report.ok ? await summary(env.DB) : null;
-        return json({ health: report, events });
-      }
-      return json({ error: "not_found" }, 404);
-    } catch (error) {
-      console.error(url.pathname, error);
-      return json({ error: "internal" }, 500);
-    }
+    if (!crossOrigin(request, url)) return route(request, env, url, ctx);
+    return request.method === "OPTIONS" ? preflight() : withCors(await route(request, env, url, ctx));
   },
 };
+
+async function route(request: Request, env: Env, url: URL, ctx?: ExecutionContext): Promise<Response> {
+  try {
+    if (url.pathname === "/api/live-ticket") return await liveTicketRoute(request, env, url);
+    if (url.pathname === "/api/live") return await liveRoute(request, env, url, VERSION);
+    if (url.pathname === "/api/health") {
+      const report = await health(env);
+      return json(report, report.ok ? 200 : 503);
+    }
+    if (url.pathname === "/api/scenarios") return json(scenarios);
+    if (url.pathname === "/api/analyze") return await analyzeRoute(request, env, url, VERSION);
+    if (url.pathname === "/api/translate") return await translateRoute(request, env, url, VERSION);
+    if (url.pathname === "/api/turn") return await postTurn(request, env, url, ctx);
+    if (url.pathname === "/api/learners") return await getLearners(request, env);
+    const study = await studyRoute(request, env, url);
+    if (study) return study;
+    if (url.pathname === "/api/log") return await postLog(request, env, url);
+    if (url.pathname === "/api/diag") {
+      // Open while nothing paid is connected; afterwards it needs a key.
+      if (isLive(env)) {
+        const given = await givenSecret(request, env, "x-diag-key");
+        if (given instanceof Response) return given;
+        let allowed = false;
+        for (const secret of [env.DIAG_KEY, env.APP_PASSPHRASE]) {
+          if (secret && (await sameSecret(given, secret))) allowed = true;
+        }
+        if (!allowed) return json({ error: "unauthorized" }, 401);
+      }
+      const report = await health(env);
+      const events = env.DB && report.ok ? await summary(env.DB) : null;
+      return json({ health: report, events });
+    }
+    return json({ error: "not_found" }, 404);
+  } catch (error) {
+    console.error(url.pathname, error);
+    return json({ error: "internal" }, 500);
+  }
+}

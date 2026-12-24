@@ -180,7 +180,7 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 ### 4. Repository Layout & Language Conventions
 
 ```text
-app/        Cloudflare Worker, static PWA, D1 migrations, tests, scripts; data/sources/ (not tracked) feeds the importer
+app/        Cloudflare Worker, web app (web/, also on GitHub Pages), D1 migrations, tests, scripts; data/sources/ (not tracked) feeds the importer
 docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term specification
 .github/    CI with automatic deployment and daily monitor
             (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs are under `sources/` there as well)
@@ -189,7 +189,7 @@ docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term
 #### Language & Encoding Rules
 - UTF-8 everywhere; keep umlauts and dialect spellings verbatim.
 - **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md`.
-- **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation (Owner decision 2026-12-19): they may be in the learner's language, set in code (currently Russian). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
+- **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation (Owner decision 2026-12-19): they may be in the learner's language, chosen by the learner in the app (Russian if none). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
 - **Replies to the Owner:** the language the Owner writes in (Core C6).
 - **Original source material** (for example the glossary and learning books used by the importer) may be in any language and is stored as found (Core C6).
 

@@ -96,7 +96,13 @@ export async function progress(db: D1Database, learner: number, now = new Date()
     .prepare("SELECT COUNT(*) AS n, SUM(rating > 1) AS good FROM reviews WHERE learner = ?1 AND ts >= ?2")
     .bind(learner, week)
     .first<{ n: number; good: number | null }>();
-  return { topics, week: { reviews: recent?.n ?? 0, remembered: recent?.good ?? 0 }, next: await nextScenario(db, learner) };
+  const done = await db.prepare("SELECT COUNT(DISTINCT scenario) AS n FROM sessions WHERE learner = ?1").bind(learner).first<{ n: number }>();
+  return {
+    topics,
+    week: { reviews: recent?.n ?? 0, remembered: recent?.good ?? 0 },
+    next: await nextScenario(db, learner),
+    practised: done?.n ?? 0,
+  };
 }
 
 export async function forget(db: D1Database, learner: number): Promise<void> {
