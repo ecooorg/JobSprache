@@ -1,6 +1,6 @@
 # Nightly copy of the database into the private repository ecooorg/JobSprache-data (Core C2).
 # This repository is public: the log shows table names and row counts only.
-name: Back up the database
+name: Back up the database and logs
 
 on:
   schedule:
@@ -61,4 +61,45 @@ jobs:
             git pull -q --rebase origin main
           done
           echo "::error title=Backup not saved::JOBSPRACHE_DATA_TOKEN needs Contents: Read and write"
+          exit 1
+
+  # Core C2: workflow logs are kept too, after the database job so that only one job writes at a time.
+  logs:
+    needs: backup
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - name: Check out the private data repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ecooorg/JobSprache-data
+          ref: main
+          path: private-data
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
+      - name: Copy the logs of completed runs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node app/scripts/log-archive.mjs private-data/logs
+      - name: Commit the logs
+        working-directory: private-data
+        run: |
+          git add -f logs
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data: workflow logs"
+          for attempt in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase origin main
+          done
           exit 1
