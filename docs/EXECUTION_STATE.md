@@ -1,6 +1,6 @@
 # Execution state
 
-- **Status:** `IN_PROGRESS` — 0.7.11 new interface on the Worker and GitHub Pages with translation, dictionary and hands-free mode (CI_PENDING; Owner-device voice check NOT_RUN). Next: D1 backup to the private data repository with restore rehearsal, then streaming voice, latency, learner levels, reminders.
+- **Status:** `IN_PROGRESS` — 0.7.12 adds the nightly D1 backup (first run and D1 rehearsal CI_PENDING). 0.7.11 is deployed; Owner-device voice check NOT_RUN. Next: streaming voice after the Owner-device check, latency, learner levels, reminders.
 - **Deployed application version:** `0.7.8` (GitHub Actions run `50242847418` PASS incl. D1 migration, deploy and production smoke; source commit `00d50f5b9ae659ce22699b874129a2cc1c4c2d12`; redeployed unchanged by run `50248985935`, 2026-12-18)
 - **Next candidate:** none scheduled. The daily production monitor (`monitor.yml`) is dispatched at 05:50 UTC by the `ecooorg-scheduler` Cloudflare worker, because GitHub never fired its cron.
 - **Production Worker:** `jobsprache-mvp` at https://jobsprache-mvp.ecooorg.workers.dev

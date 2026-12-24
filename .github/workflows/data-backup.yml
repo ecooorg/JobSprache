@@ -1,0 +1,64 @@
+# Nightly copy of the database into the private repository ecooorg/JobSprache-data (Core C2).
+# This repository is public: the log shows table names and row counts only.
+name: Back up the database
+
+on:
+  schedule:
+    - cron: "23 1 * * *"
+  workflow_dispatch:
+    inputs:
+      rehearse_d1:
+        description: Also restore into a temporary D1 database and verify it
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-backup
+  cancel-in-progress: false
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: "24"
+      - name: Check out the private data repository
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ecooorg/JobSprache-data
+          ref: main
+          path: private-data
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
+      - name: Export the database
+        run: node app/scripts/data-backup.mjs private-data/backup
+      - name: Verify that the files restore
+        run: node app/scripts/data-restore.mjs private-data/backup memory
+      - name: Rehearse a restore into a temporary D1 database
+        if: ${{ inputs.rehearse_d1 }}
+        run: |
+          node app/scripts/data-restore.mjs private-data/backup temporary-d1
+          date -u +'{"lastD1Rehearsal":"%Y-%m-%dT%H:%M:%SZ"}' > private-data/backup/rehearsal.json
+      - name: Commit the backup
+        working-directory: private-data
+        run: |
+          git add -f backup
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "data: backup of the D1 database"
+          for attempt in 1 2 3; do
+            if git push -q origin HEAD:main; then exit 0; fi
+            git pull -q --rebase origin main
+          done
+          echo "::error title=Backup not saved::JOBSPRACHE_DATA_TOKEN needs Contents: Read and write"
+          exit 1

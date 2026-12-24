@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.12] - 2026-12-24
+### Change record
+The database is now copied every night into the private `ecooorg/JobSprache-data`, and each copy is checked by restoring it. The daily monitor reports a missing or old copy. The delete-data confirmation says that the Owner's backups keep earlier copies.
+### Technical record
+`.github/workflows/data-backup.yml`, `app/scripts/{data-backup,data-restore,backup-lib,cloudflare-d1}.mjs`, `app/test/backup.test.ts`, backup age check in `monitor.yml`. Needs `JOBSPRACHE_DATA_TOKEN` with Contents write. First production run and D1 rehearsal: CI_PENDING.
+
 ## [0.7.11] - 2026-12-24
 ### Change record
 New interface from the Owner-approved mockups: Today, Practice, Lessons, Dictionary, Progress and Admin. New: dictionary search, hands-free mode, repeat and slower playback, translation of coach replies, and a choice of the language for translations and feedback (interface stays English; dictionary and lesson prompts stay Russian as in the source). Also published at https://ecooorg.github.io/JobSprache/ with the Worker as API.
