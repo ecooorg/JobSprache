@@ -4,7 +4,7 @@
 ### Change record
 The database is now copied every night into the private `ecooorg/JobSprache-data`, and each copy is checked by restoring it. The daily monitor reports a missing or old copy. The delete-data confirmation says that the Owner's backups keep earlier copies.
 ### Technical record
-`.github/workflows/data-backup.yml`, `app/scripts/{data-backup,data-restore,backup-lib,cloudflare-d1}.mjs`, `app/test/backup.test.ts`, backup age check in `monitor.yml`. Needs `JOBSPRACHE_DATA_TOKEN` with Contents write. First production run and D1 rehearsal: CI_PENDING.
+`.github/workflows/data-backup.yml`, `app/scripts/{data-backup,data-restore,backup-lib,cloudflare-d1}.mjs`, `app/test/backup.test.ts`, backup age check in `monitor.yml`. Needs `JOBSPRACHE_DATA_TOKEN` with Contents write. First production run and D1 rehearsal: PASS (run `51646681674`). The first CI run failed because the browser tests shared one diagnostic rate limit; tests not about the log now answer it locally (`app/e2e/quiet-test.ts`). CI_PENDING.
 
 ## [0.7.11] - 2026-12-24
 ### Change record
