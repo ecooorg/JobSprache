@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { coolGeminiKey, GEMINI_AUTH_COOLDOWN_MS, GEMINI_RATE_LIMIT_COOLDOWN_MS, nextGeminiKeys, withGeminiKeyFallback } from "../src/learners";
+import { coolGeminiKey, GEMINI_AUTH_COOLDOWN_MS, GEMINI_RATE_LIMIT_COOLDOWN_MS, nextGeminiKeys, withGeminiKeyFallback } from "../src/keys";
 import { testDb } from "./d1";
 import { askModels, requestBody } from "../src/gemini";
 

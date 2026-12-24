@@ -27,6 +27,14 @@ export function cascade(list: string | undefined): string[] {
   return (list ?? "").split(",").map((m) => m.trim()).filter(Boolean);
 }
 
+// The only models the project's keys can use (Owner, 2026-12-24).
+export const MODELS = ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"];
+
+export const modelsFrom = (list: string | undefined) => {
+  const configured = cascade(list);
+  return withRetry(configured.length ? configured : MODELS);
+};
+
 export function requestBody({ system, history, input }: TurnRequest) {
   const last =
     "text" in input ? [{ text: input.text }] : [{ inlineData: { mimeType: "audio/wav", data: input.audio } }];

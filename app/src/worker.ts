@@ -8,9 +8,10 @@ import { liveRoute, liveTicketRoute } from "./live-route";
 import { acceptableReply, MAX_TURN_BYTES, parseTurn } from "./dialogue";
 import { studyRoute } from "./study-routes";
 import { translateRoute } from "./translate";
-import { askGemini, cascade, HEDGE_MS, withRetry } from "./gemini";
+import { askGemini, HEDGE_MS, modelsFrom } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readBody, readJson } from "./http";
-import { accessCode, coolGeminiKey, GEMINI_KEY_SLOTS, LEARNER_COUNT, nextGeminiKeys, withGeminiKeyFallback } from "./learners";
+import { accessCode, LEARNER_COUNT } from "./learners";
+import { poolSize as configuredKeys, withKeyPool } from "./pool";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -42,8 +43,7 @@ async function getLearners(request: Request, env: Env): Promise<Response> {
   const learner = await learnerOf(request, env);
   if (learner instanceof Response) return learner;
   if (learner !== 0) return json({ error: "unauthorized" }, 401);
-  const poolSize = ["GEMINI_API_KEY", ...Array.from({ length: GEMINI_KEY_SLOTS - 1 }, (_, i) => `GEMINI_API_KEY_${i + 1}`)]
-    .filter((name) => Boolean(env[name as keyof Env])).length;
+  const poolSize = configuredKeys(env);
   const list = [];
   for (let n = 1; n <= LEARNER_COUNT; n++) {
     const code = await accessCode(env.APP_PASSPHRASE as string, n);
@@ -107,29 +107,22 @@ async function postTurn(request: Request, env: Env, url: URL, ctx?: ExecutionCon
   const turn = parseTurn(data);
   if (!turn) return json({ error: "bad_turn" }, 400);
   if (!env.DB) return json({ error: "no_database" }, 503);
-  const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
-  if (!keys.length) return json({ error: "no_key" }, 503);
+  const db = env.DB;
   try {
     const started = Date.now();
-    const configured = cascade(env.MODEL_CASCADE_STRONG);
-    const models = withRetry(configured.length ? configured : ["gemini-3.1-flash-lite", "gemini-3.5-flash-lite"]);
-    const rotated = await withGeminiKeyFallback(
-      keys,
-      (key, slot) =>
-        askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS, (model, attemptMs, outcome) => {
-          const logged = insertEvent(env.DB as D1Database, {
-            level: outcome === "success" ? "info" : "warn",
-            kind: "turn.attempt",
-            message: `${slot}|${model}|${outcome}`,
-            value_ms: attemptMs,
-          }, VERSION).catch(() => false);
-          if (ctx) ctx.waitUntil(logged);
-        }),
-      async (slot, reason) => {
-        await coolGeminiKey(env.DB as D1Database, slot, reason);
-        await insertEvent(env.DB as D1Database, { level: "warn", kind: "turn.key_error", message: `${slot}|${reason}`, value_ms: null }, VERSION);
-      },
+    const models = modelsFrom(env.MODEL_CASCADE_STRONG);
+    const rotated = await withKeyPool({ ...env, DB: db }, VERSION, "turn", (key, slot) =>
+      askGemini(key, models, turn, acceptableReply, undefined, HEDGE_MS, (model, attemptMs, outcome) => {
+        const logged = insertEvent(db, {
+          level: outcome === "success" ? "info" : "warn",
+          kind: "turn.attempt",
+          message: `${slot}|${model}|${outcome}`,
+          value_ms: attemptMs,
+        }, VERSION).catch(() => false);
+        if (ctx) ctx.waitUntil(logged);
+      }),
     );
+    if (!rotated) return json({ error: "no_key" }, 503);
     const result = rotated.value;
     const ms = Date.now() - started;
     // Log the safe pool slot and model, never the credential.
