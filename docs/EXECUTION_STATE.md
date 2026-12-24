@@ -1,7 +1,7 @@
 # Execution state
 
 - **Status:** `IN_PROGRESS`
-- **Deployed:** 0.8.0 (CI_PENDING): English-only interface and explanations, learner passwords with an Owner progress view, one key-pool path.
+- **Deployed:** 0.8.0 (CI run `51656704876`: all jobs PASS; quality gate 100% detected, 0% false alarms): English-only interface and explanations, learner passwords with an Owner progress view, one key-pool path.
 - **Addresses:** https://ecooorg.github.io/JobSprache/ and https://jobsprache-mvp.ecooorg.workers.dev (Worker `jobsprache-mvp`, D1 `jobsprache-db` in WEUR).
 - **Data:** nightly database backup and log archive in the private `ecooorg/JobSprache-data`; D1 restore rehearsed 2026-12-24 (run `51646681674`).
 - **Voice:** turn-by-turn Gemini. Streaming stays disabled (`STREAMING_VOICE_ENABLED=false`): no Live model is available on the project keys.
