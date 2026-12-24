@@ -44,7 +44,6 @@ export async function learnerOf(request: Request, env: Env): Promise<number | Re
   if (await sameSecret(given, env.APP_PASSPHRASE as string)) learner = 0;
   else if (given && env.DB) learner = (await learnerByPassword(env.DB, given))?.id ?? null;
   if (learner === null) {
-    await attempt?.failed();
     return json({ error: "unauthorized" }, 401);
   }
   await attempt?.succeeded();

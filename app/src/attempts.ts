@@ -18,13 +18,12 @@ export async function reserveAttempt(db: D1Database, request: Request, salt: str
       ON CONFLICT (source, minute) DO UPDATE SET n = n + 1 RETURNING n`)
     .bind(source, minute)
     .first<{ n: number }>();
+  // A new row is a good moment to drop the old ones.
+  if (row?.n === 1) await db.prepare("DELETE FROM auth_attempts WHERE minute < ?1").bind(minute - 5).run();
   if (row && row.n > MAX_WRONG_PER_MINUTE) return null;
   return {
     async succeeded() {
       await db.prepare("UPDATE auth_attempts SET n = n - 1 WHERE source = ?1 AND minute = ?2").bind(source, minute).run();
-    },
-    async failed() {
-      await db.prepare("DELETE FROM auth_attempts WHERE minute < ?1").bind(minute - 5).run();
     },
   };
 }
