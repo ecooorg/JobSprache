@@ -20,11 +20,11 @@ If the deploy job fails after deployment, the smoke-check failure triggers an au
 ## Live dialogue
 
 1. GitHub repository → Settings → Secrets and variables → Actions → New repository secret.
-2. Configure any one or more of the ten slots: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. All ten learner profiles and the Owner share every configured key; no slot is reserved for the Owner or assigned to a learner. Any one of the ten slots can be the only configured key.
-3. `APP_PASSPHRASE`: your own password, at least 10 characters. You type it on the Practice page.
+2. Configure any one or more of the ten slots: `GEMINI_API_KEY` and `GEMINI_API_KEY_1` … `GEMINI_API_KEY_9`. All learners and the Owner share every configured key; no slot is reserved for the Owner or assigned to a learner. Any one of the ten slots can be the only configured key.
+3. `APP_PASSPHRASE`: your own password, at least 10 characters. You type it into the sign-in field of the app.
 4. Actions → KI-JobSprache GR CI → Run workflow.
 
-Learner codes: open `/learners.html`, enter your passphrase, and issue up to ten learner access codes. Codes identify learning profiles only; they do not select or reserve a Gemini key.
+Learners (`FOR_NAVIGATOR`): sign in to the app with `APP_PASSPHRASE`, open **Admin**, type a first name and press **Add learner**. The app shows that learner's password once; give it to the learner. **New password** replaces a lost one and keeps the progress, **Block** stops a sign-in, **Progress** shows how the learner is doing. Only password hashes are stored, and they are not copied to GitHub: after restoring the database from backup, give every learner a new password.
 
 The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner. The current production smoke log exercised the nine numbered slots; it did not show the base `GEMINI_API_KEY` slot, so check the configured secrets in GitHub before assuming all ten are active.
 

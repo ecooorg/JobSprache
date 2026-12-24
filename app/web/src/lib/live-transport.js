@@ -1,6 +1,6 @@
 // Talks to /api/turn. Keeps the history of this conversation; the server stores none of it.
 const MESSAGES = {
-  unauthorized: "wrong passphrase or code",
+  unauthorized: "wrong password",
   no_key: "No Gemini key is configured in the shared pool.",
   slow_down: "too many attempts, wait a minute",
   not_configured: "live mode is not set up",

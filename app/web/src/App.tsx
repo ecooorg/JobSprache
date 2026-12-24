@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { apiFetch, type Health, type Scenario, sendLog } from "./api.ts";
+import { api, apiFetch, type Health, type Me, type Scenario, sendLog } from "./api.ts";
 import { StoreContext, useStored } from "./store.ts";
 import { Admin } from "./pages/Admin.tsx";
 import { Dictionary } from "./pages/Dictionary.tsx";
@@ -26,6 +26,8 @@ export function App() {
   const [scenarios, setScenarios] = useState<Scenario[]>([]);
   const [code, setCode] = useStored("code", "", () => sessionStorage);
   const [draft, setDraft] = useState(code);
+  const [me, setMe] = useState<Me | null>(null);
+  const [signInError, setSignInError] = useState("");
 
   useEffect(() => {
     const change = () => setPage(route());
@@ -49,12 +51,26 @@ export function App() {
     })();
   }, []);
 
+  useEffect(() => {
+    setMe(null);
+    setSignInError("");
+    if (health?.mode !== "live" || !code) return;
+    let stale = false;
+    api<Me>("/api/me", code).then(
+      (who) => !stale && setMe(who),
+      (e: Error) => !stale && setSignInError(e.message === "Enter your password." ? "Wrong password." : e.message),
+    );
+    return () => {
+      stale = true;
+    };
+  }, [health, code]);
+
   const current = PAGES.find(([id]) => id === page) ?? PAGES[0];
   const Page = current[2];
   const live = health?.mode === "live";
 
   return (
-    <StoreContext value={{ health, offline, scenarios, code, setCode, ready: Boolean(health) && (!live || Boolean(code)) }}>
+    <StoreContext value={{ health, offline, scenarios, code, setCode, me, ready: Boolean(health) && (!live || Boolean(me)) }}>
       <div className="layout">
         <nav aria-label="Main">
           <div className="brand">JobSprache GR</div>
@@ -71,22 +87,37 @@ export function App() {
           </p>
         </nav>
         <main>
-          {live && (
+          {live && me && (
+            <p className="signin compact">
+              Signed in as <strong translate="no">{me.name}</strong>{" "}
+              <button
+                type="button"
+                onClick={() => {
+                  setCode("");
+                  setDraft("");
+                }}
+              >
+                Sign out
+              </button>
+            </p>
+          )}
+          {live && !me && (
             <form
-              className={code ? "signin compact" : "signin card"}
+              className="signin card"
               onSubmit={(e) => {
                 e.preventDefault();
-                setCode(draft);
+                setCode(draft.trim());
               }}
             >
               <label className="field">
-                <span>Passphrase or access code</span>
-                <input id="passphrase" type="password" autoComplete="current-password" value={draft} onChange={(e) => setDraft(e.target.value)} onBlur={() => setCode(draft)} />
+                <span>Password</span>
+                <input id="passphrase" type="password" autoComplete="current-password" value={draft} onChange={(e) => setDraft(e.target.value)} />
               </label>
-              <button type="submit">{code ? "Change" : "Sign in"}</button>
+              <button type="submit">Sign in</button>
+              {signInError && <p className="bad">{signInError}</p>}
             </form>
           )}
-          <Page />
+          <Page key={me?.name ?? ""} />
         </main>
       </div>
     </StoreContext>

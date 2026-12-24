@@ -1,23 +1,11 @@
-import { type FormEvent, useState } from "react";
-import { API, api, sendLog } from "../api.ts";
+import { useState } from "react";
+import { API, sendLog } from "../api.ts";
 import { useStore } from "../store.ts";
+import { Learners } from "./Learners.tsx";
 
 export function Admin() {
-  const { code, health } = useStore();
-  const [codes, setCodes] = useState<{ learner: number; code: string }[]>([]);
-  const [status, setStatus] = useState("");
+  const { me, health } = useStore();
   const [mic, setMic] = useState("");
-
-  async function show(event: FormEvent) {
-    event.preventDefault();
-    try {
-      setCodes(await api("/api/learners", code));
-      setStatus("");
-    } catch (error) {
-      setCodes([]);
-      setStatus(health?.mode === "live" ? (error as Error).message : "Access codes exist in live mode only.");
-    }
-  }
 
   // Audio only: the stream is closed immediately and nothing is recorded or sent.
   async function testMicrophone() {
@@ -46,21 +34,11 @@ export function Admin() {
         </p>
         <a href={`${API}/diag.html`}>Diagnostics</a>
       </section>
-      <section className="card">
-        <h2>Access codes</h2>
-        <p className="muted">For the Owner. Each learner gets a code for a separate learning profile.</p>
-        <form onSubmit={show}>
-          <button type="submit">Show codes</button>
-        </form>
-        <p aria-live="polite">{status}</p>
-        <ul id="codes">
-          {codes.map((c) => (
-            <li key={c.learner}>
-              Learner {c.learner}: <code>{c.code}</code>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {me?.role === "owner" ? (
+        <Learners />
+      ) : (
+        <p className="muted">{health?.mode === "live" ? "Sign in with the Owner passphrase to manage learners." : "Learner accounts exist in live mode only."}</p>
+      )}
     </>
   );
 }

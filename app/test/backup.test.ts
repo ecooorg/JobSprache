@@ -18,16 +18,18 @@ function source() {
   const event = db.prepare("INSERT INTO events (level, kind, message, value_ms, version) VALUES ('info', 'k', ?, ?, '1')");
   for (let i = 0; i < 1201; i++) event.run(`it's; line\n${i} Ünïcode`, i % 2 ? i : null);
   db.exec("INSERT INTO live_tickets (token_hash, expires_at) VALUES ('secret-hash', '2030-01-01')");
+  db.exec("INSERT INTO learner_passwords (learner, hash) VALUES (101, 'secret-hash-of-password')");
   return db;
 }
 
 describe("database backup", () => {
-  it("restores every row and leaves session tokens out", async () => {
+  it("restores every row and leaves session tokens and password hashes out", async () => {
     const dir = mkdtempSync(join(tmpdir(), "backup-"));
     const db = source();
     const manifest = await backup(executor(db), dir);
     expect(manifest.tables.events.rows).toBe(1201);
     expect(manifest.tables.live_tickets).toBeUndefined();
+    expect(manifest.tables.learner_passwords).toBeUndefined();
     for (const file of Object.keys(manifest.files).filter((f) => f.endsWith(".jsonl"))) {
       expect(readFileSync(join(dir, file), "utf8")).not.toContain("secret-hash");
     }

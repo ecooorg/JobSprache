@@ -23,10 +23,10 @@ export default defineConfig({
               `<head>\n    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' ${process.env.VITE_API_URL}; base-uri 'none'">\n    <meta name="referrer" content="no-referrer">`,
             )
           : html,
-      // The diagnostic, access-code and streaming pages only work on the Worker's origin.
+      // The diagnostic and streaming pages only work on the Worker's origin.
       closeBundle() {
         if (!pages) return;
-        for (const file of ["_headers", "style.css", "code.js", "log.js", "diag", "learners", "stream"]) {
+        for (const file of ["_headers", "style.css", "code.js", "log.js", "diag", "stream"]) {
           const names = file.includes(".") || file === "_headers" ? [file] : [`${file}.html`, `${file}.js`];
           for (const name of names) rmSync(new URL(`./dist/${name}`, import.meta.url), { force: true });
         }

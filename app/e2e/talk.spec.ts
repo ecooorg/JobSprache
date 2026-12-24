@@ -20,6 +20,7 @@ test("a practice session survives a dropped connection and can be stopped", asyn
 
 test("live mode sends the passphrase, shows English translation and feedback", async ({ page }) => {
   await page.route("**/api/health", (route) => route.fulfill({ json: { ok: true, mode: "live" } }));
+  await page.route("**/api/me", (route) => route.fulfill({ json: { role: "learner", name: "Anna" } }));
   await page.route("**/api/progress", (route) =>
     route.fulfill({ json: { topics: [], week: { reviews: 0, remembered: 0 }, next: "", practised: 0 } }),
   );
@@ -40,7 +41,7 @@ test("live mode sends the passphrase, shows English translation and feedback", a
     });
   });
   await page.goto("/#/practice");
-  await page.getByLabel("Passphrase or access code").fill("test passphrase");
+  await page.getByLabel("Password").fill("test passphrase");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.getByLabel("Read replies aloud").uncheck();
   await page.getByLabel("Hands-free").uncheck();
@@ -58,6 +59,7 @@ test("live mode sends the passphrase, shows English translation and feedback", a
 
 test("a spoken sentence is sent as a WAV recording", async ({ page }) => {
   await page.route("**/api/health", (route) => route.fulfill({ json: { ok: true, mode: "live" } }));
+  await page.route("**/api/me", (route) => route.fulfill({ json: { role: "learner", name: "Anna" } }));
   await page.route("**/api/progress", (route) =>
     route.fulfill({ json: { topics: [], week: { reviews: 0, remembered: 0 }, next: "", practised: 0 } }),
   );
@@ -69,7 +71,7 @@ test("a spoken sentence is sent as a WAV recording", async ({ page }) => {
   });
   await page.route("**/api/translate", (route) => route.fulfill({ json: { translation: "" } }));
   await page.goto("/#/practice");
-  await page.getByLabel("Passphrase or access code").fill("test passphrase");
+  await page.getByLabel("Password").fill("test passphrase");
   await page.getByRole("button", { name: "Sign in" }).click();
   await page.getByLabel("Read replies aloud").uncheck();
   await page.getByRole("button", { name: "Start" }).click();

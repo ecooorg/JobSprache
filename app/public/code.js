@@ -1,4 +1,4 @@
-// The passphrase or access code, remembered for this tab only.
+// The password, remembered for this tab only.
 const KEY = "code";
 
 export function bindCode(input) {

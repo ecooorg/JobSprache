@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import { acceptableReply, parseTurn } from "../src/dialogue";
-import { accessCode } from "../src/learners";
+import { addLearner } from "../src/learners";
 import { connectionFromProtocols, consumeLiveTicket } from "../src/live-route";
 import { askGemini, askModels, cascade, type TurnRequest, withRetry } from "../src/gemini";
 import { createLiveTransport } from "../web/src/lib/live-transport.js";
@@ -209,27 +209,14 @@ describe("/api/turn", () => {
   it("rotates the shared key pool across learner accounts", async () => {
     const upstream = vi.spyOn(globalThis, "fetch").mockImplementation(async () => answer("Gut?"));
     const e = env({ GEMINI_API_KEY_3: "key-of-three" });
-    const code = await accessCode(live.APP_PASSPHRASE, 3);
-    expect((await post(e, turn, code)).status).toBe(200);
+    const first = await addLearner(e.DB as D1Database, "Anna");
+    const second = await addLearner(e.DB as D1Database, "Ben");
+    expect((await post(e, turn, first.password)).status).toBe(200);
     expect(upstream.mock.calls[0][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
-    const learnerFour = await accessCode(live.APP_PASSPHRASE, 4);
-    expect((await post(e, turn, learnerFour)).status).toBe(200);
+    expect((await post(e, turn, second.password)).status).toBe(200);
     expect(upstream.mock.calls[1][1]?.headers).toMatchObject({ "x-goog-api-key": "key-of-three" });
-    const learnerTen = await accessCode(live.APP_PASSPHRASE, 10);
-    expect(learnerTen.startsWith("10-")).toBe(true);
-    expect((await post(e, turn, learnerTen)).status).toBe(200);
-    expect(upstream.mock.calls[2][1]?.headers).toMatchObject({ "x-goog-api-key": live.GEMINI_API_KEY });
-    expect((await post(e, turn, code.replace("3-", "4-"))).status).toBe(401);
-    expect(upstream).toHaveBeenCalledTimes(3);
+    expect(upstream).toHaveBeenCalledTimes(2);
     upstream.mockRestore();
-  });
-  it("shows access codes to the Owner only", async () => {
-    const get = async (secret: string) =>
-      worker.fetch(new Request("https://x.test/api/learners", { headers: { "x-passphrase": encodeURIComponent(secret) } }), env());
-    const list = (await (await get(live.APP_PASSPHRASE)).json()) as { code: string }[];
-    expect(list).toHaveLength(10);
-    expect(list[9].code.startsWith("10-")).toBe(true);
-    expect((await get(list[0].code)).status).toBe(401);
   });
 });
 

@@ -8,7 +8,7 @@
 - The current app stores learning progress and corrections in D1. The turn-by-turn flow sends the learner's spoken turn to Gemini for processing; the app does not persist raw audio or a full conversation transcript as a recording.
 - Diagnostic events are stored in D1. The event logger is designed not to store IP addresses or learner IDs, but the actual event message content and retention should be audited before a pilot.
 - The experimental streaming path (disabled by default) issues a 60-second single-use WebSocket ticket. Only a SHA-256 hash and expiry are stored in D1; the passphrase and Gemini API key are not stored in the ticket table. Live audio is forwarded to Gemini and not recorded by JobSprache; post-session transcripts are used in memory for feedback, while only corrections/progress are persisted.
-- Provider credentials are one shared pool for the Owner and all ten learners. There are no per-learner key assignments, provider quotas or budget partitions, including for future paid keys. Learning records remain separate by learner.
+- Provider credentials are one shared pool for the Owner and all learners. There are no per-learner key assignments, provider quotas or budget partitions, including for future paid keys. Learning records remain separate by learner. Each learner is stored with a name chosen by the Owner and a password hash; the Owner sees every learner's progress and collected mistakes in the app, so the learner notice must say so.
 - The current Worker and D1 deployment must not be described as Swiss-hosted without evidence of actual data-location settings and provider processing locations.
 
 ## Data-location finding
@@ -34,7 +34,7 @@ Before making a Swiss-hosting claim:
 - Verify the exact Google Gemini service and region used by the current API keys. Do not assume that a Google Cloud EU region or paid tier automatically applies to Google AI Studio API-key traffic.
 - Review Suisse Speech's actual contract, data locations, retention and subprocessors before sending learner audio. Vendor marketing statements are not a substitute for a signed agreement.
 - If OpenAI Realtime is selected, verify its regional processing/data-residency options, retention and applicable DPA for the exact API product.
-- Define retention periods for learner progress, diagnostic events, access codes, and any future transcripts/audio. Implement and test deletion for every store and processor.
+- Define retention periods for learner progress, diagnostic events, learner accounts, and any future transcripts/audio. Implement and test deletion for every store and processor.
 - Document the shared provider pool and shared billing model to learners/Owner. No per-learner cost attribution or quota is promised.
 - Define incident response, access review, credential rotation, backup deletion and breach-notification procedures.
 - Remove third-party copyrighted course books from Git history before any public release; an archive branch does not remove historical copies from repository history.
@@ -47,7 +47,7 @@ Before making a Swiss-hosting claim:
 - [ ] Privacy notice and learner consent flow published.
 - [ ] Retention schedule and deletion test completed.
 - [ ] Learner age/guardian requirements resolved.
-- [ ] Security review of access codes, shared credentials, logs and admin diagnostics completed.
+- [ ] Security review of learner passwords, shared credentials, logs and admin diagnostics completed.
 - [ ] Pilot data collection and opt-out procedure documented.
 
 ## Primary references (checked 17 December 2026)
