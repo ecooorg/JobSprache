@@ -26,6 +26,8 @@ If the deploy job fails after deployment, the smoke-check failure triggers an au
 
 Learners (`FOR_NAVIGATOR`): sign in to the app with `APP_PASSPHRASE`, open **Admin**, type a first name and press **Add learner**. The app shows that learner's password once; give it to the learner. **New password** replaces a lost one and keeps the progress, **Block** stops a sign-in, **Progress** shows how the learner is doing. Only password hashes are stored, and they are not copied to GitHub: after restoring the database from backup, give every learner a new password.
 
+After 60 wrong passwords in one minute from one network address, sign-in from that address is refused until the next minute. Right passwords do not count, so a class behind one address is not slowed down.
+
 The shared pool is used by everyone regardless of which key answers a request. Ensure every project/key in the pool meets Google's current billing and service terms for users in Switzerland, the EEA or the UK. A key's billing status or quota is not isolated to one learner. The current production smoke log exercised the nine numbered slots; it did not show the base `GEMINI_API_KEY` slot, so check the configured secrets in GitHub before assuming all ten are active.
 
 ## Local development

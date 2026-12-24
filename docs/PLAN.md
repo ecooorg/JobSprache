@@ -18,12 +18,12 @@ Current versions and measurements are in [EXECUTION_STATE](EXECUTION_STATE.md) a
 |---|---|---|---|
 | 0 | Order and automation | CI gates, deployment with smoke check and rollback, nightly database backup with restore check, log archive, daily monitor. | Keep release checks reproducible. |
 | 1 | Diagnostics | Health check, event log, report page, global key rotation with cooldown, per-key/model timing, first-audio timing. | Use production measurements to reduce latency. |
-| 2 | Language base | 538 sourced records, 10 scenarios, dictionary search, native-speaker review page, automated data checks. | Data-integrity regression coverage. |
+| 2 | Language base | 538 sourced records, 10 scenarios, dictionary search, native-speaker review page, automated data checks. | Data-integrity regression coverage (content work is deferred by the Owner until the mechanism is finished). |
 | 3 | Voice selection | Benchmark harness and 20 fixed phrases. | Repeatable latency and availability measurements. |
-| 4 | Voice dialogue | Turn-by-turn Gemini path, hands-free mode, repeat and slower playback, translation of replies. Gemini Live behind a disabled flag. | Deterministic tests for reconnect, interruption, expiry and fallback; enable only after a test on the Owner's device. |
+| 4 | Voice dialogue | Turn-by-turn Gemini path, hands-free mode, repeat and slower playback, translation of replies. Gemini Live behind a disabled flag. | Reconnect, lost replies, interruption and key fallback are tested; enable streaming only after a test on the Owner's device. |
 | 5 | Learning algorithms | Analysis with second examiner, FSRS, learner progress, mistake repetition, next-scenario selection. | Learner levels (needs a product definition); reminders. |
 | 6 | Quality control | Live gate on 100 reference sentences (50 seeded errors, 50 clean). | Cover speech-recognition noise, safety language and regional variants without weakening thresholds. |
-| 7 | Extension | New web interface, PWA/offline shell, desktop and mobile browser tests. | Accessibility and reliability. Avatar, camera, pronunciation scoring and a separate voice server are not planned now. |
+| 7 | Extension | New web interface, PWA/offline shell, desktop and mobile browser tests. | Screen reader and real-phone checks (automatic WCAG checks run in CI). Avatar, camera, pronunciation scoring and a separate voice server are not planned now. |
 
 ## Targets (not measurements)
 
