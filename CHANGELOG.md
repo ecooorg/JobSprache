@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.13] - 2026-12-24
+### Change record
+Workflow logs are now kept in the private data repository. The documentation is shorter: one document per topic, two outdated reports moved to the private archive, and an index in README.
+### Technical record
+`app/scripts/{log-archive,log-archive-lib}.mjs`, `logs` job in `data-backup.yml`, `app/test/{log-archive,docs}.test.ts`; `docs/AUDIT_REPORT.md` and `docs/ROADMAP.md` moved to `ecooorg/JobSprache-data` `archive/superseded-docs/`. 0.7.12 was deployed: run `51647083175` PASS. CI_PENDING.
+
 ## [0.7.12] - 2026-12-24
 ### Change record
 The database is now copied every night into the private `ecooorg/JobSprache-data`, and each copy is checked by restoring it. The daily monitor reports a missing or old copy. The delete-data confirmation says that the Owner's backups keep earlier copies.

@@ -124,6 +124,7 @@ are updated, CI is green and the report is written.
 
 ### Project notes on Core C2 (data in GitHub)
 
+- **Workflow logs:** the `logs` job of `data-backup.yml` copies them nightly to `ecooorg/JobSprache-data` under `logs/workflow-logs/`.
 - Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/`; the two source documents are in the private `ecooorg/JobSprache-data` under `sources/`. CI copies them to `app/data/sources/` (ignored by Git) with the read-only secret `JOBSPRACHE_DATA_TOKEN`.
 - **Database backup (Core C2):** `.github/workflows/data-backup.yml` copies every D1 table into `ecooorg/JobSprache-data` under `backup/` nightly, with a manifest of row counts and checksums, and checks that the files restore; it refuses to overwrite a copy when the database has fewer events. The production monitor opens an issue when the copy is older than 36 hours. `live_tickets` and `analysis_claims` are left out (session tokens). A run with `rehearse_d1` restores into a temporary D1 database and records the date in `backup/rehearsal.json`. Recovery: `node app/scripts/data-restore.mjs <backup-dir> <empty-database-id>` with `CLOUDFLARE_API_TOKEN`. It needs `JOBSPRACHE_DATA_TOKEN` with write access to the data repository. The former `archive` branch (unused original books, transcription tool) is kept in the private `ecooorg/JobSprache-data` under `archive/` (2026-12-19); `main` is the only branch here (Core C2). Learner data (feedback, progress) is personal: it goes only to the private repository.
 - Backups and exports in `ecooorg/JobSprache-data` may hold any data in full, including voice audio and complete transcripts (Core C2). Today the application itself stores no audio and no full transcript (section 3, rule 2); that is a product decision, not a limit on the data repository.
@@ -150,7 +151,7 @@ Do not duplicate status across files or invent competing authorities:
 | Long-term specification and budget | `docs/LONG_TERM_SPECIFICATION.md` | One English document (it replaced the former German original and its Russian mirror); vision only, not runtime evidence. Its superseded camera/hosting/architecture claims must not be treated as implemented. |
 | Live execution state & session handoff checkpoint | `docs/EXECUTION_STATE.md` | Current objective, active task, exact commit SHA, CI run IDs, blockers. |
 | Project history & release records | `CHANGELOG.md` | Additive top-down history; every product/config change recorded. |
-| Full audit and prioritised findings | `docs/AUDIT_REPORT.md` | Audit findings and remaining engineering/operational gates; implementation claims still require runtime evidence. |
+| Document index | `README.md` | One document per topic. Superseded documents are moved to the private `ecooorg/JobSprache-data` under `archive/superseded-docs/`; no new audit or status reports here. |
 | Database schema | `app/migrations/` | D1 (SQLite), additive migrations. |
 | Dialect & technical vocabulary | `app/data/` | Validated records with source and reliability label. |
 | Deployment | `app/wrangler.toml`, `.github/workflows/ci.yml` | Cloudflare Worker `jobsprache-mvp`, D1 `jobsprache-db`. |
@@ -181,7 +182,7 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 
 ```text
 app/        Cloudflare Worker, web app (web/, also on GitHub Pages), D1 migrations, tests, scripts; data/sources/ (not tracked) feeds the importer
-docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term specification
+docs/       PLAN, EXECUTION_STATE, setup guide, long-term specification, test protocols
 .github/    CI with automatic deployment and daily monitor
             (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs are under `sources/` there as well)
 ```
