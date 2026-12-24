@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.10] - 2026-12-24
+### Change record
+The two importer source documents are no longer in the public repository (Owner decision 2026-12-24). They are kept in the private `ecooorg/JobSprache-data` under `sources/`. Generated files (`lexicon.json`, `review.html`) and the Git history still contain their content.
+### Technical record
+`.github/workflows/ci.yml` fetches the sources with the read-only secret `JOBSPRACHE_DATA_TOKEN` before `data:check`; `app/data/sources/` removed and ignored; `AGENTS.md` updated. CI_PENDING.
+
 ## [Unreleased] - 2026-12-19
 ### Change record
 AGENTS.md now starts with the rules shared by all ecooorg repositories (Shared Core v1: data in GitHub, Actions minutes, safety, honesty, working with the Owner, delivery), followed by the JobSprache project rules, which keep all previous content. The data-in-GitHub rule exposes two open items: no automatic D1 backup yet, and the `archive` branch is not yet copied to the private data repository.

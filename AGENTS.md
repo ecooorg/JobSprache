@@ -124,7 +124,7 @@ are updated, CI is green and the report is written.
 
 ### Project notes on Core C2 (data in GitHub)
 
-- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/` and `app/data/sources/` in this repository.
+- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/`; the two source documents are in the private `ecooorg/JobSprache-data` under `sources/`. CI copies them to `app/data/sources/` (ignored by Git) with the read-only secret `JOBSPRACHE_DATA_TOKEN`.
 - **Not yet compliant with C2 (open work):** there is no automatic backup of D1 into GitHub yet: nightly D1 export with manifest and restore rehearsal must be added (as in `ecooorg/Mosaic`: `scripts/data-backup.mjs`, `scripts/data-restore.mjs`). The former `archive` branch (unused original books, transcription tool) is kept in the private `ecooorg/JobSprache-data` under `archive/` (2026-12-19); `main` is the only branch here (Core C2). Learner data (feedback, progress) is personal: it goes only to the private repository.
 - Backups and exports in `ecooorg/JobSprache-data` may hold any data in full, including voice audio and complete transcripts (Core C2). Today the application itself stores no audio and no full transcript (section 3, rule 2); that is a product decision, not a limit on the data repository.
 
@@ -180,10 +180,10 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 ### 4. Repository Layout & Language Conventions
 
 ```text
-app/        Cloudflare Worker, static PWA, D1 migrations, tests, scripts; data/sources/ feeds the importer
+app/        Cloudflare Worker, static PWA, D1 migrations, tests, scripts; data/sources/ (not tracked) feeds the importer
 docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term specification
 .github/    CI with automatic deployment and daily monitor
-            (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs remain in `app/data/sources` and require rights review before publication)
+            (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs are under `sources/` there as well)
 ```
 
 #### Language & Encoding Rules
@@ -191,7 +191,7 @@ docs/       PLAN, ROADMAP, EXECUTION_STATE, AUDIT_REPORT, setup guide, long-term
 - **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md`.
 - **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation (Owner decision 2026-12-19): they may be in the learner's language, set in code (currently Russian). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
 - **Replies to the Owner:** the language the Owner writes in (Core C6).
-- **Original source material** (for example the glossary and learning books in `app/data/sources`) may be in any language and is stored as found (Core C6).
+- **Original source material** (for example the glossary and learning books used by the importer) may be in any language and is stored as found (Core C6).
 
 #### Reports to the Owner
 See Core C6.
