@@ -4,7 +4,7 @@ Status: implemented behind a server-side feature flag; disabled by default. The 
 
 ## Flow
 
-1. The browser posts to /api/live-ticket with the same passphrase/access code used by Practice.
+1. The browser posts to /api/live-ticket with the same password used by Practice.
 2. The Worker verifies the learning profile and creates a random 256-bit ticket valid for 60 seconds. Only its SHA-256 hash and expiry are stored in D1; expired tickets are cleaned up on ticket creation.
 3. The browser opens /api/live with the ticket in the WebSocket subprotocol, not in the URL. The Worker checks Origin and atomically consumes the ticket once.
 4. The Worker gets the next globally rotated Gemini key from D1 and tries the shared pool until Gemini Live setup succeeds. The API key remains server-side and is sent in the upstream x-goog-api-key header, never in a URL or browser message.
@@ -18,7 +18,7 @@ Status: implemented behind a server-side feature flag; disabled by default. The 
 - STREAMING_VOICE_ENABLED defaults to false in wrangler.toml.
 - LIVE_VOICE_MODEL defaults to gemini-3.8-live.
 - To enable the route for a controlled technical test, set STREAMING_VOICE_ENABLED=true in the Worker environment. Do not enable it for learners until the gates below pass.
-- Every configured Gemini key slot is shared by all ten learners and the Owner. No key is reserved, no per-learner API quota or spending partition exists, and the same rule applies to future paid keys.
+- Every configured Gemini key slot is shared by all learners and the Owner. No key is reserved, no per-learner API quota or spending partition exists, and the same rule applies to future paid keys.
 
 ## Known limitations and acceptance gates
 
