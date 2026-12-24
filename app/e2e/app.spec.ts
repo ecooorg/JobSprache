@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./quiet-test";
 
 test("home page reports health and the microphone works", async ({ page }) => {
   const errors: string[] = [];
@@ -39,6 +39,7 @@ test("the dictionary can be searched", async ({ page }) => {
 });
 
 test("a client error reaches the diagnostic report", async ({ page }) => {
+  await page.unroute("**/api/log");
   await page.goto("/");
   await expect(page.locator("#status")).toContainText("OK, version");
   const stored = page.waitForResponse((r) => r.url().endsWith("/api/log") && Boolean(r.request().postData()?.includes("e2e-boom")));

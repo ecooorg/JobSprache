@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./quiet-test";
 
 test("a practice session survives a dropped connection and can be stopped", async ({ page }) => {
   const errors: string[] = [];

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./quiet-test";
 
 test("practice controls and microphone work in a mobile viewport", async ({ page }) => {
   await page.goto("/#/practice");
