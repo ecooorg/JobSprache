@@ -1,7 +1,7 @@
 # Execution state
 
 - **Status:** `IN_PROGRESS`
-- **Deployed:** 0.7.12 (CI run `51647083175`: all jobs PASS, median live turn 1,034 ms, slowest 4,128 ms). 0.7.13 adds the log archive and the documentation cleanup (CI_PENDING).
+- **Deployed:** 0.7.13 (CI run `51648866524`: all jobs PASS). Log archive: first run `51648980641` PASS, 431 run logs.
 - **Addresses:** https://ecooorg.github.io/JobSprache/ and https://jobsprache-mvp.ecooorg.workers.dev (Worker `jobsprache-mvp`, D1 `jobsprache-db` in WEUR).
 - **Data:** nightly database backup and log archive in the private `ecooorg/JobSprache-data`; D1 restore rehearsed 2026-12-24 (run `51646681674`).
 - **Voice:** turn-by-turn Gemini. Streaming stays disabled (`STREAMING_VOICE_ENABLED=false`).
