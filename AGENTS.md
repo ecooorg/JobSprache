@@ -191,7 +191,7 @@ docs/       PLAN, EXECUTION_STATE, setup guide, long-term specification, test pr
 #### Language & Encoding Rules
 - UTF-8 everywhere; keep umlauts and dialect spellings verbatim.
 - **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md`.
-- **Learning content and model answers:** German and dialect lessons, glossary and books are source material stored as found. The learner-facing explanations are model answers, not UI or documentation (Owner decision 2026-12-19): they may be in the learner's language, chosen by the learner in the app (Russian if none). Do not translate stored learning data or model answers, and keep all UI labels, documentation and comments English.
+- **Learning content and explanations:** German and dialect lessons, glossary and books are source material stored as found. Everything the app tells the learner (meanings, feedback, translation of coach replies) is in simple English; learners use their browser to translate it further, and German learning text is marked `translate="no"` (Owner decision 2026-12-24). English meanings are in `app/data/glosses-en.json`, machine-written and awaiting review.
 - **Replies to the Owner:** the language the Owner writes in (Core C6).
 - **Original source material** (for example the glossary and learning books used by the importer) may be in any language and is stored as found (Core C6).
 

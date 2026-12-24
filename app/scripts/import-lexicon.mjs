@@ -158,6 +158,11 @@ for (const record of merged.values()) {
   if (extra && !record.ru) Object.assign(record, { de: record.de ?? extra.de, ru: extra.ru, translated: true });
 }
 
+// English meanings for learners, machine-written by the assistant and not yet reviewed by a person.
+const english = JSON.parse(readFileSync(app("data/glosses-en.json"), "utf8"));
+for (const id of Object.keys(english)) if (!merged.has(id)) throw new Error(`English meaning for unknown record ${id}`);
+for (const record of merged.values()) record.en = english[record.id] ?? null;
+
 for (const review of JSON.parse(readFileSync(app("data/reviews.json"), "utf8"))) {
   const record = merged.get(review.id);
   if (!record) throw new Error(`Review for unknown record ${review.id}`);

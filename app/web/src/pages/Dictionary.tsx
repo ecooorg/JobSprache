@@ -5,7 +5,7 @@ import { useStore } from "../store.ts";
 interface Entry {
   item: string;
   topic: string;
-  ru: string;
+  en: string;
   de: string | null;
   dialect: string | null;
 }
@@ -34,13 +34,13 @@ export function Dictionary() {
   }, [ready, code]);
 
   const needle = fold(query.trim());
-  const found = needle ? entries.filter((e) => [e.de, e.dialect, e.ru].some((v) => v && fold(v).includes(needle))) : entries;
+  const found = needle ? entries.filter((e) => [e.de, e.dialect, e.en].some((v) => v && fold(v).includes(needle))) : entries;
 
   return (
     <>
       <h1>Dictionary</h1>
-      <p className="muted small">Translations are in Russian, as in the source material.</p>
-      <input type="search" aria-label="Search the dictionary" placeholder="Search in German, dialect or Russian" value={query} onChange={(e) => setQuery(e.target.value)} />
+      <p className="muted small">English meanings are machine-written and not yet reviewed by a person.</p>
+      <input type="search" aria-label="Search the dictionary" placeholder="Search in German, dialect or English" value={query} onChange={(e) => setQuery(e.target.value)} />
       {error && <p className="bad">{error}</p>}
       <p id="found" className="muted" aria-live="polite">
         {found.length} entries{found.length > LIMIT ? `, the first ${LIMIT} are shown` : ""}
@@ -49,9 +49,13 @@ export function Dictionary() {
         {found.slice(0, LIMIT).map((e) => (
           <li key={e.item} className="card entry">
             <div className="grow">
-              <strong>{e.de ?? e.dialect}</strong>
-              {e.de && e.dialect && <div>Chur: {e.dialect}</div>}
-              <div className="muted">{e.ru}</div>
+              <strong lang="de-CH" translate="no">
+                {e.de ?? e.dialect}
+              </strong>
+              {e.de && e.dialect && <div>
+                  Chur: <span translate="no">{e.dialect}</span>
+                </div>}
+              <div className="muted">{e.en}</div>
               <div className="eyebrow">{topicName(e.topic, scenarios)}</div>
             </div>
             <button type="button" aria-label={`Listen to ${e.de ?? e.dialect}`} onClick={() => speak(e.de ?? e.dialect ?? "")}>

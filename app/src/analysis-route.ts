@@ -4,7 +4,6 @@ import { type Analysis, analyse } from "./analysis";
 import { insertEvent } from "./diag";
 import { modelsFrom, type Turn } from "./gemini";
 import { isLive, json, learnerOf, readJson } from "./http";
-import { languageName } from "./languages";
 import { withKeyPool } from "./pool";
 import { claimSession, releaseSessionClaim, saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
@@ -17,7 +16,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
   if (learner instanceof Response) return learner;
   const body = await readJson(request, url, MAX_BYTES);
   if (body instanceof Response) return body;
-  const { sessionId, scenarioId, history, lang } = body as Record<string, unknown>;
+  const { sessionId, scenarioId, history } = body as Record<string, unknown>;
   const scenario = scenarios.find((s) => s.id === scenarioId);
   const valid =
     Array.isArray(history) &&
@@ -42,7 +41,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
     const rotated = await withKeyPool({ ...env, DB: db }, version, "analysis", (key, slot) =>
       analyse(key, models, scenario, turns, undefined, 5000, (model, ms) =>
         insertEvent(db, { level: "info", kind: "analysis.model", message: `${slot}|${model}`, value_ms: ms }, version),
-      languageName(lang)),
+      ),
     );
     if (!rotated) return json({ error: "no_key" }, 503);
     const result: Analysis = rotated.value;

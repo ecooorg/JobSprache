@@ -4,7 +4,7 @@ import { useStore } from "../store.ts";
 
 interface Item {
   item: string;
-  ru: string;
+  en: string;
   de: string | null;
   dialect: string | null;
 }
@@ -89,11 +89,15 @@ export function Lessons() {
       </p>
       {card && (
         <section className="card flash">
-          <p className="prompt">{card.ru}</p>
+          <p className="prompt">{card.en}</p>
           {shown ? (
             <>
-              <p className="prompt answer">{card.de}</p>
-              {card.dialect && <p className="muted">Chur: {card.dialect}</p>}
+              <p className="prompt answer" lang="de-CH" translate="no">
+                {card.de}
+              </p>
+              {card.dialect && <p className="muted">
+                  Chur: <span translate="no">{card.dialect}</span>
+                </p>}
               <div className="row">
                 <button type="button" onClick={() => speak(card.de ?? card.dialect ?? "")}>
                   Listen
