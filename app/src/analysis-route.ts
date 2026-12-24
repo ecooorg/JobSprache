@@ -8,6 +8,7 @@ import { withKeyPool } from "./pool";
 import { claimSession, releaseSessionClaim, saveSession, storedSession } from "./study";
 import type { Env } from "./worker";
 
+const ANALYSIS_DEADLINE_MS = 45_000;
 const MAX_BYTES = 150_000; // 60 turns of 1000 characters, non-Latin text included
 
 export async function analyzeRoute(request: Request, env: Env, url: URL, version: string): Promise<Response> {
@@ -42,6 +43,7 @@ export async function analyzeRoute(request: Request, env: Env, url: URL, version
       analyse(key, models, scenario, turns, undefined, 5000, (model, ms) =>
         insertEvent(db, { level: "info", kind: "analysis.model", message: `${slot}|${model}`, value_ms: ms }, version),
       ),
+      ANALYSIS_DEADLINE_MS,
     );
     if (!rotated) return json({ error: "no_key" }, 503);
     const result: Analysis = rotated.value;

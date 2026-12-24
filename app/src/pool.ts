@@ -13,11 +13,12 @@ export async function withKeyPool<T>(
   version: string,
   kind: "turn" | "translate" | "analysis",
   run: (key: string, slot: string) => Promise<T>,
+  deadlineMs?: number,
 ): Promise<{ value: T; slot: string } | null> {
   const keys = await nextGeminiKeys(env.DB, (name) => env[name as keyof Env] as string | undefined);
   if (!keys.length) return null;
   return withGeminiKeyFallback(keys, run, async (slot, reason) => {
     await coolGeminiKey(env.DB, slot, reason);
     await insertEvent(env.DB, { level: "warn", kind: `${kind}.key_error`, message: `${slot}|${reason}`, value_ms: null }, version);
-  });
+  }, deadlineMs);
 }
