@@ -39,3 +39,31 @@ jobs:
       - name: Close the issue after recovery
         if: success() && env.HAS_DEPLOY == 'true'
         run: bash .github/scripts/monitor-issue.sh recovery "$RUN_URL"
+
+      # The nightly backup runs before this job. A copy that is missing or too old opens its own issue.
+      - name: Check out the backup manifest
+        id: backup_repo
+        if: always() && env.HAS_DEPLOY == 'true'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          repository: ecooorg/JobSprache-data
+          token: ${{ secrets.JOBSPRACHE_DATA_TOKEN }}
+          path: private-data
+          sparse-checkout: backup/manifest.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - name: Check the age of the backup
+        id: backup_age
+        if: always() && steps.backup_repo.outcome == 'success'
+        run: |
+          node -e 'const { generatedAt } = JSON.parse(require("fs").readFileSync("private-data/backup/manifest.json", "utf8")); if (!(Date.now() - Date.parse(generatedAt) < 36 * 3600000)) process.exit(1); console.log("Last backup: " + generatedAt)'
+      - name: Open or update the backup issue
+        if: failure() && steps.backup_age.outcome == 'failure'
+        env:
+          TITLE: "Monitor: database backup is missing or old"
+        run: bash .github/scripts/monitor-issue.sh failure "$RUN_URL"
+      - name: Close the backup issue after recovery
+        if: always() && steps.backup_age.outcome == 'success'
+        env:
+          TITLE: "Monitor: database backup is missing or old"
+        run: bash .github/scripts/monitor-issue.sh recovery "$RUN_URL"

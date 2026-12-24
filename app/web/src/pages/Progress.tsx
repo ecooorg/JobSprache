@@ -19,7 +19,7 @@ export function ProgressPage() {
   }, [ready, code]);
 
   async function forget() {
-    if (!confirm("Delete all your learning data? This cannot be undone.")) return;
+    if (!confirm("Delete all your learning data? This cannot be undone in the app. The Owner's private backups keep earlier copies.")) return;
     try {
       await api("/api/forget", code, {});
       await load();
