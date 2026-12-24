@@ -1,6 +1,7 @@
 // Settings shared by all screens. The code is kept for this tab only, preferences on the device.
 import { createContext, useContext, useState } from "react";
 import type { Health, Me, Scenario } from "./api.ts";
+import type { Ui } from "./ui.ts";
 
 function stored(area: () => Storage, key: string, fallback: string) {
   try {
@@ -33,6 +34,8 @@ export interface Store {
   me: Me | null;
   /** True once the server can be asked for this learner's data. */
   ready: boolean;
+  /** The interface chosen on this device. */
+  ui: Ui;
 }
 
 export const StoreContext = createContext<Store | null>(null);

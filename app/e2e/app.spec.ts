@@ -6,6 +6,7 @@ test("home page reports health and the microphone works", async ({ page }) => {
   await page.goto("/");
   await expect(page.locator("#status")).toContainText("OK, version");
   await expect(page.getByRole("link", { name: "Start talking" })).toBeVisible();
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("link", { name: "Admin" }).click();
   await page.getByRole("button", { name: "Test microphone" }).click();
   await expect(page.locator("#mic-status")).toHaveText("Microphone works");
@@ -17,7 +18,8 @@ test("every screen opens without errors or sideways scrolling", async ({ page })
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await page.goto("/");
   for (const name of ["Today", "Practice", "Lessons", "Dictionary", "Progress", "Admin"]) {
-    await page.getByRole("navigation").getByRole("link", { name }).click();
+    if (["Progress", "Admin"].includes(name)) await page.getByRole("button", { name: "Menu" }).click();
+    await page.getByRole("link", { name, exact: true }).click();
     await expect(page.locator("main h1")).toBeVisible();
     await expect(page.locator("#status")).toContainText("OK, version");
     expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);

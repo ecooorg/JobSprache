@@ -11,7 +11,7 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 
 ## Current state
 
-- **Deployed:** 0.9.0 (see the latest CI run on `main`).
+- **Deployed:** 0.10.0 (see the latest CI run on `main`).
 - **Addresses:** learners use https://jobsprache-mvp.ecooorg.workers.dev. The copy at https://ecooorg.github.io/JobSprache/ shares its web address with the Owner's other GitHub Pages sites, so it is not the address given to learners.
 - **Data:** nightly database backup and log archive in the private `ecooorg/JobSprache-data`; D1 restore rehearsed 2026-12-24 (run `51646681674`).
 - **Voice:** turn-by-turn Gemini. Streaming is disabled: no Live model is available on the project keys.
@@ -19,11 +19,12 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 
 ## Queue (code and documentation)
 
-1. Measure reply latency in production, up to the first sound, and reduce it (target below).
-2. Failure and data-integrity coverage wherever a defect is found; keep release checks reproducible.
-3. Quality gate: add speech-recognition noise, safety language and regional variants without weakening thresholds.
-4. Learner levels. Needs a product definition from the Owner first.
-5. Reminders. Needs a product definition (channel and timing) from the Owner first.
+1. The Owner tests the interfaces A, B and C on the tablet and phone and chooses one. Then delete the others (`app/web/src/ui.ts`, `data-ui` in `styles.css`, the branches on `ui` in the screens) and the switch.
+2. Measure reply latency in production, up to the first sound, and reduce it (target below).
+3. Failure and data-integrity coverage wherever a defect is found; keep release checks reproducible.
+4. Quality gate: add speech-recognition noise, safety language and regional variants without weakening thresholds.
+5. Learner levels. Needs a product definition from the Owner first.
+6. Reminders. Needs a product definition (channel and timing) from the Owner first.
 
 ## Built
 
@@ -35,7 +36,7 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 | Voice dialogue | Turn-by-turn Gemini, hands-free mode, repeat and slower playback, translation of replies; Gemini Live behind a disabled flag |
 | Learning | Feedback with a second examiner, FSRS cards, progress, repetition of own mistakes, next-scenario choice |
 | Quality control | Live gate on 100 reference sentences; ten-learner test against a fake Gemini; automatic WCAG and size checks |
-| Interface | React web app, learner passwords, Owner view of progress, offline shell |
+| Interface | React web app with three interfaces on trial, guided next step, lessons in short parts, learner passwords, Owner view of progress, offline shell |
 
 Not planned now: avatar, camera, pronunciation scoring, a separate voice server.
 

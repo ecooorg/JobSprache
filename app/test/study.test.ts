@@ -26,6 +26,12 @@ describe("lessons and repetition", () => {
     expect((await lesson(db, 0, "chur-02", day1)).cards.map((c) => c.item)).toEqual(chosen.slice(1).map((c) => c.item));
     expect((await progress(db, 0, day1)).topics[1]).toMatchObject({ topic: "chur-02", total: chosen.length, started: 1 });
   });
+  it("offers only repetition when asked for what is due", async () => {
+    const { db } = testDb();
+    expect((await lesson(db, 0, "due", day1)).cards).toEqual([]);
+    await review(db, 0, answer(1, items[0].item), day1);
+    expect(await lesson(db, 0, "due", later(30))).toMatchObject({ cards: [{ item: items[0].item }], due: 1, fresh: 0 });
+  });
   it("brings a word back later each time it is remembered, and sooner after a lapse", async () => {
     const { db } = testDb();
     const { item } = items[0];

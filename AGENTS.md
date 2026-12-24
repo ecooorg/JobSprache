@@ -154,6 +154,7 @@ Modelled on the Aether repositories (Owner, 2026-12-24). The project is develope
 8. Learners are adults aged 20 to 60 from several countries (2026-12-24).
 9. Learners are given the `workers.dev` address, not the shared `github.io` address (2026-12-24).
 10. Chur German in the app is only what the written Chur sources confirm; unconfirmed and wrong words were removed. It is taught in 40 lessons of 35 to 45 new words and several phrases each (2026-12-24).
+11. Interface (2026-12-24): one clear next step while every lesson stays open to choose, at most five destinations, short parts, large buttons, no points, streaks or characters. Three interfaces (A, B, C) can be switched in the app until the Owner chooses one.
 
 ### First steps
 

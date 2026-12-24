@@ -1,165 +1,96 @@
-import { useEffect, useRef, useState } from "react";
-import { api, type Entry, type Progress, sendLog, speak, topicName } from "../api.ts";
+import { useEffect, useState } from "react";
+import { api, type Entry, hashParam, sendLog, speak, topicName } from "../api.ts";
+import { Icon } from "../parts/Icon.tsx";
+import { LessonList } from "../parts/LessonList.tsx";
+import { useProgress } from "../parts/useProgress.ts";
 import { useStore } from "../store.ts";
 
+/** The list of lessons, or one lesson with its words and phrases (`?topic=`). */
 export function Lessons() {
-  const { scenarios, code, ready } = useStore();
-  const [topic, setTopic] = useState(() => new URLSearchParams(location.hash.split("?")[1] ?? "").get("topic") ?? "all");
-  const [progress, setProgress] = useState<Progress | null>(null);
-  const [queue, setQueue] = useState<Entry[]>([]);
+  const { scenarios, code, ready, ui } = useStore();
+  const topic = hashParam("topic");
+  const { progress, error } = useProgress("study");
   const [entries, setEntries] = useState<Entry[]>([]);
-  const [shown, setShown] = useState(false);
-  const [status, setStatus] = useState("");
-  const saving = useRef(false);
-  const pending = useRef(""); // kept until saved, so that a retry cannot count twice
-  const card = queue[0];
 
-  const fail = (error: Error) => {
-    setStatus(error.message);
-    sendLog("warn", "study.error", error.message);
-  };
-  const load = async () => setProgress(await api<Progress>("/api/progress", code));
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: reload when the learner changes
   useEffect(() => {
-    if (!ready) return;
-    load().catch(fail);
-    api<Entry[]>("/api/dictionary", code).then(setEntries, fail);
-  }, [ready, code]);
+    if (!ready || !topic) return;
+    api<Entry[]>("/api/dictionary", code).then(
+      (all) => setEntries(all.filter((e) => e.topic === topic)),
+      (e: Error) => sendLog("warn", "study.error", e.message),
+    );
+  }, [ready, code, topic]);
 
-  function next(rest: Entry[]) {
-    pending.current = "";
-    setQueue(rest);
-    setShown(false);
-    if (rest.length) setStatus(`${rest.length} to go`);
-    else {
-      setStatus("Nothing left for now.");
-      load().catch(fail);
-    }
+  if (!topic) {
+    return (
+      <>
+        <h1>Lessons</h1>
+        {error && <p className="bad">{error}</p>}
+        {progress && <LessonList progress={progress} />}
+      </>
+    );
   }
 
-  async function begin() {
-    try {
-      await load();
-      next((await api<{ cards: Entry[] }>(`/api/lesson?topic=${encodeURIComponent(topic)}`, code)).cards);
-    } catch (error) {
-      fail(error as Error);
-    }
-  }
-
-  async function rate(rating: number) {
-    if (saving.current || !card) return;
-    saving.current = true;
-    try {
-      pending.current ||= crypto.randomUUID();
-      await api("/api/review", code, { id: pending.current, item: card.item, rating });
-      pending.current = "";
-      // A forgotten word comes back in the same lesson.
-      next(rating === 1 ? [...queue.slice(1), card] : queue.slice(1));
-    } catch (error) {
-      fail(error as Error);
-    } finally {
-      saving.current = false;
-    }
-  }
-
-  const topics = progress?.topics ?? [];
-  const contents = entries.filter((e) => e.topic === topic);
-
+  const state = progress?.topics.find((t) => t.topic === topic);
   return (
     <>
-      <h1>Lessons</h1>
-      <div className="row">
-        <label className="field grow">
-          <span>Topic</span>
-          <select id="topic" value={topic} onChange={(e) => {
-              setTopic(e.target.value);
-              setQueue([]);
-              setStatus("");
-            }}>
-            <option value="all">All topics</option>
-            {topics.map((t) => (
-              <option key={t.topic} value={t.topic}>
-                {topicName(t, scenarios)}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button type="button" className="primary" onClick={begin} disabled={!ready}>
-          Start lesson
-        </button>
-      </div>
-      <p id="lesson-status" aria-live="polite">
-        {status}
-      </p>
-      {card && (
-        <section className="card flash">
-          <p className="prompt">{card.en}</p>
-          {shown ? (
-            <>
-              <p className="prompt answer" lang="de-CH" translate="no">
-                {card.de}
-              </p>
-              {card.dialect && <p className="prompt">
-                  Chur:{" "}
-                  <span lang="gsw" translate="no">
-                    {card.dialect}
-                  </span>
-                </p>}
-              <div className="row">
-                <button type="button" onClick={() => speak(card.de ?? card.dialect ?? "")}>
-                  Listen
-                </button>
-                <button type="button" onClick={() => speak(card.de ?? card.dialect ?? "", 0.7)}>
-                  Slower
-                </button>
-              </div>
-              <div className="row ratings">
-                {["Again", "Hard", "Good", "Easy"].map((label, i) => (
-                  <button key={label} type="button" onClick={() => rate(i + 1)}>
-                    {label}
-                  </button>
-                ))}
-              </div>
-            </>
-          ) : (
-            <button type="button" className="primary" onClick={() => setShown(true)}>
-              Show answer
-            </button>
-          )}
-        </section>
+      <a className="back" href={ui.home === "course" ? "#/today" : "#/lessons"}>
+        <Icon name="back" /> All lessons
+      </a>
+      <h1>{topicName(state ?? { topic }, scenarios)}</h1>
+      {error && <p className="bad">{error}</p>}
+      {progress && (
+        <p className="muted">{state ? `${state.started} of ${state.total} started, ${state.learned} learned` : "Nothing here yet."}</p>
       )}
-      {!card &&
-        [
-          ["word", "Words"],
-          ["phrase", "Phrases"],
-        ].map(([kind, heading]) => {
-          const list = contents.filter((e) => e.kind === kind);
-          return (
-            list.length > 0 && (
-              <section key={kind}>
-                <h2>
-                  {heading} ({list.length})
-                </h2>
-                <ul className="plain contents">
-                  {list.map((e) => (
-                    <li key={e.item}>
-                      {e.dialect && (
-                        <strong lang="gsw" translate="no">
-                          {e.dialect}
-                        </strong>
-                      )}
-                      <span lang="de-CH" translate="no">
-                        {e.de}
-                      </span>
-                      <span className="muted">{e.en}</span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )
-          );
-        })}
+      {state && (
+        <div className="start">
+          <a className="button primary big" href={`#/study?topic=${topic}`}>
+            {state.started ? "Continue lesson" : "Start lesson"}
+          </a>
+        </div>
+      )}
+      {[
+        ["word", "Words"],
+        ["phrase", "Phrases"],
+      ].map(([kind, heading]) => {
+        const list = entries.filter((e) => e.kind === kind);
+        return (
+          list.length > 0 && (
+            <section key={kind}>
+              <h2>
+                {heading} ({list.length})
+              </h2>
+              <ul className="plain contents">
+                {list.map((e) => (
+                  <li key={e.item}>
+                    <Word entry={e} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        );
+      })}
+    </>
+  );
+}
+
+export function Word({ entry: e }: { entry: Entry }) {
+  return (
+    <>
+      <div className="word">
+        {e.dialect && (
+          <strong lang="gsw" translate="no">
+            {e.dialect}
+          </strong>
+        )}
+        <span lang="de-CH" translate="no">
+          {e.de}
+        </span>
+        <span className="muted">{e.en}</span>
+      </div>
+      <button type="button" className="round" aria-label={`Listen to ${e.de}`} onClick={() => speak(e.de ?? "")}>
+        <Icon name="sound" />
+      </button>
     </>
   );
 }

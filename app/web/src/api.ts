@@ -26,6 +26,9 @@ export function sendLog(level: string, kind: string, message: unknown, valueMs?:
   return apiFetch("/api/log", { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {});
 }
 
+/** A value after the `?` in the address of a screen. */
+export const hashParam = (name: string) => new URLSearchParams(location.hash.split("?")[1] ?? "").get(name);
+
 export interface Me {
   role: "owner" | "learner";
   name: string;
