@@ -15,6 +15,7 @@ interface Message {
 
 interface Feedback {
   summary: string;
+  retry?: () => void;
   mistakes?: { said: string; better: string; why: string }[];
   used?: string[];
   missed?: string[];
@@ -92,11 +93,14 @@ export function Practice() {
     if (!transport.history().some((t) => t.role === "user")) return;
     setFeedback({ summary: "Checking your German …" });
     try {
-      const result = (await transport.analyze(sessionId)) as Feedback;
+      const result = (await transport.analyze(sessionId, { signal: AbortSignal.timeout(60_000) })) as Feedback;
       if (run.current === id) setFeedback(result);
     } catch (error) {
       if (run.current !== id) return;
-      setFeedback({ summary: `Feedback unavailable: ${(error as Error).message}` });
+      setFeedback({
+        summary: `Feedback unavailable: ${(error as Error).message}`,
+        retry: () => analyse(transport, sessionId, id),
+      });
       sendLog("warn", "talk.analysis", (error as Error).message);
     }
   }
@@ -135,6 +139,9 @@ export function Practice() {
           return;
         }
         if (kind === "talk.connect" || kind === "talk.failed") setNotice(`Stopped: ${message}`);
+        if (kind === "talk.turn.failed") setNotice("No reply this time. Please say or type it again.");
+        if (kind === "talk.reply") setNotice("");
+        if (kind === "talk.limit") setNotice("The ten-minute limit is reached. Press Start for a new conversation.");
         sendLog(level, kind, message, ms);
       },
     });
@@ -223,6 +230,11 @@ export function Practice() {
           <section className="card" id="feedback" aria-live="polite">
             <h2>Feedback</h2>
             <p>{feedback.summary}</p>
+            {feedback.retry && (
+              <button type="button" onClick={feedback.retry}>
+                Try again
+              </button>
+            )}
             <ul id="mistakes">
               {feedback.mistakes?.map((m) => (
                 <li key={m.said} className="mistake">

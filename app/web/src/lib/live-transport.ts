@@ -4,7 +4,6 @@ import type { CallOptions, Transport, TurnInput } from "./types.ts";
 const MESSAGES: Record<string, string> = {
   unauthorized: "wrong password",
   no_key: "No Gemini key is configured in the shared pool.",
-  slow_down: "too many attempts, wait a minute",
   not_configured: "live mode is not set up",
 };
 
@@ -30,6 +29,7 @@ export function createLiveTransport(
     if (response.ok) return response.json() as Promise<T>;
     const { error: code = "" } = (await response.json().catch(() => ({}))) as { error?: string };
     // A fatal error will not get better by reconnecting.
+    if (code === "slow_down") throw new Error("too many requests, wait a minute");
     throw Object.assign(new Error(MESSAGES[code] ?? `server ${response.status}`), { fatal: code in MESSAGES });
   }
 
