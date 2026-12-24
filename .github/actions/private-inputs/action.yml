@@ -1,0 +1,24 @@
+name: Place private inputs
+description: Copies the importer sources and the Chur German lessons from ecooorg/JobSprache-data into app/data.
+inputs:
+  token:
+    description: Token that can read ecooorg/JobSprache-data
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      with:
+        repository: ecooorg/JobSprache-data
+        token: ${{ inputs.token }}
+        path: .private-data
+        sparse-checkout: |
+          sources
+          lessons
+        persist-credentials: false
+    - shell: bash
+      run: |
+        mkdir -p app/data/sources
+        cp .private-data/sources/*_*.md app/data/sources/
+        cp .private-data/lessons/lessons.json app/data/lessons.json
+        rm -rf .private-data

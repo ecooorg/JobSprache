@@ -1,14 +1,6 @@
 import { useEffect, useState } from "react";
-import { api, sendLog, speak, topicName } from "../api.ts";
+import { api, type Entry, sendLog, speak, topicName } from "../api.ts";
 import { useStore } from "../store.ts";
-
-interface Entry {
-  item: string;
-  topic: string;
-  en: string;
-  de: string | null;
-  dialect: string | null;
-}
 
 const LIMIT = 60;
 const fold = (value: string) => value.toLowerCase().replaceAll("ß", "ss");
@@ -56,7 +48,7 @@ export function Dictionary() {
                   Chur: <span translate="no">{e.dialect}</span>
                 </div>}
               <div className="muted">{e.en}</div>
-              <div className="eyebrow">{topicName(e.topic, scenarios)}</div>
+              <div className="eyebrow">{topicName(e, scenarios)}</div>
             </div>
             <button type="button" aria-label={`Listen to ${e.de ?? e.dialect}`} onClick={() => speak(e.de ?? e.dialect ?? "")}>
               Listen

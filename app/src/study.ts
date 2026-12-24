@@ -1,25 +1,41 @@
 // Topic lessons with FSRS spaced repetition. Times are ISO strings in UTC.
 import { createEmptyCard, type Card, fsrs, type Grade } from "ts-fsrs";
+import lessons from "../data/lessons.json";
 import lexicon from "../data/lexicon.json";
 import scenarios from "../data/scenarios.json";
 import { type Analysis, normalise } from "./analysis";
 import { type LexiconRecord, teachable } from "./lexicon";
 
-export const NEW_PER_DAY = 10;
+export const NEW_PER_DAY = 10; // for mixed practice of all topics; a chosen lesson is offered in full
 const BATCH = 30;
 const scheduler = fsrs({ enable_fuzz: false });
 
 export interface Item {
   item: string;
   topic: string;
+  title?: string;
+  kind: string;
   en: string;
   de: string | null;
   dialect: string | null;
 }
 
-export const items: Item[] = (lexicon as LexiconRecord[])
+// Chur German comes only from the lessons, which are built from the checked dictionary.
+const chur: Item[] = lessons.flatMap((l) =>
+  l.items.map((i) => ({
+    item: i.id,
+    topic: `chur-${String(l.lesson).padStart(2, "0")}`,
+    title: `Lesson ${l.lesson}: ${l.title}`,
+    kind: i.kind,
+    en: i.en,
+    de: i.de,
+    dialect: i.dialect,
+  })),
+);
+const standard: Item[] = (lexicon as LexiconRecord[])
   .filter(teachable)
-  .map((r) => ({ item: r.id, topic: r.topic, en: r.en as string, de: r.de, dialect: r.dialect }));
+  .map((r) => ({ item: r.id, topic: r.topic, kind: r.kind, en: r.en as string, de: r.de, dialect: null }));
+export const items: Item[] = [...chur, ...standard];
 const byId = new Map(items.map((i) => [i.item, i]));
 
 const day = (now: Date) => now.toISOString().slice(0, 10);
@@ -32,7 +48,7 @@ async function cardsOf(db: D1Database, learner: number) {
   return new Map(results.map((r) => [r.item, r]));
 }
 
-// Due cards first (oldest first), then new words up to the daily limit.
+// Due cards first (oldest first), then new words: a chosen topic in full, all topics up to the daily limit.
 export async function lesson(db: D1Database, learner: number, topic: string, now = new Date()) {
   const cards = await cardsOf(db, learner);
   const own = await mistakeItems(db, learner);
@@ -41,7 +57,9 @@ export async function lesson(db: D1Database, learner: number, topic: string, now
     .filter((i) => (cards.get(i.item)?.due ?? "9999") <= now.toISOString())
     .sort((a, b) => (cards.get(a.item)?.due ?? "").localeCompare(cards.get(b.item)?.due ?? ""));
   const addedToday = [...cards.values()].filter((c) => c.added_day === day(now)).length;
-  const fresh = pool.filter((i) => !cards.has(i.item)).slice(0, Math.max(0, NEW_PER_DAY - addedToday));
+  const unseen = pool.filter((i) => !cards.has(i.item));
+  if (topic !== "all") return { cards: [...due, ...unseen], due: due.length, fresh: unseen.length };
+  const fresh = unseen.slice(0, Math.max(0, NEW_PER_DAY - addedToday));
   return { cards: [...due, ...fresh].slice(0, BATCH), due: due.length, fresh: fresh.length };
 }
 
@@ -84,6 +102,7 @@ export async function progress(db: D1Database, learner: number, now = new Date()
     const own = pool.flatMap((i) => cards.get(i.item) ?? []);
     return {
       topic,
+      title: pool[0].title,
       total: pool.length,
       started: own.length,
       // FSRS state 2 is "review": the word has left the learning steps.
@@ -117,7 +136,7 @@ async function mistakeItems(db: D1Database, learner: number): Promise<Item[]> {
     .prepare("SELECT item, said, better, why FROM mistakes WHERE learner = ?1 ORDER BY count DESC, item")
     .bind(learner)
     .all<{ item: string; said: string; better: string; why: string }>();
-  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, en: `Correct this: «${m.said}». ${m.why}`, de: m.better, dialect: null }));
+  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, kind: "phrase", en: `Correct this: «${m.said}». ${m.why}`, de: m.better, dialect: null }));
 }
 
 async function itemId(said: string, better: string): Promise<string> {

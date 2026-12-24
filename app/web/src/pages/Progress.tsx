@@ -52,7 +52,7 @@ export function ProgressPage() {
           <tbody>
             {progress?.topics.map((t) => (
               <tr key={t.topic}>
-                <td>{topicName(t.topic, scenarios)}</td>
+                <td>{topicName(t, scenarios)}</td>
                 <td>{t.learned}</td>
                 <td>{t.started}</td>
                 <td>{t.total}</td>

@@ -49,17 +49,28 @@ export interface Scenario {
 }
 
 export interface Progress {
-  topics: { topic: string; total: number; started: number; learned: number; due: number }[];
+  topics: { topic: string; title?: string; total: number; started: number; learned: number; due: number }[];
   week: { reviews: number; remembered: number };
   next: string;
   practised: number;
 }
 
-export function topicName(topic: string, scenarios: Scenario[]) {
+export interface Entry {
+  item: string;
+  topic: string;
+  title?: string;
+  kind: string;
+  en: string;
+  de: string | null;
+  dialect: string | null;
+}
+
+export function topicName({ topic, title }: { topic: string; title?: string }, scenarios: Scenario[]) {
+  if (title) return title;
   const scenario = scenarios.find((s) => s.id === topic);
   if (scenario) return `Module ${scenario.module}: ${scenario.title}`;
   const lesson = /^lesson-0?(\d+)$/.exec(topic);
-  if (lesson) return `Lesson ${lesson[1]}`;
+  if (lesson) return `Textbook lesson ${lesson[1]}`;
   const [first, ...rest] = topic.split("-");
   return `${first.charAt(0).toUpperCase()}${first.slice(1)} ${rest.join(" ")}`.trim();
 }

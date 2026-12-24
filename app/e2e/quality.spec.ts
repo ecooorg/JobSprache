@@ -26,7 +26,9 @@ test("a conversation and a lesson card pass the accessibility check", async ({ p
   await page.getByRole("button", { name: "Send" }).click();
   await expect(page.locator("#log li")).toHaveCount(3);
   expect(await violations(page), "conversation").toEqual([]);
-  await page.goto("/#/lessons");
+  await page.goto("/#/lessons?topic=chur-01");
+  await expect(page.locator(".contents li").first()).toBeVisible();
+  expect(await violations(page), "lesson contents").toEqual([]);
   await page.getByRole("button", { name: "Start lesson" }).click();
   await page.getByRole("button", { name: "Show answer" }).click();
   expect(await violations(page), "lesson card").toEqual([]);

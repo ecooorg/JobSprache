@@ -118,7 +118,7 @@ export function Learners() {
               .filter((t) => t.started > 0)
               .map((t) => (
                 <li key={t.topic}>
-                  {topicName(t.topic, scenarios)}: {t.learned} learned of {t.started} started, {t.due} due
+                  {topicName(t, scenarios)}: {t.learned} learned of {t.started} started, {t.due} due
                 </li>
               ))}
           </ul>

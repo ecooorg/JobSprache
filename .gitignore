@@ -12,3 +12,7 @@ app/data/sources/
 
 # Web app build output
 app/dist/
+
+# Chur German lessons come from the private ecooorg/JobSprache-data (lessons/); so does the page made from them.
+app/data/lessons.json
+app/review/review.html

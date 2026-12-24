@@ -23,6 +23,7 @@ export function Today() {
 
   const scenario = scenarios.find((s) => s.id === progress?.next) ?? scenarios[0];
   const due = progress?.topics.reduce((sum, t) => sum + t.due, 0) ?? 0;
+  const lesson = progress?.topics.find((t) => t.topic.startsWith("chur-") && t.started < t.total);
   const mistakes = progress?.topics.find((t) => t.topic === "my-mistakes")?.total ?? 0;
 
   return (
@@ -46,6 +47,18 @@ export function Today() {
       )}
       {progress && (
         <div className="grid">
+          {lesson && (
+            <section className="card">
+              <h3>Chur German</h3>
+              <p>{lesson.title}</p>
+              <p className="muted">
+                {lesson.started} of {lesson.total} started
+              </p>
+              <a className="button" href={`#/lessons?topic=${lesson.topic}`}>
+                Open lesson
+              </a>
+            </section>
+          )}
           <section className="card">
             <h3>Review cards</h3>
             <div className="number">{due}</div>

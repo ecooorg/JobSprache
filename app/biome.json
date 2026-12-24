@@ -9,6 +9,7 @@
 			"!test-results",
 			"!playwright-report",
 			"!data/lexicon.json",
+			"!data/lessons.json",
 			"!review/review.html"
 		]
 	},

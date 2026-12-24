@@ -11,7 +11,7 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 
 ## Current state
 
-- **Deployed:** 0.8.1 (CI run `51660055254`: all jobs PASS).
+- **Deployed:** 0.9.0 (see the latest CI run on `main`).
 - **Addresses:** learners use https://jobsprache-mvp.ecooorg.workers.dev. The copy at https://ecooorg.github.io/JobSprache/ shares its web address with the Owner's other GitHub Pages sites, so it is not the address given to learners.
 - **Data:** nightly database backup and log archive in the private `ecooorg/JobSprache-data`; D1 restore rehearsed 2026-12-24 (run `51646681674`).
 - **Voice:** turn-by-turn Gemini. Streaming is disabled: no Live model is available on the project keys.
@@ -31,7 +31,7 @@ Current state and work queue. Rules, Owner decisions and the document map are in
 |---|---|
 | Order and automation | CI gates, deployment with smoke check and rollback, nightly database backup with restore check, log archive, daily monitor |
 | Diagnostics | Health check, event log, report page, global key rotation with cooldown, per-key and per-model timing |
-| Language base | Sourced records, 10 scenarios, dictionary search, native-speaker review page, automated data checks |
+| Language base | Sourced records, 40 Chur German lessons from the checked dictionary, 10 scenarios, dictionary search, native-speaker review page, automated data checks |
 | Voice dialogue | Turn-by-turn Gemini, hands-free mode, repeat and slower playback, translation of replies; Gemini Live behind a disabled flag |
 | Learning | Feedback with a second examiner, FSRS cards, progress, repetition of own mistakes, next-scenario choice |
 | Quality control | Live gate on 100 reference sentences; ten-learner test against a fake Gemini; automatic WCAG and size checks |
@@ -52,16 +52,14 @@ Not planned now: avatar, camera, pronunciation scoring, a separate voice server.
 
 ## For the native-speaker stage
 
-- All 217 entries of `app/data/reviews.json` say "approved" by a native speaker (reported 2026-12-17), while the Owner said on 2026-12-24 that a native speaker will check the material later. Confirm which is true before relying on these approvals.
-- The 217 dialect words were checked against the written Chur sources on 2026-12-24 (`dictionary/word-check.md` in `ecooorg/JobSprache-data`): 111 confirmed, 27 need another form, 9 another meaning, 29 are plausible, 41 have no source. The app data is unchanged.
-- The 506 English meanings in `app/data/glosses-en.json` are machine-written.
-- 8 German words appear in more than one record; 71 taught records have a dialect form and no German.
-- No technical Churerdeutsch words were found in primary sources.
+- The 217 dialect words of 0.8.1 were checked against the written Chur sources: 111 confirmed, 106 removed (`dictionary/word-check.md` in `ecooorg/JobSprache-data`, old data in its `archive/app-dialect-0.8.1/`). The 40 lessons use only words and phrases from the sources; a native speaker has not checked them. `lessons/review.html` there is the page for that.
+- The English meanings (`app/data/glosses-en.json` and the lesson tables) are machine-written. For 466 lesson words the German equivalent and for 109 the base form are ours (marked in `lessons/lessons.md`).
+- Few lesson words are technical: the Chur sources have hardly any (lessons 9 to 11).
 
 ## Known risks
 
 - All learners share the provider quotas; real limits under ten learners are not measured.
-- Generated files and the Git history of this public repository contain content of the private source documents; rights must be checked before wider publication.
+- The Git history of this public repository contains content of the private source documents, and `lexicon.json` still holds the textbook phrases; rights must be checked before wider publication.
 - "Delete my learning data" empties the database, but earlier backups in the private repository keep the data (Core C2).
 - The D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
 - The provider check after deployment only warns; it does not roll back.
