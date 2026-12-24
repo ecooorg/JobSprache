@@ -17,6 +17,7 @@ export function Lessons() {
   const [shown, setShown] = useState(false);
   const [status, setStatus] = useState("");
   const saving = useRef(false);
+  const pending = useRef(""); // kept until saved, so that a retry cannot count twice
   const card = queue[0];
 
   const fail = (error: Error) => {
@@ -31,6 +32,7 @@ export function Lessons() {
   }, [ready, code]);
 
   function next(rest: Item[]) {
+    pending.current = "";
     setQueue(rest);
     setShown(false);
     if (rest.length) setStatus(`${rest.length} to go`);
@@ -53,7 +55,9 @@ export function Lessons() {
     if (saving.current || !card) return;
     saving.current = true;
     try {
-      await api("/api/review", code, { id: crypto.randomUUID(), item: card.item, rating });
+      pending.current ||= crypto.randomUUID();
+      await api("/api/review", code, { id: pending.current, item: card.item, rating });
+      pending.current = "";
       // A forgotten word comes back in the same lesson.
       next(rating === 1 ? [...queue.slice(1), card] : queue.slice(1));
     } catch (error) {

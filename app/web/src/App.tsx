@@ -35,12 +35,24 @@ export function App() {
     return () => window.removeEventListener("hashchange", change);
   }, []);
 
+  const [attempt, setAttempt] = useState(0);
+
+  // A lost connection is retried, so the page recovers without a reload.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each attempt schedules the next
+  useEffect(() => {
+    if (!offline) return;
+    const timer = setTimeout(() => setAttempt((n) => n + 1), 5000);
+    return () => clearTimeout(timer);
+  }, [offline, attempt]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `attempt` asks again
   useEffect(() => {
     const started = performance.now();
     (async () => {
       try {
         const report = (await (await apiFetch("/api/health")).json()) as Health;
         setHealth(report);
+        setOffline(false);
         sendLog(report.ok ? "info" : "error", "page.health", report.ok, performance.now() - started);
         const list = (await (await apiFetch("/api/scenarios")).json()) as Scenario[];
         setScenarios([...list].sort((a, b) => a.module - b.module));
@@ -49,7 +61,7 @@ export function App() {
         sendLog("error", "page.health", error);
       }
     })();
-  }, []);
+  }, [attempt]);
 
   useEffect(() => {
     setMe(null);

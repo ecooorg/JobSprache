@@ -110,12 +110,31 @@ describe("session", () => {
     expect(sends).toBe(1);
     expect(session.state).toBe("ended");
   });
-  it("ends with an error when the retry also fails", async () => {
-    const { session, events } = setup(createMockTransport(scenario, { delayMs: 10, failures: 2 }));
+  it("keeps the conversation when one reply is lost, and ends after three in a row", async () => {
+    const { session, events } = setup(createMockTransport(scenario, { delayMs: 10, failures: 6 }));
     await run(session.start());
-    await run(session.say("Hallo"));
+    await run(session.say("eins"));
+    expect(events).toContain("talk.turn.failed");
+    expect(session.state).toBe("listening");
+    await run(session.say("zwei"));
+    await run(session.say("drei"));
     expect(events).toContain("talk.failed");
     expect(session.state).toBe("error");
+  });
+  it("ends at once when the password is refused", async () => {
+    const refused = {
+      connect: async () => {},
+      send: async (input: string) => {
+        if (input === "") return scenario.opening;
+        throw Object.assign(new Error("wrong password"), { fatal: true });
+      },
+      close: () => {},
+    };
+    const { session, events } = setup(refused as Transport);
+    await run(session.start());
+    await run(session.say("Hallo"));
+    expect(session.state).toBe("error");
+    expect(events).not.toContain("talk.reconnect");
   });
   it("gives up on a provider that never answers", async () => {
     const silent = { connect: async () => {}, send: () => new Promise<string>(() => {}), close: () => {} };

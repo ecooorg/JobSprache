@@ -34,6 +34,8 @@ export function useMicrophone(session: RefObject<Session | null>, live: boolean)
         return;
       }
       const context = new AudioContext();
+      // Some phones create it suspended, and then nothing would be heard.
+      context.resume().catch(() => {});
       const analyser = context.createAnalyser();
       context.createMediaStreamSource(stream).connect(analyser);
       const samples = new Float32Array(analyser.fftSize);
@@ -90,6 +92,14 @@ export function useMicrophone(session: RefObject<Session | null>, live: boolean)
         for (const track of stream.getTracks()) track.stop();
         context.close();
       };
+      // A phone call or another app can take the microphone away.
+      for (const track of stream.getTracks()) {
+        track.onended = () => {
+          stop();
+          setError("microphone lost, tap the button to continue");
+          sendLog("warn", "talk.mic", "track_ended");
+        };
+      }
       setOn(true);
     } catch (e) {
       sendLog("warn", "talk.mic", (e as Error).name);

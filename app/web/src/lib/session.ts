@@ -15,6 +15,7 @@ export interface SessionOptions {
 
 export const SESSION_LIMIT_MS = 10 * 60 * 1000;
 export const REPLY_TIMEOUT_MS = 8000;
+export const MAX_FAILED_TURNS = 3; // in a row
 
 function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -36,6 +37,7 @@ export function createSession({
   let generation = 0; // replies from an earlier session are ignored
   let limitTimer: ReturnType<typeof setTimeout> | undefined;
   let activeController: AbortController | undefined;
+  let failed = 0;
 
   const set = (next: State) => {
     state = next;
@@ -87,6 +89,7 @@ export function createSession({
     try {
       const reply = await request(text, id);
       if (id !== generation) return;
+      failed = 0;
       onEvent("info", "talk.reply", "ok", now() - started);
       const answer = typeof reply === "string" ? { reply } : reply;
       if (typeof text !== "string") onMessage("you", answer.heard || "(not understood)");
@@ -94,6 +97,12 @@ export function createSession({
       set("listening");
     } catch (error) {
       if (id !== generation) return;
+      // One lost reply must not cost the conversation: the learner can say it again.
+      if (text !== "" && !(error as { fatal?: boolean }).fatal && ++failed < MAX_FAILED_TURNS) {
+        onEvent("warn", "talk.turn.failed", (error as Error).message);
+        set("listening");
+        return;
+      }
       onEvent("error", "talk.failed", (error as Error).message);
       end("error");
       onEvent("info", "talk.ended", (error as Error).message);
@@ -107,6 +116,7 @@ export function createSession({
     async start() {
       if (!["idle", "ended", "error"].includes(state)) return;
       const id = ++generation;
+      failed = 0;
       set("connecting");
       try {
         await invoke((signal) => transport.connect({ signal }));
@@ -117,7 +127,10 @@ export function createSession({
         return;
       }
       if (id !== generation) return;
-      limitTimer = setTimeout(() => end(), SESSION_LIMIT_MS);
+      limitTimer = setTimeout(() => {
+        onEvent("info", "talk.limit", "ten minutes");
+        end();
+      }, SESSION_LIMIT_MS);
       await turn("");
     },
     // Both return false when the session is not ready for a new turn.
