@@ -18,7 +18,7 @@ export default defineConfig({
   ],
   webServer: {
     command:
-      "npx wrangler d1 migrations apply jobsprache-db --local && npx wrangler dev --ip 127.0.0.1 --port 8787",
+      "npm run build && npx wrangler d1 migrations apply jobsprache-db --local && npx wrangler dev --ip 127.0.0.1 --port 8787",
     url: "http://127.0.0.1:8787/api/health",
     env: { CI: "true", WRANGLER_SEND_METRICS: "false" },
     timeout: 90_000,

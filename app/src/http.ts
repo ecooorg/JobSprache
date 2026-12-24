@@ -1,5 +1,6 @@
 // Responses, the live-mode switch and caller identification shared by all routes.
 import { MIN_PASSPHRASE, sameSecret } from "./access";
+import { sameOrAllowed } from "./cors";
 import { accessCode, GEMINI_KEY_SLOTS, keyName, LEARNER_COUNT } from "./learners";
 import type { Env } from "./worker";
 
@@ -75,11 +76,11 @@ export async function readBody(request: Request, maxBytes: number): Promise<Uint
   return bytes;
 }
 
-// Reads a same-origin JSON POST body, or returns the error response.
+// Reads a JSON POST body from an allowed origin, or returns the error response.
 export async function readJson(request: Request, url: URL, maxBytes: number): Promise<unknown> {
   if (request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
   const origin = request.headers.get("origin");
-  if (origin && origin !== url.origin) return json({ error: "forbidden" }, 403);
+  if (!sameOrAllowed(origin, url)) return json({ error: "forbidden" }, 403);
   const bytes = await readBody(request, maxBytes);
   if (bytes instanceof Response) return bytes;
   try {
