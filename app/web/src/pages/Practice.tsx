@@ -1,5 +1,5 @@
 import { type FormEvent, useEffect, useRef, useState } from "react";
-import { API, api, apiFetch, type Progress, sendLog, speak } from "../api.ts";
+import { API, api, apiFetch, hashParam, type Progress, sendLog, speak } from "../api.ts";
 import { createLiveTransport, type LiveTransport } from "../lib/live-transport.ts";
 import { createMockTransport } from "../lib/mock-transport.ts";
 import { createSession, type State } from "../lib/session.ts";
@@ -22,7 +22,6 @@ interface Feedback {
 }
 
 const ACTIVE = (state: string) => !["idle", "ended", "error"].includes(state);
-const hashParam = (name: string) => new URLSearchParams(location.hash.split("?")[1] ?? "").get(name);
 
 export function Practice() {
   const { health, scenarios, code, ready } = useStore();

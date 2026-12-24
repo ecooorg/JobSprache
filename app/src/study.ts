@@ -48,15 +48,16 @@ async function cardsOf(db: D1Database, learner: number) {
   return new Map(results.map((r) => [r.item, r]));
 }
 
-// Due cards first (oldest first), then new words: a chosen topic in full, all topics up to the daily limit.
+// "due" is only repetition. Otherwise due cards first (oldest first), then new words: a chosen topic in full, all topics up to the daily limit.
 export async function lesson(db: D1Database, learner: number, topic: string, now = new Date()) {
   const cards = await cardsOf(db, learner);
   const own = await mistakeItems(db, learner);
-  const pool = [...items, ...own].filter((i) => topic === "all" || i.topic === topic);
+  const pool = [...items, ...own].filter((i) => topic === "all" || topic === "due" || i.topic === topic);
   const due = pool
     .filter((i) => (cards.get(i.item)?.due ?? "9999") <= now.toISOString())
     .sort((a, b) => (cards.get(a.item)?.due ?? "").localeCompare(cards.get(b.item)?.due ?? ""));
   const addedToday = [...cards.values()].filter((c) => c.added_day === day(now)).length;
+  if (topic === "due") return { cards: due.slice(0, BATCH), due: Math.min(due.length, BATCH), fresh: 0 };
   const unseen = pool.filter((i) => !cards.has(i.item));
   if (topic !== "all") return { cards: [...due, ...unseen], due: due.length, fresh: unseen.length };
   const fresh = unseen.slice(0, Math.max(0, NEW_PER_DAY - addedToday));

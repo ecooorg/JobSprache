@@ -56,6 +56,19 @@ The Owner is learner 0. Words come from two places:
 
 `forbidden.json` lists forms that no lesson and no coach reply may contain. `npm run data:check` also writes `app/review/review.html` (not tracked), the page on which a native speaker checks the lesson words; a copy is in the data repository. The browser voice reads the German text, not the dialect.
 
+## Interfaces on trial
+
+One app, three interfaces: `app/web/src/ui.ts` holds what differs, `styles.css` the colours and layout (`data-ui` on the document). Screens, API and learning data are shared, so switching loses nothing. The choice is kept on the device.
+
+| | A Guide | B Tiles | C Focus |
+|---|---|---|---|
+| Look | Dark | Light, coloured tiles | Warm, larger text |
+| Destinations | 4 | 4 | 3; the lessons are on the start page |
+| Tablet | Rail at the side | Sidebar | Tabs at the top |
+| Practice of a word | English → recall, four ratings | English → choose from four | Chur German → understand; two buttons or a swipe, the German answer is read aloud |
+
+"Continue" repeats what is due (`topic=due`), then opens the first unfinished lesson. A session runs without navigation, in parts of 8 cards (a rest of one or two joins the part before): new words to look at, recall, result. In B a right choice counts as Good and a wrong one as Again; in C the buttons count as Good and Again. Wrong choices come from words with another meaning, first from the same topic.
+
 ## Sign-in
 
 Learner passwords are generated (12 characters without look-alikes, `xxxx-xxxx-xxxx`), shown once and stored as SHA-256 hashes. The browser keeps the password in `sessionStorage` for the tab. Settings (read aloud, hands-free, translation) stay in `localStorage`.
@@ -86,7 +99,7 @@ Browser states: `idle`, `connecting`, `listening`, `thinking`, `reconnecting`, `
 - The model proposes corrections; only those that quote the learner word for word and change something are kept, then a second model call examines them. At most 8. The used and missing scenario terms are decided by code.
 - One result per conversation id; a claim (5 min) stops a second simultaneous analysis. History: up to 60 lines of 1,000 characters.
 - Each mistake becomes a card that is due at once.
-- FSRS without fuzz: due cards first, then new ones. A chosen topic is offered in full; "All topics" adds up to 10 new words a day (UTC) and stops at 30 cards. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
+- FSRS without fuzz: due cards first, then new ones. A chosen topic is offered in full; `due` is repetition only; "All topics" adds up to 10 new words a day (UTC) and stops at 30 cards. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
 - The next scenario is an unpractised one, then the one with the smallest share of terms used and the oldest result.
 
 ## Limits and timeouts

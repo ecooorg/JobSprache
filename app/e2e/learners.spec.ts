@@ -33,6 +33,7 @@ test("the Owner adds a learner and reads the progress", async ({ page }) => {
   await page.getByRole("button", { name: "Progress" }).click();
   await expect(page.locator("#detail")).toContainText("Modules practised: 2");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
+  await page.getByRole("button", { name: "Menu" }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.locator("#learners")).toHaveCount(0);
 });
