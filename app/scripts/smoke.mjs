@@ -11,7 +11,7 @@ async function check() {
   if (commit && (health.commit !== commit || health.version !== version)) {
     throw new Error(`expected ${version}/${commit}, got ${health.version}/${health.commit}`);
   }
-  for (const path of ["/", "/diag.html", "/diag.js", "/learners.html", "/learners.js", "/stream.html", "/stream.js", "/code.js", "/log.js", "/style.css", "/manifest.webmanifest", "/sw.js", "/icon-192.png", "/api/scenarios"]) {
+  for (const path of ["/", "/diag.html", "/diag.js", "/stream.html", "/stream.js", "/code.js", "/log.js", "/style.css", "/manifest.webmanifest", "/sw.js", "/icon-192.png", "/api/scenarios"]) {
     const res = await get(path);
     if (!res.ok) throw new Error(`${path} returned ${res.status}`);
   }

@@ -3,7 +3,7 @@
 export const PAGES_ORIGIN = "https://ecooorg.github.io";
 
 const ROUTES = new Set(
-  ["health", "scenarios", "turn", "analyze", "translate", "lesson", "review", "progress", "forget", "dictionary", "learners", "log"].map(
+  ["health", "scenarios", "turn", "analyze", "translate", "lesson", "review", "progress", "forget", "dictionary", "me", "learners", "log"].map(
     (name) => `/api/${name}`,
   ),
 );

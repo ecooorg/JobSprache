@@ -8,7 +8,7 @@
 - Duration: two weeks after all pre-pilot acceptance checks pass.
 - Platform: learner's own phone/tablet or laptop; Android Chrome and iOS Safari must be tested on real devices first.
 - Scope: ten workplace scenarios, turn-by-turn dialogue, lesson cards, FSRS repetition and Russian feedback.
-- Credentials and costs: all ten learners share every configured Gemini key in the global pool. No key is assigned to a learner, and there are no per-learner API quotas, budget partitions or spending caps. The same policy applies to future paid keys. Provider billing is shared; do not promise individual cost attribution.
+- Credentials and costs: all learners share every configured Gemini key in the global pool. No key is assigned to a learner, and there are no per-learner API quotas, budget partitions or spending caps. The same policy applies to future paid keys. Provider billing is shared; do not promise individual cost attribution.
 - Privacy: no camera or screen capture. The current turn-by-turn app does not persist raw audio or a full conversation recording. Learning progress and correction records remain separated by learner. Any change to transcript/audio storage requires a fresh privacy review and notice.
 
 ## Owner-coordinated entry gates

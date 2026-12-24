@@ -2,7 +2,7 @@
 import { MIN_PASSPHRASE, sameSecret } from "./access";
 import { sameOrAllowed } from "./cors";
 import { keyNames } from "./keys";
-import { accessCode, LEARNER_COUNT } from "./learners";
+import { learnerByPassword } from "./learners";
 import type { Env } from "./worker";
 
 export function json(body: unknown, status = 200): Response {
@@ -33,17 +33,13 @@ export async function givenSecret(request: Request, env: Env, header: string): P
   }
 }
 
-// Which learner is calling: 0 for the Owner, 1-10 for learner access codes.
+// Which learner is calling: 0 for the Owner (app passphrase), otherwise the id of an active learner.
 export async function learnerOf(request: Request, env: Env): Promise<number | Response> {
   const given = await givenSecret(request, env, "x-passphrase");
   if (given instanceof Response) return given;
-  const passphrase = env.APP_PASSPHRASE as string;
-  if (await sameSecret(given, passphrase)) return 0;
-  const learner = Number(/^(\d{1,2})-/.exec(given)?.[1]);
-  if (learner >= 1 && learner <= LEARNER_COUNT && (await sameSecret(given, await accessCode(passphrase, learner)))) {
-    return learner;
-  }
-  return json({ error: "unauthorized" }, 401);
+  if (await sameSecret(given, env.APP_PASSPHRASE as string)) return 0;
+  const learner = given && env.DB ? await learnerByPassword(env.DB, given) : null;
+  return learner ? learner.id : json({ error: "unauthorized" }, 401);
 }
 
 // Reads at most maxBytes of the body as it streams in and cancels the stream past the limit, so neither a missing nor

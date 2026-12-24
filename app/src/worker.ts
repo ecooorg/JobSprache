@@ -10,8 +10,8 @@ import { studyRoute } from "./study-routes";
 import { translateRoute } from "./translate";
 import { askGemini, HEDGE_MS, modelsFrom } from "./gemini";
 import { givenSecret, isLive, json, learnerOf, readBody, readJson } from "./http";
-import { accessCode, LEARNER_COUNT } from "./learners";
-import { poolSize as configuredKeys, withKeyPool } from "./pool";
+import { learnersRoute, meRoute } from "./learner-routes";
+import { withKeyPool } from "./pool";
 
 export interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
@@ -38,25 +38,11 @@ export interface Env {
 
 const VERSION = versionFile.trim();
 
-async function getLearners(request: Request, env: Env): Promise<Response> {
-  if (!isLive(env)) return json({ error: "not_configured" }, 503);
-  const learner = await learnerOf(request, env);
-  if (learner instanceof Response) return learner;
-  if (learner !== 0) return json({ error: "unauthorized" }, 401);
-  const poolSize = configuredKeys(env);
-  const list = [];
-  for (let n = 1; n <= LEARNER_COUNT; n++) {
-    const code = await accessCode(env.APP_PASSPHRASE as string, n);
-    list.push({ learner: n, code, poolSize });
-  }
-  return json(list);
-}
-
 async function health(env: Env) {
   let database: "ok" | "missing" | "error" = "missing";
   if (env.DB) {
     try {
-      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims, (SELECT COUNT(*) FROM key_cooldowns) AS key_cooldowns").first();
+      await env.DB.prepare("SELECT (SELECT COUNT(*) FROM key_rotation) AS rotation, (SELECT COUNT(*) FROM live_tickets) AS tickets, (SELECT COUNT(*) FROM analysis_claims) AS analysis_claims, (SELECT COUNT(*) FROM key_cooldowns) AS key_cooldowns, (SELECT COUNT(*) FROM learners) AS learners, (SELECT COUNT(*) FROM learner_passwords) AS passwords").first();
       database = "ok";
     } catch {
       database = "error";
@@ -158,7 +144,8 @@ async function route(request: Request, env: Env, url: URL, ctx?: ExecutionContex
     if (url.pathname === "/api/analyze") return await analyzeRoute(request, env, url, VERSION);
     if (url.pathname === "/api/translate") return await translateRoute(request, env, url, VERSION);
     if (url.pathname === "/api/turn") return await postTurn(request, env, url, ctx);
-    if (url.pathname === "/api/learners") return await getLearners(request, env);
+    if (url.pathname === "/api/me") return await meRoute(request, env);
+    if (url.pathname === "/api/learners") return await learnersRoute(request, env, url);
     const study = await studyRoute(request, env, url);
     if (study) return study;
     if (url.pathname === "/api/log") return await postLog(request, env, url);

@@ -6,7 +6,7 @@ export const apiFetch = (path: string, init?: RequestInit) => fetch(API + path, 
 export const codeHeader = (code: string): Record<string, string> => ({ "x-passphrase": encodeURIComponent(code) });
 
 const MESSAGES: Record<number, string> = {
-  401: "Enter your passphrase or access code.",
+  401: "Enter your password.",
   429: "Too many requests, wait a minute.",
 };
 
@@ -24,6 +24,11 @@ export async function api<T>(path: string, code: string, body?: unknown): Promis
 export function sendLog(level: string, kind: string, message: unknown, valueMs?: number) {
   const body = JSON.stringify({ level, kind, message: String(message).slice(0, 300), value_ms: valueMs });
   return apiFetch("/api/log", { method: "POST", headers: { "content-type": "application/json" }, body }).catch(() => {});
+}
+
+export interface Me {
+  role: "owner" | "learner";
+  name: string;
 }
 
 export interface Health {
