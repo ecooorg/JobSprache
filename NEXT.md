@@ -60,8 +60,7 @@ Not planned now: avatar, camera, pronunciation scoring, a separate voice server.
 ## Known risks
 
 - All learners share the provider quotas; real limits under ten learners are not measured.
-- Books, sources and word lists were removed from the files of this repository on 2026-12-30, but its Git history still holds them. A cleaned history is ready to be written; the ruleset on `main` forbids the force-push until the Owner switches it off for that one push.
-- The two closed pull requests (1 and 2) are read-only and keep showing old files even then, until GitHub Support removes them or the repository is made private (Owner).
+- Books, sources and word lists were removed from this repository and its history on 2026-12-30. The two closed pull requests (1 and 2) are read-only and keep showing old files until GitHub Support removes their references and cached views.
 - The app shows textbook phrases to signed-in learners; the Owner checks that this use is allowed.
 - "Delete my learning data" empties the database, but earlier backups in the private repository keep the data (Core C2).
 - The D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
