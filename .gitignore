@@ -13,6 +13,11 @@ app/data/sources/
 # Web app build output
 app/dist/
 
+# The Swiss Standard German word list holds textbook phrases: it and its English meanings come from
+# ecooorg/JobSprache-data (lexicon/).
+app/data/lexicon.json
+app/data/glosses-en.json
+
 # Chur German lessons come from the private ecooorg/JobSprache-data (lessons/); so does the page made from them.
 app/data/lessons.json
 app/review/review.html

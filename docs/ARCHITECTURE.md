@@ -33,7 +33,7 @@ The password travels in the `x-passphrase` header, percent-encoded. From the Pag
 | `GET`, `POST /api/learners` | Owner | List, detail, add, new password, block, unblock |
 | `POST /api/log` | anyone | Client errors and timings |
 | `GET /api/diag` | diagnostics key or passphrase (live) | 24-hour report |
-| `POST /api/live-ticket`, `GET /api/live` | flag only | Streaming voice, see [STREAMING_DESIGN](STREAMING_DESIGN.md) |
+| `POST /api/live-ticket`, `GET /api/live` | flag only | Streaming voice, see `docs/STREAMING_DESIGN.md` in the data repository |
 
 ## Data
 
@@ -51,7 +51,7 @@ The password travels in the `x-passphrase` header, percent-encoded. From the Pag
 
 The Owner is learner 0. Words come from two places:
 
-- **Swiss Standard German:** `app/data/lexicon.json`, built by the importer from the private textbook and `scenarios.json`, with English meanings from `glosses-en.json`. A record is taught only with an English meaning.
+- **Swiss Standard German:** `app/data/lexicon.json`, built by the importer (`npm run data:build`) from the private textbook and `scenarios.json`, with English meanings from `glosses-en.json`. Both files hold textbook content, so they are kept in `ecooorg/JobSprache-data` (`lexicon/`) and copied in like the lessons. A record is taught only with an English meaning.
 - **Chur German:** `app/data/lessons.json`, 40 lessons (1430 words, 158 phrases). The file is not in this repository: it is built in `ecooorg/JobSprache-data` from the checked dictionary (`python3 lessons/source/build.py`), and CI copies it in before the tests and before the deployment. It is part of the Worker, so the words are served only to signed-in users. After a change in the data repository run the CI workflow here by hand to deploy it.
 
 `forbidden.json` lists forms that no lesson and no coach reply may contain. `npm run data:check` also writes `app/review/review.html` (not tracked), the page on which a native speaker checks the lesson words; a copy is in the data repository. The browser voice reads the German text, not the dialect.

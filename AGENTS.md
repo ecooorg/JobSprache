@@ -126,6 +126,7 @@ Modelled on the Aether repositories (Owner, 2026-12-24). The project is develope
 - One topic, one document, and every live document is in the map below. A document does not restate these rules or repeat the status kept in `NEXT.md`.
 - Code, tests, workflows and runtime evidence outrank documentation. A mismatch is a defect: fix it in the same change.
 - Superseded documents move verbatim to `ecooorg/JobSprache-data` under `archive/superseded-docs/`. No changelog, audit or status reports here.
+- This repository holds only what the program needs to be built, run and maintained (Owner, 2026-12-30). Books, sources, word data, plans and protocols are in `ecooorg/JobSprache-data`; its `docs/` holds `LONG_TERM_SPECIFICATION.md`, `PILOT_PLAN.md`, `LEGAL_REVIEW_CHECKLIST.md`, `PRONUNCIATION_EVALUATION.md`, `VOICE_BENCHMARK.md` and `STREAMING_DESIGN.md`.
 - `app/test/docs.test.ts` checks the map and the links.
 
 | Document | Authority |
@@ -135,12 +136,6 @@ Modelled on the Aether repositories (Owner, 2026-12-24). The project is develope
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the application works |
 | [docs/USER_GUIDE.md](docs/USER_GUIDE.md) | Using the app, for learners and the Owner |
 | [docs/SETUP_MVP.md](docs/SETUP_MVP.md) | Secrets, deployment, backups and logs |
-| [docs/STREAMING_DESIGN.md](docs/STREAMING_DESIGN.md) | Streaming voice (disabled) |
-| [docs/VOICE_BENCHMARK.md](docs/VOICE_BENCHMARK.md) | Voice model comparison protocol |
-| [docs/PRONUNCIATION_EVALUATION.md](docs/PRONUNCIATION_EVALUATION.md) | Pronunciation evaluation protocol |
-| [docs/PILOT_PLAN.md](docs/PILOT_PLAN.md) | Pilot plan (Owner) |
-| [docs/LEGAL_REVIEW_CHECKLIST.md](docs/LEGAL_REVIEW_CHECKLIST.md) | Legal review before external use (Owner) |
-| [docs/LONG_TERM_SPECIFICATION.md](docs/LONG_TERM_SPECIFICATION.md) | Long-term vision, not a description of the app |
 
 ### Owner decisions
 
@@ -166,7 +161,7 @@ Modelled on the Aether repositories (Owner, 2026-12-24). The project is develope
 ### Project notes on Core C2 (data in GitHub)
 
 - **Workflow logs:** the `logs` job of `data-backup.yml` copies them nightly to `ecooorg/JobSprache-data` under `logs/workflow-logs/`.
-- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). Importer inputs are in `app/data/`; the textbook (`sources/`) and the Chur German lessons (`lessons/lessons.json`) are in the private `ecooorg/JobSprache-data`. CI copies them to `app/data/sources/` and `app/data/lessons.json` (ignored by Git) with the secret `JOBSPRACHE_DATA_TOKEN`. Lesson words never go into this repository, its workflow logs or its artifacts.
+- Runtime data lives in Cloudflare D1 `jobsprache-db` (events, usage, study progress, analysis, key cooldowns, live tickets). The textbook (`sources/`), the word list built from it (`lexicon/`) and the Chur German lessons (`lessons/lessons.json`) are in the private `ecooorg/JobSprache-data`. CI copies them to `app/data/sources/` and `app/data/` (ignored by Git) with the secret `JOBSPRACHE_DATA_TOKEN`. Textbook and lesson words never go into this repository, its workflow logs or its artifacts.
 - **Database backup (Core C2):** `.github/workflows/data-backup.yml` copies every D1 table into `ecooorg/JobSprache-data` under `backup/` nightly, with a manifest of row counts and checksums, and checks that the files restore; it refuses to overwrite a copy when the database has fewer events. The production monitor opens an issue when the copy is older than 36 hours. `live_tickets` and `analysis_claims` are left out (session tokens), so is `auth_attempts` (short-lived sign-in counters), and so is `learner_passwords` (password hashes; after a restore the Owner gives out new passwords). A run with `rehearse_d1` restores into a temporary D1 database and records the date in `backup/rehearsal.json`. Recovery: `node app/scripts/data-restore.mjs <backup-dir> <empty-database-id>` with `CLOUDFLARE_API_TOKEN`. It needs `JOBSPRACHE_DATA_TOKEN` with write access to the data repository. The former `archive` branch (unused original books, transcription tool) is kept in the private `ecooorg/JobSprache-data` under `archive/` (2026-12-19); `main` is the only branch here (Core C2). Learner data (feedback, progress) is personal: it goes only to the private repository.
 - Backups and exports in `ecooorg/JobSprache-data` may hold any data in full, including voice audio and complete transcripts (Core C2). Today the application itself stores no audio and no full transcript (section 3, rule 2); that is a product decision, not a limit on the data repository.
 
@@ -178,12 +173,12 @@ This refines Core C1 for JobSprache; item 1 is the limit that Core C1 places on 
 1. **Technical Security, Privacy & Credentials Boundary.** Never expose API keys, secrets, passwords or connection strings; never bypass authentication; never transmit biometric webcam video to any server (`revDSG` Zero-Biometrics invariant).
 2. **Latest Explicit Owner Instruction.** The Owner's latest explicit directive in the current session supersedes any conflicting older rule in repository documentation. Execute directly without asking for re-confirmation; state the superseded rule in the commit message and update the affected document in the same delivery.
 3. **This `AGENTS.md`.** Governs assistant conduct, hard gates, session protocol, versioning and delivery.
-4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with the Owner decisions in this file, the decisions win.
+4. **Canonical Specification (`docs/LONG_TERM_SPECIFICATION.md` in `ecooorg/JobSprache-data`).** Long-term target for architecture, dialect scope (*Churerdeutsch* primary) and domain weights. Where it conflicts with the Owner decisions in this file, the decisions win.
 5. **Implementation, Automated Tests & Runtime Evidence.** Governs claims about what is actually built and verified.
 6. **Historical Records & Previous Assistant Messages.** Context only; never treat an unverified claim from an earlier message as ground truth.
 
 #### 1.2 Sources outside the document map
-`VERSION` is the only product version (Core C8). `app/migrations/` defines the database (additive). `app/data/` holds vocabulary records with source and reliability label. `app/wrangler.toml` and `.github/workflows/` define deployment. Change history is Git commits and CI runs.
+`VERSION` is the only product version (Core C8). `app/migrations/` defines the database (additive). `app/data/` holds scenarios, term forms and evaluation sentences; vocabulary records with source and reliability label are built into it from the data repository. `app/wrangler.toml` and `.github/workflows/` define deployment. Change history is Git commits and CI runs.
 
 ### 2. Owner Environment & Interaction Modes
 
@@ -210,16 +205,16 @@ The Owner works from **GitHub's web interface on an Android tablet** without a l
 ### 4. Repository Layout & Language Conventions
 
 ```text
-app/        Cloudflare Worker, web app (web/, also on GitHub Pages), D1 migrations, tests, scripts; data/sources/ and data/lessons.json (not tracked) come from the data repository
-docs/       one document per topic (see the document map)
+app/        Cloudflare Worker, web app (web/, also on GitHub Pages), D1 migrations, tests, scripts; data/sources/, data/lexicon.json, data/glosses-en.json and data/lessons.json (not tracked) come from the data repository
+docs/       one document per topic needed to run and maintain the app (see the document map)
 .github/    CI with automatic deployment and daily monitor
-            (unused original books and the transcription tool are kept in the private `ecooorg/JobSprache-data` under `archive/`; importer inputs are under `sources/` there as well)
+            (books, sources, plans and protocols are kept in the private `ecooorg/JobSprache-data`)
 ```
 
 #### Language & Encoding Rules
 - UTF-8 everywhere; keep umlauts and dialect spellings verbatim.
-- **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md`.
-- **Learning content and explanations:** German and dialect lessons, glossary and books are source material stored as found. Everything the app tells the learner (meanings, feedback, translation of coach replies) is in simple English; learners use their browser to translate it further, and German learning text is marked `translate="no"` (Owner decision 2026-12-24). English meanings are in `app/data/glosses-en.json` and in the lesson tables, machine-written and awaiting review.
+- **English:** application UI, code, comments, commits, workflows and documentation (Core C6). The long-term specification is the single English document `docs/LONG_TERM_SPECIFICATION.md` in the data repository.
+- **Learning content and explanations:** German and dialect lessons, glossary and books are source material stored as found. Everything the app tells the learner (meanings, feedback, translation of coach replies) is in simple English; learners use their browser to translate it further, and German learning text is marked `translate="no"` (Owner decision 2026-12-24). English meanings are in `lexicon/glosses-en.json` and in the lesson tables of the data repository, machine-written and awaiting review.
 - **Replies to the Owner:** the language the Owner writes in (Core C6).
 - **Original source material** (for example the glossary and learning books used by the importer) may be in any language and is stored as found (Core C6).
 

@@ -54,13 +54,15 @@ Not planned now: avatar, camera, pronunciation scoring, a separate voice server.
 ## For the native-speaker stage
 
 - The 217 dialect words of 0.8.1 were checked against the written Chur sources: 111 confirmed, 106 removed (`dictionary/word-check.md` in `ecooorg/JobSprache-data`, old data in its `archive/app-dialect-0.8.1/`). The 40 lessons use only words and phrases from the sources; a native speaker has not checked them. `lessons/review.html` there is the page for that.
-- The English meanings (`app/data/glosses-en.json` and the lesson tables) are machine-written. For 466 lesson words the German equivalent and for 109 the base form are ours (marked in `lessons/lessons.md`).
+- The English meanings (`lexicon/glosses-en.json` and the lesson tables in the data repository) are machine-written. For 466 lesson words the German equivalent and for 109 the base form are ours (marked in `lessons/lessons.md`).
 - Few lesson words are technical: the Chur sources have hardly any (lessons 9 to 11).
 
 ## Known risks
 
 - All learners share the provider quotas; real limits under ten learners are not measured.
-- The Git history of this public repository contains content of the private source documents, and `lexicon.json` still holds the textbook phrases; rights must be checked before wider publication.
+- Books, sources and word lists were removed from the files of this repository on 2026-12-30, but its Git history still holds them. A cleaned history is ready to be written; the ruleset on `main` forbids the force-push until the Owner switches it off for that one push.
+- The two closed pull requests (1 and 2) are read-only and keep showing old files even then, until GitHub Support removes them or the repository is made private (Owner).
+- The app shows textbook phrases to signed-in learners; the Owner checks that this use is allowed.
 - "Delete my learning data" empties the database, but earlier backups in the private repository keep the data (Core C2).
 - The D1 primary is WEUR, not Switzerland. No Swiss-hosting claim is permitted.
 - The provider check after deployment only warns; it does not roll back.
