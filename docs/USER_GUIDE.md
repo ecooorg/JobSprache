@@ -15,10 +15,10 @@
    - If a reply is lost, say or type it again.
 4. **Lessons:** 40 lessons of Chur German in groups; the next one is marked, but you can open any. A lesson shows its words and phrases in Chur German, German and English. (In C the lessons are on the start page.)
    - **Start lesson** runs in short parts of about eight words: look at the new words, press **Practise**, then see the result. Close it at any time with the cross; every answer is saved.
-   - In A think of the answer, press **Show answer** and rate: Again, Hard, Good or Easy. In B choose the right word out of four. In C you see the Chur word: press **Show answer**, then **Not yet** or **I knew it**, or swipe left or right.
+   - In A think of the answer, press **Show answer** and rate: Again, Hard, Good or Easy. In B choose the right word out of four. In C you see the Chur word: press **Show answer**, then **Not yet** or **I knew it**, or swipe left or right. For your own mistakes you always see what you said first and then the correct sentence.
    - **Swiss Standard German for work** at the end of the list holds the words of the modules, the textbook lessons and a mix of all topics.
    - Lessons 39 and 40 contain insults and strong words: understand them, do not use them.
-5. **Dictionary:** search in German, dialect or English. English meanings are machine-written and not yet reviewed.
+5. **Dictionary:** search in German, dialect or English; accents can be left out. English meanings are machine-written and not yet reviewed.
 6. **Progress:** words by topic. **Delete my learning data** removes it from the app; the Owner's private backups keep earlier copies.
 
 **Another language:** everything is in English. Use the translate function of your browser; German learning text stays as it is. Your browser may send the page text, including your own mistakes, to its translation service.

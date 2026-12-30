@@ -16,6 +16,11 @@ describe("lessons and repetition", () => {
     expect((await lesson(db, 0, "all", day1)).fresh).toBe(0);
     expect((await lesson(db, 0, "all", later(1))).fresh).toBe(NEW_PER_DAY);
   });
+  it("mixes Chur and Swiss Standard words from the first day", async () => {
+    const { db } = testDb();
+    const { cards } = await lesson(db, 0, "all", day1);
+    expect(cards.filter((c) => c.topic.startsWith("chur-"))).toHaveLength(NEW_PER_DAY / 2);
+  });
   it("offers a chosen lesson in full, in its order, whatever was learned today", async () => {
     const { db } = testDb();
     for (const [n, card] of (await lesson(db, 0, "all", day1)).cards.entries()) await review(db, 0, answer(n, card.item), day1);

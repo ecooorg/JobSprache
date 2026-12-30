@@ -3,7 +3,8 @@ import forbidden from "../data/forbidden.json";
 import lessons from "../data/lessons.json";
 import lexicon from "../data/lexicon.json";
 import scenarios from "../data/scenarios.json";
-import { containsForm, type LexiconRecord, teachable } from "../src/lexicon";
+import termForms from "../data/term-forms.json";
+import { containsForm, type LexiconRecord, saidTerm, teachable } from "../src/lexicon";
 
 const records = lexicon as LexiconRecord[];
 const taught = records.filter(teachable);
@@ -81,5 +82,27 @@ describe("teaching rules", () => {
   it("matches whole words only", () => {
     expect(containsForm("Hoi zäma!", "zäma")).toBe(true);
     expect(containsForm("zämma", "zäma")).toBe(false);
+  });
+});
+
+describe("terms a learner used", () => {
+  const said = (line: string, term: string) => saidTerm([line], term, termForms);
+  it("counts inflected forms and separated verbs", () => {
+    expect(said("Ich messe die Welle.", "messen")).toBe(true);
+    expect(said("Wo sind die Zeichnungen?", "die Zeichnung")).toBe(true);
+    expect(said("Das Formular ist ausgefüllt.", "ausfüllen")).toBe(true);
+    expect(said("Ich sperre den Bereich ab, dann warte ich.", "absperren")).toBe(true);
+    expect(said("Ich fülle das Formular aus und warte.", "ausfüllen")).toBe(true);
+    expect(said("Starten Sie die Anlage neu!", "neu starten")).toBe(true);
+    expect(said("Ich starte die Anlage neu.", "neu starten")).toBe(true);
+  });
+  it("does not count a part of another word or a particle from another clause", () => {
+    expect(said("Ich sperre die Tür, bis er ab ist.", "absperren")).toBe(false);
+    expect(said("Das Messer liegt hier.", "messen")).toBe(false);
+    expect(said("Ich fülle Wasser nach.", "ausfüllen")).toBe(false);
+  });
+  it("lists forms only for terms of a scenario", () => {
+    const terms = scenarios.flatMap((s) => s.terms);
+    expect(Object.keys(termForms).filter((t) => !terms.includes(t))).toEqual([]);
   });
 });

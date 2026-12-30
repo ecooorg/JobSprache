@@ -1,5 +1,5 @@
 import { type Progress, topicName } from "../api.ts";
-import { nextStep, type Topic } from "../lib/study.ts";
+import { MISTAKES, nextStep, type Topic } from "../lib/study.ts";
 import { useStore } from "../store.ts";
 import { GROUPS } from "../ui.ts";
 import { Icon } from "./Icon.tsx";
@@ -34,7 +34,8 @@ export function LessonList({ progress }: { progress: Progress }) {
   const { ui } = useStore();
   const { lesson } = nextStep(progress);
   const lessons = progress.topics.filter((t) => t.topic.startsWith("chur-"));
-  const others = progress.topics.filter((t) => !t.topic.startsWith("chur-"));
+  const mistakes = progress.topics.find((t) => t.topic === MISTAKES);
+  const others = progress.topics.filter((t) => !t.topic.startsWith("chur-") && t !== mistakes);
   const all: Topic = { topic: "all", title: "All topics, mixed", total: 0, started: 0, learned: 0, due: 0 };
   return (
     <div className={`lessons ${ui.lessons}`}>
@@ -60,6 +61,11 @@ export function LessonList({ progress }: { progress: Progress }) {
           )
         );
       })}
+      {mistakes && (
+        <ul>
+          <Row topic={mistakes} />
+        </ul>
+      )}
       {others.length > 0 && (
         <details>
           <summary>

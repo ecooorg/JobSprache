@@ -1,9 +1,10 @@
 // Feedback after a conversation. The model proposes corrections; only those that quote the
 // learner word for word, change something and contain no forbidden form are kept.
 import forbidden from "../data/forbidden.json";
+import termForms from "../data/term-forms.json";
 import type scenarios from "../data/scenarios.json";
 import { askModels, type Turn } from "./gemini";
-import { containsForm } from "./lexicon";
+import { containsForm, saidTerm } from "./lexicon";
 
 export type Scenario = (typeof scenarios)[number];
 
@@ -72,10 +73,7 @@ export const normalise = (text: string) =>
 // Which of the scenario's terms the learner used; decided here, not by the model.
 export function termUse(scenario: Scenario, history: Turn[]) {
   const said = history.filter((t) => t.role === "user").map((t) => t.text);
-  const used = scenario.terms.filter((term) => {
-    const word = term.replace(/^(der|die|das) /, "");
-    return said.some((line) => containsForm(line, word));
-  });
+  const used = scenario.terms.filter((term) => saidTerm(said, term, termForms));
   return { used, missed: scenario.terms.filter((t) => !used.includes(t)) };
 }
 

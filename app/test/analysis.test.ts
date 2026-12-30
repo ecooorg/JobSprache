@@ -71,6 +71,9 @@ describe("mistakes and the next scenario", () => {
     await storeSession(db, 0, "session-1", scenario.id, result, now);
     const [first] = (await lesson(db, 0, "my-mistakes", now)).cards;
     expect(first.de).toBe("Der Not-Halt");
+    // The explanation names the right form, so it is not part of the question.
+    expect(first.en).toBe(`Correct this: «${mistake.said}»`);
+    expect(first.note).toBe(mistake.why);
     expect(await review(db, 0, { id: "review-000001", item: first.item, rating: 3 }, now)).not.toBeNull();
     expect((await lesson(db, 1, "my-mistakes", now)).cards).toEqual([]);
     expect((await progress(db, 0, now)).topics.find((t) => t.topic === "my-mistakes")?.total).toBe(1);

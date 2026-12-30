@@ -18,6 +18,7 @@ export interface Item {
   en: string;
   de: string | null;
   dialect: string | null;
+  note?: string; // shown only with the answer
 }
 
 // Chur German comes only from the lessons, which are built from the checked dictionary.
@@ -40,6 +41,9 @@ const byId = new Map(items.map((i) => [i.item, i]));
 
 const day = (now: Date) => now.toISOString().slice(0, 10);
 
+// Mixed practice takes a new Chur word and a new Swiss Standard one in turn.
+const alternate = (a: Item[], b: Item[]) => Array.from({ length: Math.max(a.length, b.length) }, (_, i) => [a[i], b[i]]).flat().filter(Boolean);
+
 async function cardsOf(db: D1Database, learner: number) {
   const { results } = await db
     .prepare("SELECT item, due, added_day, card FROM cards WHERE learner = ?1")
@@ -58,7 +62,8 @@ export async function lesson(db: D1Database, learner: number, topic: string, now
     .sort((a, b) => (cards.get(a.item)?.due ?? "").localeCompare(cards.get(b.item)?.due ?? ""));
   const addedToday = [...cards.values()].filter((c) => c.added_day === day(now)).length;
   if (topic === "due") return { cards: due.slice(0, BATCH), due: Math.min(due.length, BATCH), fresh: 0 };
-  const unseen = pool.filter((i) => !cards.has(i.item));
+  let unseen = pool.filter((i) => !cards.has(i.item));
+  if (topic === "all") unseen = alternate(unseen.filter((i) => i.topic.startsWith("chur-")), unseen.filter((i) => !i.topic.startsWith("chur-")));
   if (topic !== "all") return { cards: [...due, ...unseen], due: due.length, fresh: unseen.length };
   const fresh = unseen.slice(0, Math.max(0, NEW_PER_DAY - addedToday));
   return { cards: [...due, ...fresh].slice(0, BATCH), due: due.length, fresh: fresh.length };
@@ -137,7 +142,7 @@ async function mistakeItems(db: D1Database, learner: number): Promise<Item[]> {
     .prepare("SELECT item, said, better, why FROM mistakes WHERE learner = ?1 ORDER BY count DESC, item")
     .bind(learner)
     .all<{ item: string; said: string; better: string; why: string }>();
-  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, kind: "phrase", en: `Correct this: «${m.said}». ${m.why}`, de: m.better, dialect: null }));
+  return results.map((m) => ({ item: m.item, topic: MISTAKE_TOPIC, kind: "phrase", en: `Correct this: «${m.said}»`, note: m.why, de: m.better, dialect: null }));
 }
 
 async function itemId(said: string, better: string): Promise<string> {

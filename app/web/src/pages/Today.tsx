@@ -1,5 +1,5 @@
 import type { Progress } from "../api.ts";
-import { nextStep } from "../lib/study.ts";
+import { MISTAKES, nextStep } from "../lib/study.ts";
 import { LessonList } from "../parts/LessonList.tsx";
 import { useProgress } from "../parts/useProgress.ts";
 import { useStore } from "../store.ts";
@@ -27,8 +27,8 @@ export function Today() {
   const { scenarios, me, ui } = useStore();
   const { progress, error } = useProgress("today");
   const scenario = scenarios.find((s) => s.id === progress?.next) ?? scenarios[0];
-  const mistakes = progress?.topics.find((t) => t.topic === "my-mistakes")?.total ?? 0;
-  const started = progress?.topics.filter((t) => t.topic.startsWith("chur-") && t.started >= t.total).length ?? 0;
+  const mistakes = progress?.topics.find((t) => t.topic === MISTAKES)?.total ?? 0;
+  const chur = progress?.topics.filter((t) => t.topic.startsWith("chur-")) ?? [];
 
   return (
     <>
@@ -46,7 +46,7 @@ export function Today() {
         )}
         {ui.home !== "course" && progress && (
           <>
-            <a className="card tile mistakes-tile" href="#/lessons?topic=my-mistakes">
+            <a className="card tile mistakes-tile" href={`#/lessons?topic=${MISTAKES}`}>
               <strong>My mistakes</strong>
               <span>{mistakes ? `${mistakes} to practise` : "None yet"}</span>
             </a>
@@ -59,7 +59,9 @@ export function Today() {
         {ui.home === "tiles" && progress && (
           <a className="card tile lessons-tile" href="#/lessons">
             <strong>All lessons</strong>
-            <span>{started} of 40 done</span>
+            <span>
+              {chur.filter((t) => t.started >= t.total).length} of {chur.length} done
+            </span>
           </a>
         )}
       </div>

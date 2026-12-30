@@ -66,6 +66,7 @@ export interface Entry {
   en: string;
   de: string | null;
   dialect: string | null;
+  note?: string;
 }
 
 export function topicName({ topic, title }: { topic: string; title?: string }, scenarios: Scenario[]) {

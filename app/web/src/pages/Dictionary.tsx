@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { api, type Entry, sendLog, speak, topicName } from "../api.ts";
 import { useStore } from "../store.ts";
+import { fold } from "../lib/study.ts";
 
 const LIMIT = 60;
-const fold = (value: string) => value.toLowerCase().replaceAll("ß", "ss");
 
 export function Dictionary() {
   const { scenarios, code, ready } = useStore();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { items } from "../src/study";
 import type { Entry, Progress } from "../web/src/api";
-import { choices, nextStep, PART, parts } from "../web/src/lib/study";
+import { choices, fold, MISTAKES, nextStep, PART, parts } from "../web/src/lib/study";
 import { GROUPS, UIS } from "../web/src/ui";
 
 const card = (n: number, en: string, over: Partial<Entry> = {}): Entry => ({ item: `i${n}`, topic: "t", kind: "word", en, de: `die ${"abcdefghij"[n].repeat(5)}`, dialect: `d${n}`, ...over });
@@ -31,10 +31,20 @@ describe("choice of four", () => {
       expect(new Set(options.map((o) => o.dialect)).size).toBe(4);
     }
   });
+  it("is not offered for the learner's own mistakes", () => {
+    const pool = [0, 1, 2, 3, 4].map((n) => card(n, `word ${n}`, { dialect: null }));
+    expect(choices({ ...pool[0], topic: MISTAKES }, pool)).toBeNull();
+  });
   it("gives up when too few words differ, and works for every lesson word", () => {
     expect(choices(card(0, "a b c"), [card(1, "sun"), card(2, "snow")])).toBeNull();
     const lessons = (items as Entry[]).filter((i) => i.topic.startsWith("chur-"));
     expect(lessons.filter((c) => !choices(c, items as Entry[])).map((c) => c.item)).toEqual([]);
+  });
+});
+
+describe("dictionary search", () => {
+  it("ignores case, accents and the German sharp s", () => {
+    expect(fold("Zòòg Vôrhäng Straße")).toBe("zoog vorhang strasse");
   });
 });
 

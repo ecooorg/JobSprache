@@ -88,7 +88,7 @@ Browser states: `idle`, `connecting`, `listening`, `thinking`, `reconnecting`, `
 
 ## Models and keys
 
-- Only `gemini-3.1-flash-lite`, then `gemini-3.5-flash-lite`, then the first again (`MODEL_CASCADE_LIGHT`/`STRONG`, `test/models.test.ts`).
+- Only `gemini-3.1-flash-lite`, then `gemini-3.5-flash-lite`, then the first again (`MODEL_CASCADE_STRONG`, `test/models.test.ts`).
 - One attempt waits at most 8 s. For replies and translation the next model also starts after 2.5 s of silence (feedback: 5 s); the first good answer wins.
 - One shared pool of up to ten keys (`GEMINI_API_KEY`, `_1` to `_9`), logged as `key_0` to `key_9`. A cursor in D1 moves on every request.
 - A rate-limited key rests 60 s, a refused key 15 min, for everybody.
@@ -96,10 +96,10 @@ Browser states: `idle`, `connecting`, `listening`, `thinking`, `reconnecting`, `
 
 ## Feedback and learning
 
-- The model proposes corrections; only those that quote the learner word for word and change something are kept, then a second model call examines them. At most 8. The used and missing scenario terms are decided by code.
+- The model proposes corrections; only those that quote the learner word for word and change something are kept, then a second model call examines them. At most 8. The used and missing scenario terms are decided by code: a term counts in its listed forms (`app/data/term-forms.json`), a separable verb also split over one clause.
 - One result per conversation id; a claim (5 min) stops a second simultaneous analysis. History: up to 60 lines of 1,000 characters.
-- Each mistake becomes a card that is due at once.
-- FSRS without fuzz: due cards first, then new ones. A chosen topic is offered in full; `due` is repetition only; "All topics" adds up to 10 new words a day (UTC) and stops at 30 cards. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
+- Each mistake becomes a card that is due at once. Its question is what the learner said; the correction and the explanation appear only with the answer, in every interface, and it is self-rated (no choice of four).
+- FSRS without fuzz: due cards first, then new ones. A chosen topic is offered in full; `due` is repetition only; "All topics" adds new cards until 10 were first rated that day (UTC, chosen lessons count too), taking Chur and Swiss Standard items in turn, and offers at most 30 cards. A repeated review id counts once. "Learned" means the card reached the FSRS review state.
 - The next scenario is an unpractised one, then the one with the smallest share of terms used and the oldest result.
 
 ## Limits and timeouts

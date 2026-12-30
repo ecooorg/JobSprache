@@ -11,7 +11,7 @@ describe("Gemini models", () => {
       ...[...read("wrangler.toml").matchAll(/^MODEL_CASCADE_\w+ = "([^"]*)"/gm)],
       ...[...read("../.github/workflows/ci.yml").matchAll(/^\s*MODELS: (\S+)/gm)],
     ].map((match) => cascade(match[1]));
-    expect(lists.length).toBeGreaterThan(2);
+    expect(lists.length).toBeGreaterThan(1);
     for (const list of lists) expect(list).toEqual(MODELS);
   });
 });

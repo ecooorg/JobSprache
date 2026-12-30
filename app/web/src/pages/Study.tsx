@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, type Entry, hashParam, type Progress, sendLog, speak } from "../api.ts";
-import { choices, nextStep, parts } from "../lib/study.ts";
+import { choices, MISTAKES, nextStep, parts } from "../lib/study.ts";
 import { Icon } from "../parts/Icon.tsx";
 import { useStore, useStored } from "../store.ts";
 import { Word } from "./Lessons.tsx";
@@ -31,6 +31,8 @@ export function Study() {
   const stage = useRef<HTMLElement>(null);
   const touch = useRef(0);
   const card = queue[0];
+  // In "understand" the German or Chur word is the question; for an own mistake that would be the answer.
+  const understand = ui.study === "understand" && card?.topic !== MISTAKES;
   const exit = topic === "due" || topic === "all" || ui.home === "course" ? "#/today" : `#/lessons?topic=${topic}`;
 
   const fail = (error: Error) => {
@@ -168,7 +170,7 @@ export function Study() {
               if (ui.study === "understand" && shown && Math.abs(moved) > SWIPE) rate(moved > 0 ? 3 : 1);
             }}
           >
-            {ui.study === "understand" ? (
+            {understand ? (
               <p className="prompt" lang={card.dialect ? "gsw" : "de-CH"} translate="no">
                 {card.dialect ?? card.de}
               </p>
@@ -177,17 +179,18 @@ export function Study() {
             )}
             {(shown || picked) && (
               <>
-                {ui.study !== "understand" && card.dialect && (
+                {!understand && card.dialect && (
                   <p className="prompt answer" lang="gsw" translate="no">
                     {card.dialect}
                   </p>
                 )}
-                {!(ui.study === "understand" && !card.dialect) && (
+                {!(understand && !card.dialect) && (
                   <p className={card.dialect ? "second" : "prompt answer"} lang="de-CH" translate="no">
                     {card.de}
                   </p>
                 )}
-                {ui.study === "understand" && <p className="answer second">{card.en}</p>}
+                {understand && <p className="answer second">{card.en}</p>}
+                {card.note && <p className="second muted">{card.note}</p>}
                 <div className="row center">
                   <button type="button" onClick={() => speak(card.de ?? "")}>
                     Listen

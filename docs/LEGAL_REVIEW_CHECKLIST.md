@@ -41,7 +41,7 @@ Before making a Swiss-hosting claim:
 - Define retention periods for learner progress, diagnostic events, learner accounts, and any future transcripts/audio. Implement and test deletion for every store and processor.
 - Document the shared provider pool and shared billing model to learners/Owner. No per-learner cost attribution or quota is promised.
 - Define incident response, access review, credential rotation, backup deletion and breach-notification procedures.
-- Remove third-party copyrighted course books from Git history before any public release; an archive branch does not remove historical copies from repository history.
+- The repository is public and its Git history still holds the textbook and glossary files that are now private (`NEXT.md`, known risks). Check the rights to them; removing them means rewriting the history, which needs the Owner's decision.
 
 ## Owner checklist to complete before external use
 

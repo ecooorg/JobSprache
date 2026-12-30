@@ -85,3 +85,22 @@ test("the interfaces can be switched, stay chosen and teach in their own way", a
   await page.getByRole("button", { name: "I knew it" }).click();
   await expect(page.locator("#lesson-status")).toHaveText("7 to go");
 });
+
+test("an own mistake never shows its answer as the question", async ({ page }) => {
+  const mistake = { item: "m1", topic: "my-mistakes", kind: "phrase", en: "Correct this: «Ich gehen.»", note: "The verb follows ich.", de: "Ich gehe.", dialect: null };
+  await page.route("**/api/lesson?*", (route) => route.fulfill({ json: { cards: [mistake], due: 1, fresh: 0, next: null } }));
+  await reset(page);
+  for (const name of ["Interface B: Tiles", "Interface C: Focus"]) {
+    await page.goto("/#/progress");
+    await page.getByRole("button", { name }).click();
+    await page.goto("/#/study?topic=my-mistakes");
+    const practise = page.getByRole("button", { name: "Practise" });
+    if (await practise.isVisible()) await practise.click();
+    await expect(page.locator(".prompt").first()).toHaveText(mistake.en);
+    await expect(page.getByText(mistake.de)).toHaveCount(0);
+    await expect(page.getByText(mistake.note)).toHaveCount(0);
+    await page.getByRole("button", { name: "Show answer" }).click();
+    await expect(page.getByText(mistake.de)).toBeVisible();
+    await expect(page.getByText(mistake.note)).toBeVisible();
+  }
+});

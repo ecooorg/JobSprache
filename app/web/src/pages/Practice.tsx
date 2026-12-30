@@ -4,7 +4,8 @@ import { createLiveTransport, type LiveTransport } from "../lib/live-transport.t
 import { createMockTransport } from "../lib/mock-transport.ts";
 import { createSession, type State } from "../lib/session.ts";
 import { useStore, useStored } from "../store.ts";
-import { containsForm } from "../../../src/lexicon.ts";
+import termForms from "../../../data/term-forms.json";
+import { saidTerm } from "../../../src/lexicon.ts";
 import { useMicrophone } from "./microphone.ts";
 
 interface Message {
@@ -249,9 +250,11 @@ export function Practice() {
                 Terms used: {feedback.used.join(", ") || "none"}. Not yet: {feedback.missed?.join(", ") || "none"}.
               </p>
             )}
-            <a className="button" href="#/lessons?topic=my-mistakes">
-              Practise the mistakes
-            </a>
+            {Boolean(feedback.mistakes?.length) && (
+              <a className="button" href="#/lessons?topic=my-mistakes">
+                Practise the mistakes
+              </a>
+            )}
           </section>
         )}
         <div className="controls">
@@ -296,7 +299,7 @@ export function Practice() {
           <h2>Useful words</h2>
           <ul className="plain words">
             {scenario.terms.map((term) => {
-              const used = said.some((line) => containsForm(line, term.replace(/^(der|die|das) /, "")));
+              const used = saidTerm(said, term, termForms);
               return (
                 <li key={term} className={used ? "used" : ""} lang="de-CH" translate="no">
                   {term}
